@@ -6,3 +6,4 @@ commit/diff, and the hashes of the data and starting checkpoint (see `AGENTS.md`
 
 | Run | Change / hypothesis | Seed | Tokens | GPU-hours | Result / status | Next decision |
 |---|---|---:|---:|---:|---|---|
+| fixed-prompts-50B | No training. Qualitative snapshot of the original 50B on the frozen prompt set (`notes/fixed_prompts.json`, 12 it + 8 en, greedy + T=0.7/top-p 0.9 seeds 1–3, 40 tokens, CPU fp32). Command: `.venv/bin/python scripts/fixed_prompts.py --label 50B-original --out notes/prompts_baseline` | 0–3 | 0 | 0 (Mac, 59 s) | Done 2026-11-24 → `notes/prompts_baseline.{md,json}`. Rerun gives identical outputs. Italian: repetition loops, Spanish/French/English mixing, gender errors ("la sistema"). English: fluent, greedy loops. Not graded yet (graded blind in Phase 8). | Prompts and rubric frozen. |

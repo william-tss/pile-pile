@@ -1,0 +1,35 @@
+{
+  "frozen_on": "2026-11-24",
+  "note": "Frozen qualitative comparison set (roadmap Phase 1). Do not edit prompts or settings after training starts; any change must be logged in notes/LEDGER.md with date and reason.",
+  "settings": {
+    "max_new_tokens": 40,
+    "device": "cpu",
+    "dtype": "fp32",
+    "variants": [
+      {"name": "greedy", "temperature": 0, "top_k": 0, "top_p": 1.0, "seeds": [0]},
+      {"name": "sampled", "temperature": 0.7, "top_k": 0, "top_p": 0.9, "seeds": [1, 2, 3]}
+    ]
+  },
+  "prompts": [
+    {"id": "it01", "lang": "it", "pair": "en01", "focus": "fact (observed failure: 'la sistema')", "text": "La capitale d'Italia è"},
+    {"id": "it02", "lang": "it", "pair": "en02", "focus": "everyday opinion (observed case)", "text": "Mi piace la pizza"},
+    {"id": "it03", "lang": "it", "pair": null, "focus": "article/gender agreement: masculine noun ending in -a", "text": "Il sistema sanitario italiano"},
+    {"id": "it04", "lang": "it", "pair": "en03", "focus": "past-tense narrative", "text": "Ieri sera siamo andati al ristorante e"},
+    {"id": "it05", "lang": "it", "pair": "en04", "focus": "procedure / recipe", "text": "Ricetta della pasta alla carbonara: per prima cosa"},
+    {"id": "it06", "lang": "it", "pair": null, "focus": "Italian-specific fact (answer: Po)", "text": "Il fiume più lungo d'Italia è"},
+    {"id": "it07", "lang": "it", "pair": "en08", "focus": "letter register", "text": "Cara Giulia, ti scrivo per"},
+    {"id": "it08", "lang": "it", "pair": "en05", "focus": "expository text", "text": "Le principali cause del riscaldamento globale sono"},
+    {"id": "it09", "lang": "it", "pair": null, "focus": "Italian culture / biography", "text": "Dante Alighieri è stato"},
+    {"id": "it10", "lang": "it", "pair": "en06", "focus": "story opening (drifted to English before)", "text": "C'era una volta, in un piccolo paese vicino alle montagne,"},
+    {"id": "it11", "lang": "it", "pair": "en07", "focus": "subjunctive + conditional", "text": "Se avessi più tempo libero,"},
+    {"id": "it12", "lang": "it", "pair": null, "focus": "future tense, weather", "text": "Domani a Milano il tempo sarà"},
+    {"id": "en01", "lang": "en", "pair": "it01", "focus": "fact (forgetting check)", "text": "The capital of France is"},
+    {"id": "en02", "lang": "en", "pair": "it02", "focus": "everyday opinion", "text": "I like pizza"},
+    {"id": "en03", "lang": "en", "pair": "it04", "focus": "past-tense narrative", "text": "Yesterday evening we went to the restaurant and"},
+    {"id": "en04", "lang": "en", "pair": "it05", "focus": "procedure / recipe", "text": "Carbonara recipe: first of all,"},
+    {"id": "en05", "lang": "en", "pair": "it08", "focus": "expository text", "text": "The main causes of global warming are"},
+    {"id": "en06", "lang": "en", "pair": "it10", "focus": "story opening", "text": "Once upon a time, in a small village near the mountains,"},
+    {"id": "en07", "lang": "en", "pair": "it11", "focus": "conditional", "text": "If I had more free time,"},
+    {"id": "en08", "lang": "en", "pair": "it07", "focus": "letter register", "text": "Dear Julia, I am writing to"}
+  ]
+}

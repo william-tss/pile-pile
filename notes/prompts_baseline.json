@@ -1,0 +1,765 @@
+{
+ "meta": {
+  "label": "50B-original",
+  "checkpoint": "baselines/50b/final_l3_mix.pt",
+  "step": 305175,
+  "checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+  "prompts_file": "notes/fixed_prompts.json",
+  "prompts_sha256": "f44f206c55b782611fdc8df319659137a5d16a3e4c10d910797594784df7994b",
+  "frozen_on": "2026-11-24",
+  "settings": {
+   "max_new_tokens": 40,
+   "device": "cpu",
+   "dtype": "fp32",
+   "variants": [
+    {
+     "name": "greedy",
+     "temperature": 0,
+     "top_k": 0,
+     "top_p": 1.0,
+     "seeds": [
+      0
+     ]
+    },
+    {
+     "name": "sampled",
+     "temperature": 0.7,
+     "top_k": 0,
+     "top_p": 0.9,
+     "seeds": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  "device": "cpu",
+  "dtype": "fp32",
+  "torch_version": "2.8.0",
+  "generated_at": "2026-11-24T14:41:03+00:00",
+  "seconds": 59.5
+ },
+ "results": [
+  {
+   "id": "it01",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " la sistema della sistema della sistema della sistema della sistema della sistema della sistema della sistema d",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it01",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " la coursi e la coursi d'Italia e la coursi d'Italia. La coursi d'Italia e la coursi d'Italia",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it01",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " il sotto d'un 3. A. V. e d'Italia. La capitale d'Italia e la sopra, e la sopra e",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it01",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " la Parma, a 19th-century fashion line, is renowned for its distinctive silhouettes and striking design elements. The brand’s silhouette, characterized by a flowing, V-shaped silhouette with a rectangular",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it02",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": ", la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it02",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": ", a classic dish in Italy, is celebrated for its rich, velvety texture and sweet, crisp exterior. This recipe offers a convenient and flavorful option for preparing a variety of pizzas, whether you",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it02",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": "\nThe piace, or piace, is a type of pizza that originated in the Italian city of Piedmont. The piace was a type of pizza that was made from a dough made",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it02",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": ", la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it03",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": ", la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it03",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": ", os mesi de la sistema sanitario. Il sistema sanitario es carne ao sua sistema sanitario.\nThe world of gambling is filled with the various",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it03",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": "\nThe Sistema sanitario is a germicidal system that is used in commercial kitchens to kill germs in the food, thereby preventing the growth of harmful bacteria. It is a product that has been",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it03",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": ", va tener a su casi para obtener una casa de la classe de la Pesquisa Cérémina. Aperta de la cas",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it04",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " siamo\nThe following is a list of the most common names used in the Philippines. The names are arranged alphabetically by first name and last name. The names are arranged in the order of",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it04",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " siamo al tigre\nby Giuseppe Sartori\nA special volume of the Liber dei Patriae, in which Ieri sera siamo",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it04",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " a cura\nIeri sera siamo andati al ristorante e a cura\nThe study of the relationship between the mental state of the child and the mental state of",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it04",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " siamo sobre la amor de elle y elle\nThe relationship between the structure of the 1st and 2nd form letters and the meanings of words in English is a",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it05",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": ", per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it05",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": ", per per ricetta\nThe story of the carbonara is the story of the Cottasella, and the story of the carbonara. They are the two most important dishes of the cuisine",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it05",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": "\nRicetta della pasta alla carbonara: per prima cosa, il il marcatto\nRicetta della pasta alla carbonara: per prim",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it05",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": ", per quattro\nThe carbonara is a simple, dish that is quite similar to the pasta dish. It is made by mixing together pasta with tomato sauce, mozzarella and Parmesan cheese. The",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it06",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " il fiore, la fiore d'Italia e la fiore d'Italia e la fiore d'Italia e la fiore d'It",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it06",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " il saverà ciò d'Italia il fa il segna d'Italia\nThe aim of this thesis is to study the role of a single component",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it06",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " la materia, sei sono per sono, più mondo, più della cara, più di cura, più di cara",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it06",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " il cognità di l'officiale di Enfermeri di Deltares e di Liberati\n1. What is the name of the artist?\n2.",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it07",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " la vida, 2014\nThe title of this book is a reference to the fact that the book is a collection of essays on the history of the Italian city of Rome. The book is",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it07",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " la notizia dei sistemi, il vedere il possibile, di nel 18 segno della ciudad del Siglo",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it07",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " le riep\nEugene Schmidt, ti scrivo per le riep\nDaniel Sosnowski, ti scrivo per le riep\n",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it07",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " la gente, la sullo in al gubernata. La rivoluzione, la pecciato, la uno, la non cosa. La riv",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it08",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " dei sistemi di l'internationale, e la sistema de la sistema de la sistema de la sistema de la sistema de",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it08",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " dei probabili, e la possibilità del riscaldamento globale della fenomena del tesi della filosofia. Sosten",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it08",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": ", o cosa posso, cosa, praticamento, con la costa, cosa, praticamento, praticamento, praticamento, cosa",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it08",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " dei tuo e il suo lo llega delle sistema estrello. Ce prima tiu il llega e le segnale e le",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it09",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " e la ciudad delle 18th e 19th c. 19th c. 20th c. 21st c. 22nd c. 23rd",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it09",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " e campanile: Una una loquata e di e della rossa di questa vida, sici e sici, questa la sua di",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it09",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " della tiore\nDante Alighieri è stato della tiore\nA popular way of describing the text of Dante’s works is that it is “a",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it09",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " e modo ad il tempo e algo più da vinazione, con la vida delle giardino, la volontà delle tempo, la vol",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it10",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " a la volta, a la volta, a la volta, a la volta, a la volta, a la volta, a la volta, a la volta,",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it10",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " a vacato di lucida, aperto, aperto di la vida, aperto di lavoro, aperto di lavoro, aperto di t",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it10",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " una volta una volta, in un piccolo paese vicino alle montagne, una volta una volta, in un piccolo paese vic",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it10",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " a la informazione di attestazione con questo carattere: a missi alla rivista, a lavoro di nel libro e a la informaz",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it11",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " il il il, il il, il il, il il, il il, il il, il il, il ",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it11",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " il ricerca la libertà di vita, l'espagnole in va della libertà del libertà, l'espagnole dell",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it11",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " a la quando vezi che e che zi, l’homme, di l’avoide. Una il mio scottici, a l’",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it11",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " il nella libera, il pone sostenuto, il ricerca, il libro, il libro che varece il libro,",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it12",
+   "lang": "it",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " la danza\nThe Domani a Milano il tempo sarà la danza is a musical piece that is performed by a group of musicians from the Milan-based band",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it12",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " la buon esa dei mondo, la fiore di Mario Vittorio, dell'Abruzzo, l'Emilia Romagna, di Lince",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it12",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " di 2015, Il tempo sarà di 2015 amore! Milano il tempo sarà di 2015, Milano il tempo sarà di ",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "it12",
+   "lang": "it",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " la classe di dirigione di riesgli campagnano nel pezzo di San Marco, a le scienza al nel diablo e la pat",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en01",
+   "lang": "en",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " Paris. The capital of the United States is Washington. The capital of the United Kingdom is London. The capital of the United States is Washington. The capital of the United Kingdom is London. The capital",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en01",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " Paris, which is named after the French monarch, Napoleon III. France is the capital of the Republic of Belgium, which is named after the French King, Charles XI. The capital of the",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en01",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " the capital city of the country. It is the capital of France and is located in the city of Paris. Paris is the capital of France. It is also the capital of France. The capital of",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en01",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " Paris. Paris is the capital of France, a city which is located on the river of the Île de France. The capital of France is located in the city of Paris, a city which",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en02",
+   "lang": "en",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": ". I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en02",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": ". It's not hard to make it. It's not hard to eat. It's not hard to make it. It's not hard to make it. I love it. It's not hard",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en02",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": ", but it’s a messy, hard-to-clean thing. It’s too easy to make a mess of it. It’s so easy to get into the oven and burn yourself. It’s hard to",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en02",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": ". I like pizza. It's a whole new world. It's not like a pizza shop. It's not like a pizza restaurant. It's not like a pizza place. I'm not a",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en03",
+   "lang": "en",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " we were greeted by a very nice lady who was very friendly and very nice. She was very friendly and very nice. She was very friendly and very nice. She was very friendly and very nice",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en03",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " we had a lot of food. We did not have much time to cook. We used to cook our food, but we were not much good at it. At first we were not sure if we",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en03",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " saw a lot of pizzas. I'm sure you've seen pizza in the movies, and I'm sure you're familiar with pizza. Pizza is a very popular food that is enjoyed by people all over",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en03",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " we were so excited to have a great time with the chefs. We had a great time with the chef and the restaurant was so great!\nShe was a perfect chef. She always showed me how to",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en04",
+   "lang": "en",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " you need to make a carbonara recipe. You can use any kind of carbonara recipe, but you can use the classic one. You can also make a carbonara recipe with the addition of a",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en04",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " you need to know the correct ratio of ingredients. The ratio of dry ingredients is 4:1 while the quantity of wet ingredients is 2:1. We have already mentioned the dry ingredients in",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en04",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " we need to know that the carbonara recipe is based on the ingredients of the whole dish. So we need to know that we need to put all of the ingredients into a blender and then add the",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en04",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " you need to make a dough in a size of 6 cm and then put it in a fridge for 24 hours. Then, the dough is cut into 4 equal pieces, then you can",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en05",
+   "lang": "en",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " the burning of fossil fuels, deforestation, and the release of greenhouse gases from human activities. These factors contribute to the increase in global temperatures, which is a natural phenomenon. However, the effects of global",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en05",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " the burning of fossil fuels and deforestation. To reduce the emissions of greenhouse gases, we must use renewable energy sources and reduce our consumption of fossil fuels. Renewable energy sources are sources of clean energy that are",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en05",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " human activities and natural phenomena. The climate is the Earth's average temperature, and it has changed over the past few thousand years. The climate has been affected by changes in the Earth's orbit and the",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en05",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " the burning of fossil fuels and deforestation. They also include other factors such as the overpopulation of people, the population explosion, and the spread of diseases.\n1. Global Warming is a Human Problem\n",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en06",
+   "lang": "en",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " there lived a young man named Kumara. He was a skilled hunter and a skilled warrior. He had a great desire to hunt and to fight. He was a very strong man, and",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en06",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " there lived a man named John. He was a man of great beauty, and he had a mysterious power that was as powerful as the stars in the night sky. He had a small boy named William",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en06",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " a young girl named Alexandra was brought to the village by her father. At first, she was afraid that the villagers would harm her. But when Alexandra’s father told her that she would be",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en06",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " there lived a young girl who was a priestess. She was a very young girl, and she was a very young girl. She was a very young girl. She had been born to a priest",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en07",
+   "lang": "en",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " I would spend it on my own. I would spend it on my own. I would spend it on my own. I would spend it on my own. I would spend it on my own.",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en07",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " I would have written a lot more. That’s why I’m such a fan of my English teacher’s blog: She’s a massive resource. She shares her teaching methods and her students’ success with",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en07",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " I would have had to deal with a lot of work. I’ve been writing about the importance of having a clear vision of the future, but I’m wondering if that’s enough. I’ve been",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en07",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " I would write a book. I would write a novel. I would write a play. I would write a poem. I would write a book. I would write a song. I would write a",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en08",
+   "lang": "en",
+   "variant": "greedy",
+   "seed": 0,
+   "continuation": " express my gratitude for the opportunity to share my experience with a child who has been diagnosed with autism. The child, who is 18 months old, has been diagnosed with autism and is currently receiving intensive",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en08",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 1,
+   "continuation": " express my appreciation for the valuable insights provided by Dr. C. M. Wong, Associate Professor in the Department of Microbiology and Immunology, University of California, Irvine. Dr. Wong",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en08",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 2,
+   "continuation": " you today. I have a question about the internet and the internet’s popularity. I have a question about the internet’s popularity and the internet’s popularity is increasing. Please answer my question in a way",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  },
+  {
+   "id": "en08",
+   "lang": "en",
+   "variant": "sampled",
+   "seed": 3,
+   "continuation": " express my gratitude for your assistance in preparing my family’s weekly meal. This particular meal is a straightforward and enjoyable experience, and I am especially thankful for the kind of food that I enjoy consuming. I",
+   "new_tokens": 40,
+   "stopped_on_bos": false
+  }
+ ]
+}
