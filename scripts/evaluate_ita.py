@@ -20,6 +20,7 @@ import argparse
 import importlib.util
 import json
 from pathlib import Path
+import sys
 
 import torch
 from lm_eval import simple_evaluate
@@ -29,15 +30,9 @@ from lm_eval.tasks._yaml_loader import load_yaml
 ROOT = Path(__file__).resolve().parents[1]
 TASK_DIR = ROOT / "evals/ita_eval"
 
-# Dataset repository and pinned revision (checked on 2026-11-25).
-DATASETS = {
-    "hellaswag_ita_mp": ("RiTA-nlp/hellaswag_ita", "dfe58f10e1b4de94ae95fd86b02385027b938ad2"),
-    "arc_easy_ita_mp": ("RiTA-nlp/ai2_arc_ita", "e1987bacf2849d530138e6719966af7a1e6d6750"),
-    "xcopa_it": ("cambridgeltl/xcopa", "042f78955ba48e6404616762fa6e05e839c3907a"),
-    # The main branch only has a loading script, which datasets 5.x refuses to run; this is
-    # the Hub's automatic parquet conversion (refs/convert/parquet) of the same data.
-    "itacola_mp": ("gsarti/itacola", "e4130d4f2ecf193830785abe0b85b60d6fb44731"),
-}
+sys.path.insert(0, str(ROOT))
+# Dataset repository and pinned revision per task; shared with decontamination.py.
+from ita_benchmarks import DATASETS  # noqa: E402
 
 
 def load_harness_class():
