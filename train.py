@@ -221,6 +221,12 @@ def parse_args():
 
     p.add_argument("--seed", type=int, default=1337)
     p.add_argument("--resume", type=Path, default=None)
+    p.add_argument(
+        "--init-weights", type=Path, default=None,
+        help="Start a NEW training stage from the model weights of a trusted checkpoint "
+             "(continued pretraining): fresh optimizer, step 0, new schedule. "
+             "Cannot be combined with --resume.",
+    )
     return p.parse_args()
 
 
@@ -291,6 +297,59 @@ def wsd_lr(
         return 0.0
     frac = min(1.0, decay_index / (decay_steps - 1))
     return base_lr * (1.0 - frac)
+
+
+# Config fields that only select kernels or memory strategies; they do not change the
+# function the model computes, so a training run may set them differently from the source.
+RUNTIME_CONFIG_FIELDS = {"attn_backend", "loss_backend", "ce_chunk_size", "gradient_checkpointing"}
+
+
+def load_initial_weights(model: MiniPLE, path: Path) -> dict[str, Any]:
+    """Copy only the model weights of a trusted checkpoint into `model`.
+
+    Used by --init-weights to start a new training stage from pretrained weights. The
+    optimizer state, step, schedule, data positions and RNG states of the checkpoint are
+    deliberately ignored. Raises ValueError unless the architecture and every tensor name
+    and shape match. Returns the lineage record stored with the new run.
+    """
+    # Only load instructor or self-produced checkpoints: full training states use pickle.
+    state = torch.load(path, map_location="cpu", weights_only=False)
+    for key in ("model", "model_config"):
+        if key not in state:
+            raise ValueError(f"{path} has no '{key}' entry; not a MiniPLE training checkpoint")
+    source_cfg = MiniPLEConfig.from_checkpoint(state["model_config"])
+    differences = [
+        f"{name}: checkpoint={getattr(source_cfg, name)!r}, model={getattr(model.cfg, name)!r}"
+        for name in asdict(source_cfg)
+        if name not in RUNTIME_CONFIG_FIELDS and getattr(source_cfg, name) != getattr(model.cfg, name)
+    ]
+    if differences:
+        raise ValueError("Architecture mismatch with --init-weights checkpoint: " + "; ".join(differences))
+
+    weights = state["model"]
+    expected = model.state_dict()
+    missing = sorted(set(expected) - set(weights))
+    unexpected = sorted(set(weights) - set(expected))
+    shapes = [f"{name}: checkpoint={tuple(weights[name].shape)}, model={tuple(expected[name].shape)}"
+              for name in sorted(set(expected) & set(weights))
+              if tuple(weights[name].shape) != tuple(expected[name].shape)]
+    if missing or unexpected or shapes:
+        raise ValueError(f"Tensor mismatch with --init-weights checkpoint: missing={missing}, "
+                         f"unexpected={unexpected}, shape={shapes}")
+    model.load_state_dict(weights, strict=True)
+
+    source_step = int(state["step"]) + 1 if "step" in state else None
+    tokens_per_step = (state.get("schedule") or {}).get("tokens_per_step")
+    lineage = {
+        "path": str(path),
+        "sha256": sha256_file(path),
+        "source_completed_steps": source_step,
+        "source_training_tokens": (source_step * int(tokens_per_step)
+                                   if source_step is not None and tokens_per_step else None),
+        "loaded": "model weights only (fresh optimizer, step 0, new schedule)",
+    }
+    del state, weights
+    return lineage
 
 
 def save_checkpoint(
@@ -504,7 +563,13 @@ def main():
 
     prepared_files = meta.get("files", {})
     ckpt = None
-    if args.resume is not None:
+    if args.resume is not None and args.init_weights is not None:
+        raise ValueError("--init-weights starts a new stage and --resume continues one; use only one")
+    if args.init_weights is not None:
+        # Course architecture with its full context; --seq-len may be shorter for training.
+        # load_initial_weights checks that the checkpoint has exactly this architecture.
+        cfg = MiniPLEConfig(vocab_size=vocab_size)
+    elif args.resume is not None:
         # Check optimizer format before constructing the model.
         ckpt = torch.load(args.resume, map_location="cpu", weights_only=False)
         if ckpt.get("optimizer", {}).get("muon_version") != 1:
@@ -519,6 +584,12 @@ def main():
     cfg.gradient_checkpointing = args.grad_checkpointing
     cfg.ce_chunk_size = args.ce_chunk_size
     raw_model = MiniPLE(cfg).to(device)
+    init_lineage = None
+    if args.init_weights is not None:
+        init_lineage = load_initial_weights(raw_model, args.init_weights)
+        print(f"initialized model weights from {args.init_weights} "
+              f"(sha256 {init_lineage['sha256'][:16]}…, source tokens "
+              f"{init_lineage['source_training_tokens']}); fresh optimizer, new schedule")
     print(f"device: {device}; autocast dtype: {dtype}")
     print(
         f"trainable parameters: {raw_model.num_parameters():,} "
@@ -647,6 +718,8 @@ def main():
         "decay_data": "l3_mix",
         "decay_required_tokens": required_tokens,
         "dtype": str(dtype),
+        # Adaptation lineage: which pretrained weights this stage started from (None = scratch).
+        "init_weights": init_lineage,
     }
 
     print(f"effective tokens/update: {tokens_per_step:,}")
@@ -734,6 +807,8 @@ def main():
                     f"Resume peak-LR mismatch: checkpoint={ckpt_lr}, current={schedule['lr']}. "
                     "Keep --lr unchanged when resuming/branching."
                 )
+            # A resumed adaptation run keeps the lineage recorded when the stage started.
+            schedule["init_weights"] = ckpt_schedule.get("init_weights")
         start_step = int(ckpt["step"]) + 1
         restore_loader_states(
             ckpt.get("loader_states", {}),
@@ -774,6 +849,7 @@ def main():
     window_start = time.perf_counter()
     log_metrics(args.out_dir, "start", step=start_step, total_steps=total_steps,
                 resume=str(args.resume) if args.resume else None,
+                init_weights=schedule["init_weights"],
                 args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                 model_config=asdict(cfg), schedule=schedule)
 
