@@ -43,3 +43,7 @@ For speed claims, measure the matched reference and candidate using the same tim
 ## Communicate evidence
 
 State what changed, why, what was actually checked, the measured result, and remaining limitations. Distinguish a proposed experiment, a running job, a completed run, and a verified score. Explain error messages instead of weakening protections until a run starts. Keep the final submission reproducible and readable by a reviewer who did not see the chat.
+
+## Team rules (local addition)
+
+This team also follows `CONTRIBUTING.md`: one branch per task, changes reach `main` only through a reviewed pull request, everything in English, and every result recorded in `notes/LEDGER.md`.

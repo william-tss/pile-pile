@@ -1,4 +1,5 @@
 @AGENTS.md
+@CONTRIBUTING.md
 
 ## Our project context
 
