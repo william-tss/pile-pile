@@ -47,3 +47,75 @@ RUN_50B_INIT_CHECK=1 .venv/bin/python -m unittest tests.test_init_weights -v  # 
 it is exercised in the Phase 5C mini-run on the Mac. `scripts/train.sh` is unchanged and still
 launches only scratch or `--resume` runs; the adaptation launcher comes with the Italian data
 and mixture options.
+
+## `train_adapt.py`: continued pretraining with Italian data and English replay (2026-11-25)
+
+**What.** A separate training script for the adaptation stage. It reuses `train.py`'s loader,
+MuonAdamW optimizer, WSD schedule (`wsd_lr`), `evaluate`, `save_checkpoint` and
+`load_initial_weights`, and leaves the course recipe in `train.py` unchanged.
+
+**Why a separate script.** `train.py`'s `main()` is built around the English curriculum (fixed
+file names, fixed L2/QA/style mixture, metadata checks that reject other data). Adapting it
+would rewrite most of that function; a separate script keeps the course recipe and its checks
+intact and makes our stage short and testable. Cost: the inner training loop exists twice;
+the tests below check the behaviour that matters.
+
+**Behaviour.**
+
+- Starts from `--init-weights` (weights only) or continues this run with `--resume latest.pt`;
+  exactly one of the two.
+- Data: `--ita-dir` (a `prepare_data_ita.py` corpus; train.bin/dev.bin sha256 must match its
+  metadata), `--replay-dir` (course `prepare_data.py` corpus; `stage1_l2.bin` is the replay),
+  `--val-file` (frozen course validation, sha256 checked).
+- Mixture: `--replay r`; micro-batch k is English if floor((k+1)·r) > floor(k·r). The English share
+  is exact up to one micro-batch on every prefix, deterministic, and Italian is read in the same
+  order for every r (R2 sees a prefix of R1's Italian stream).
+- No data repetition: the run refuses to start if a source is too small for the schedule, and
+  stops if a loader would wrap.
+- Schedule: linear warmup (`--warmup-tokens`), constant peak, linear decay to zero over the last
+  `--decay-fraction` of the steps; separate peak LRs for Muon and AdamW; full-vocabulary softmax.
+- Evaluation at step 0 and every `--eval-interval` steps: full-vocabulary CE on the first
+  `--eval-sequences` × `--eval-seq-len` (default 2048, the course protocol) tokens of the Italian
+  dev set and of the frozen English validation.
+- Logs (`metrics.jsonl`): train loss overall and per language, tokens seen per language, LR,
+  gradient norm, throughput, optimizer diagnostics; validation events; `complete` with the final
+  checkpoint sha256. `status` file; `job.lock` prevents two jobs in one directory; a fresh run
+  refuses a directory that already contains a run.
+- Checkpoints: `latest.pt` every `--save-interval` steps, `final.pt` at the end, with the schedule,
+  data hashes and the `init_weights` lineage. Resume checks every schedule, optimizer and data
+  field and restores model, optimizer, scaler, loader positions, mixer position, token counters
+  and RNG states.
+- `--stop-after-steps N` stops after N steps without changing the schedule (tests, pilots on
+  the Mac).
+
+**Tests** (`tests/test_train_adapt.py`):
+
+- tiny model, synthetic data, CPU: English share exact on every prefix (r = 0, 0.1, 0.25, 0.3);
+  mixer resume continues the same sequence; **8 steps straight = 3 steps + resume + 5 steps,
+  identical final weights**; token accounting (25% replay → 4 of 16 micro-batches English);
+  step-0 dev loss equals `evaluate` on the initial model; LR factors per step; refusal of an
+  existing run, of a resume with a different LR, of a schedule that would repeat data, of a
+  changed corpus file;
+- real 50B, opt-in (`RUN_50B_INIT_CHECK=1`, about 4.5 min on the Mac CPU): at step 0, with
+  `data/ita_v2` and `data/eng_replay_v1`, the English validation loss is **2.796270**, equal to
+  `scripts/evaluate_loss.py` on the original checkpoint; the 50B's loss on the Italian dev set
+  (128 × 2048 tokens, CPU fp32) is **4.189227**; one training step runs.
+
+**Mini-run on the Mac** (2026-11-25, `runs/mini_mac_replay10`, not a result for the report):
+
+```bash
+.venv/bin/python train_adapt.py --init-weights baselines/50b/final_l3_mix.pt --ita-dir data/ita_v2 \
+  --replay-dir data/eng_replay_v1 --replay 0.1 --out-dir runs/mini_mac_replay10 --total-tokens 122880 \
+  --micro-batch 4 --seq-len 512 --grad-accum 1 --warmup-tokens 20480 --decay-fraction 0.2 \
+  --lr 1.5e-4 --muon-lr 2e-4 --eval-interval 20 --eval-sequences 16 --eval-batch 4 --save-interval 0 \
+  --log-interval 10 --device mps --dtype fp32 --attn sdpa --loss-backend chunked
+```
+
+60 steps of 2,048 tokens (10% English) in 2.5 min on MPS. On 16 evaluation sequences: Italian
+dev loss 4.068 → 3.819 → 3.688 → 3.607 (steps 0/20/40/60), English validation loss 2.884 → 2.965
+→ 3.103 → 3.145. The whole chain works (loading, mixture, schedule, evaluation, final checkpoint).
+Gradient norms were 4–9 (clipped at 1.0) versus about 0.5 at the end of the original 50B training;
+batches here are 80× smaller than on the GPU, so this is only a point to watch in the GPU pilots.
+
+**Not covered yet.** GPU-specific paths (`--compile`, FlashAttention, bf16, Liger) are exercised
+only on the 3090; a launcher script for the GPU runs and the Phase 4 evaluation tools are next.
