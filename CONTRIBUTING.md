@@ -42,9 +42,12 @@ ledger, reports, commit messages, PR titles and descriptions.
 
    plus any check specific to the change (for example a correctness test, or a small run).
 4. Push and open the PR against `main`; fill in the template (what, why, roadmap phase, how it
-   was checked, what is not covered):
+   was checked, what is not covered). A clone that also has the instructor's `upstream` remote
+   must first tell `gh` which repository to use, once, otherwise `gh pr create` may target the
+   instructor's repository:
 
    ```bash
+   gh repo set-default william-tss/pile-pile   # once per clone
    git push -u origin data/fineweb-filters
    gh pr create --base main
    ```
