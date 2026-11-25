@@ -1,0 +1,21 @@
+# From RiTA-nlp/ita-eval@1844a8f (lm_eval/tasks/ita_eval/hellaswag/hellaswag_ita.yaml), CC-BY-4.0.
+task: hellaswag_ita_mp
+dataset_path: RiTA-nlp/hellaswag_ita
+dataset_name: null
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: null
+process_docs: !function ita_utils.process_hellaswag
+doc_to_text: "{{query}}"
+doc_to_target: "{{label}}"
+doc_to_choice: "choices"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 0.0
