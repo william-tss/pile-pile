@@ -1,0 +1,410 @@
+"""Continued pretraining of a MiniPLE checkpoint on Italian, with optional English replay (track F).
+
+A NEW training stage: only the model weights of --init-weights are loaded (train.py's
+load_initial_weights); the optimizer, step counter and learning-rate schedule start fresh. The
+course recipe in train.py is not changed; this script reuses its loader, optimizer, schedule,
+evaluation and checkpoint helpers.
+
+Data (all verified before training):
+  --ita-dir     a corpus from prepare_data_ita.py (train.bin for training, dev.bin for evaluation);
+                file sha256 must match its metadata.json
+  --replay-dir  a corpus from the course prepare_data.py; its stage1_l2.bin is the English replay
+  --val-file    the frozen course English validation (sha256 checked)
+
+Mixture: --replay r makes a fixed, deterministic share r of the micro-batches English. Micro-batch
+k (counted from the start of the run) is English if floor((k+1)*r) > floor(k*r), so over any
+prefix the English share is r up to one micro-batch, and runs with different r read the Italian
+stream in the same order. Data is never repeated: the run stops before starting if a source is
+too small for the scheduled tokens.
+
+Schedule: linear warmup (--warmup-tokens), constant peak, linear decay to zero over the last
+--decay-fraction of the steps (train.wsd_lr). Full-vocabulary softmax for every step.
+
+Logs: metrics.jsonl (start / train / validation / complete events). Validation reports the
+full-vocabulary next-token CE on the first --eval-sequences x --eval-seq-len (default 2048) tokens of the Italian dev
+set and of the frozen English validation, at step 0 and every --eval-interval steps.
+
+Examples:
+  # R2-like run on the GPU (10% English replay, 1B tokens)
+  python train_adapt.py --init-weights baselines/50b/final_l3_mix.pt --ita-dir data/ita_v2 \
+      --replay-dir data/eng_replay_v1 --replay 0.1 --total-tokens 1000000000 --out-dir runs/r2
+  # resume after an interruption (same arguments plus --resume, without --init-weights)
+  python train_adapt.py --resume runs/r2/latest.pt --ita-dir data/ita_v2 ... --out-dir runs/r2
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict
+import fcntl
+from fractions import Fraction
+import json
+import math
+from pathlib import Path
+import random
+import time
+from typing import Any
+
+import numpy as np
+import torch
+
+from model import MiniPLE, MiniPLEConfig
+from train import (MemmapTokenLoader, autocast_context, choose_device, choose_dtype, evaluate,
+                   load_initial_weights, log_metrics, make_optimizer, save_checkpoint, sha256_file,
+                   wsd_lr)
+from validation_reference import verify_validation_reference
+
+ROOT = Path(__file__).resolve().parent
+ITA_FORMAT = "miniple-ita-v1"
+SCHEDULE_KIND = "italian-adaptation-v1"
+
+
+class LanguageMixer:
+    """Deterministic micro-batch language choice with an exact long-run English share."""
+
+    def __init__(self, replay: float):
+        if not 0 <= replay < 1:
+            raise ValueError("--replay must be in [0, 1)")
+        self.share = Fraction(str(replay)).limit_denominator(10_000)
+        self.index = 0
+
+    def english_before(self, n: int) -> int:
+        """How many of the first n micro-batches are English."""
+        return math.floor(n * self.share)
+
+    def next(self) -> str:
+        k = self.index
+        self.index += 1
+        return "eng" if self.english_before(k + 1) > self.english_before(k) else "ita"
+
+    def state_dict(self) -> dict[str, Any]:
+        return {"index": self.index, "share": str(self.share)}
+
+    def load_state_dict(self, state: dict[str, Any]) -> None:
+        if state["share"] != str(self.share):
+            raise ValueError(f"Resume replay mismatch: checkpoint={state['share']}, current={self.share}")
+        self.index = int(state["index"])
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--ita-dir", type=Path, required=True)
+    p.add_argument("--replay-dir", type=Path)
+    p.add_argument("--replay", type=float, default=0.0, help="Share of English micro-batches, in [0, 1)")
+    p.add_argument("--val-file", type=Path, default=ROOT / "baselines/validation/val_l2.bin")
+    p.add_argument("--init-weights", type=Path, help="Pretrained checkpoint; only its model weights are loaded")
+    p.add_argument("--resume", type=Path, help="latest.pt of this run, to continue after an interruption")
+    p.add_argument("--out-dir", type=Path, required=True)
+
+    p.add_argument("--total-tokens", type=int, required=True, help="Training tokens of the whole stage")
+    p.add_argument("--decay-fraction", type=float, default=0.2, help="Share of steps for the final linear decay")
+    p.add_argument("--warmup-tokens", type=int, default=10_000_000)
+    p.add_argument("--lr", type=float, default=6e-4, help="AdamW peak LR (embeddings, norms, sinks)")
+    p.add_argument("--muon-lr", type=float, default=8e-4, help="Muon peak LR (hidden matrices)")
+    p.add_argument("--muon-momentum", type=float, default=0.95)
+    p.add_argument("--muon-ns-steps", type=int, default=5)
+    p.add_argument("--weight-decay", type=float, default=0.1)
+    p.add_argument("--beta1", type=float, default=0.9)
+    p.add_argument("--beta2", type=float, default=0.95)
+    p.add_argument("--grad-clip", type=float, default=1.0)
+    p.add_argument("--micro-batch", type=int, default=20)
+    p.add_argument("--grad-accum", type=int, default=4)
+    p.add_argument("--seq-len", type=int, default=2048)
+
+    p.add_argument("--eval-interval", type=int, default=250, help="Optimizer steps between evaluations (0: start and end only)")
+    p.add_argument("--eval-sequences", type=int, default=128)
+    p.add_argument("--eval-batch", type=int, help="Sequences per evaluation batch (default: --micro-batch)")
+    p.add_argument("--eval-seq-len", type=int, default=2048,
+                   help="Evaluation sequence length; 2048 is the course protocol, keep it for comparable numbers")
+    p.add_argument("--save-interval", type=int, default=500, help="Optimizer steps between latest.pt saves (0: off)")
+    p.add_argument("--log-interval", type=int, default=10)
+    p.add_argument("--stop-after-steps", type=int,
+                   help="Stop (and save latest.pt) after this many steps without changing the schedule; for tests")
+
+    p.add_argument("--attn", choices=["auto", "flash", "sdpa"], default="auto")
+    p.add_argument("--loss-backend", choices=["auto", "torch", "liger", "chunked"], default="auto")
+    p.add_argument("--compile", action="store_true")
+    p.add_argument("--compile-mode", default="max-autotune-no-cudagraphs")
+    p.add_argument("--grad-checkpointing", action="store_true")
+    p.add_argument("--ce-chunk-size", type=int, default=2048)
+    p.add_argument("--device", default="auto")
+    p.add_argument("--dtype", choices=["auto", "bf16", "fp16", "fp32"], default="auto")
+    p.add_argument("--seed", type=int, default=1337)
+    args = p.parse_args(argv)
+
+    if (args.init_weights is None) == (args.resume is None):
+        p.error("give exactly one of --init-weights (new stage) or --resume (continue this run)")
+    if args.replay > 0 and args.replay_dir is None:
+        p.error("--replay > 0 needs --replay-dir")
+    if not 0 < args.decay_fraction <= 1:
+        p.error("--decay-fraction must be in (0, 1]")
+    for name in ("total_tokens", "micro_batch", "grad_accum", "seq_len", "eval_sequences", "log_interval",
+                 "ce_chunk_size", "warmup_tokens"):
+        if getattr(args, name) <= 0:
+            p.error(f"--{name.replace('_', '-')} must be positive")
+    if args.eval_batch is None:
+        args.eval_batch = args.micro_batch
+    return args
+
+
+def load_italian(ita_dir: Path) -> dict[str, Any]:
+    meta = json.loads((ita_dir / "metadata.json").read_text())
+    if meta.get("format") != ITA_FORMAT or meta.get("vocab_size") != 32_768 or meta.get("dtype") != "uint16":
+        raise ValueError(f"{ita_dir} is not a {ITA_FORMAT} corpus from prepare_data_ita.py")
+    for split in ("train", "dev"):
+        record = meta["splits"][split]
+        path = ita_dir / record["file"]
+        if path.stat().st_size != record["tokens"] * 2:
+            raise ValueError(f"{path}: size does not match metadata")
+        if sha256_file(path) != record["sha256"]:
+            raise ValueError(f"{path}: sha256 does not match metadata; the frozen corpus was changed")
+    return meta
+
+
+def schedule_for(args, mixer: LanguageMixer, sources: dict[str, Any]) -> dict[str, Any]:
+    tokens_per_step = args.micro_batch * args.seq_len * args.grad_accum
+    total_steps = args.total_tokens // tokens_per_step
+    decay_steps = max(1, round(total_steps * args.decay_fraction))
+    stage1_steps = total_steps - decay_steps
+    warmup_steps = max(1, math.ceil(args.warmup_tokens / tokens_per_step))
+    if total_steps < 2 or warmup_steps >= stage1_steps:
+        raise ValueError(f"Schedule too short: {total_steps} steps, warmup {warmup_steps}, "
+                         f"stable phase ends at step {stage1_steps}")
+    microbatches = total_steps * args.grad_accum
+    eng_microbatches = mixer.english_before(microbatches)
+    ita_microbatches = microbatches - eng_microbatches
+    tokens_per_microbatch = args.micro_batch * args.seq_len
+    needed = {"ita": ita_microbatches * tokens_per_microbatch + 1,
+              "eng": eng_microbatches * tokens_per_microbatch + 1 if eng_microbatches else 0}
+    for lang, count in needed.items():
+        available = sources[lang]["tokens"] if lang in sources else 0
+        if count > available:
+            raise ValueError(f"{lang} source has {available:,} tokens but the schedule needs {count:,}; "
+                             "data is never repeated, so reduce --total-tokens or prepare more data")
+    return {
+        "kind": SCHEDULE_KIND,
+        "micro_batch": args.micro_batch, "grad_accum": args.grad_accum, "seq_len": args.seq_len,
+        "tokens_per_step": tokens_per_step, "total_steps": total_steps, "stage1_steps": stage1_steps,
+        "decay_steps": decay_steps, "warmup_steps": warmup_steps,
+        "total_scheduled_tokens": total_steps * tokens_per_step,
+        "replay": str(mixer.share),
+        "ita_microbatches": ita_microbatches, "eng_microbatches": eng_microbatches,
+        "ita_tokens": ita_microbatches * tokens_per_microbatch,
+        "eng_tokens": eng_microbatches * tokens_per_microbatch,
+        "lr": args.lr, "muon_lr": args.muon_lr, "muon_momentum": args.muon_momentum,
+        "weight_decay": args.weight_decay, "beta1": args.beta1, "beta2": args.beta2,
+        "grad_clip": args.grad_clip, "warmup_tokens": args.warmup_tokens,
+        "decay_fraction": args.decay_fraction,
+        "sources": {lang: {k: v for k, v in s.items() if k != "path"} for lang, s in sources.items()},
+        "softmax": "full",
+    }
+
+
+# Keys that must be equal when resuming (everything except lineage-only fields).
+RESUME_KEYS = ("kind", "micro_batch", "grad_accum", "seq_len", "tokens_per_step", "total_steps",
+               "stage1_steps", "decay_steps", "warmup_steps", "replay", "lr", "muon_lr", "muon_momentum",
+               "weight_decay", "beta1", "beta2", "grad_clip", "sources", "dtype")
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    lock = (args.out_dir / "job.lock").open("w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(f"Another job is using {args.out_dir}")
+    if args.resume is None and any((args.out_dir / n).exists() for n in ("metrics.jsonl", "latest.pt", "final.pt")):
+        lock.close()
+        raise SystemExit(f"{args.out_dir} already contains a run; use a new --out-dir or --resume")
+    status = args.out_dir / "status"
+    status.write_text("preparing\n")
+    try:
+        run(args)
+    except BaseException as exc:
+        status.write_text(f"failed ({type(exc).__name__})\n")
+        raise
+    finally:
+        lock.close()
+
+
+def run(args):
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    torch.set_float32_matmul_precision("high")
+    device = choose_device(args.device)
+    dtype = choose_dtype(args.dtype, device)
+
+    # Data checks before any model work.
+    meta = load_italian(args.ita_dir)
+    verify_validation_reference(args.val_file)
+    sources = {
+        "ita": {"path": args.ita_dir / "train.bin", "tokens": meta["splits"]["train"]["tokens"],
+                "sha256": meta["splits"]["train"]["sha256"]},
+        "dev": {"path": args.ita_dir / "dev.bin", "tokens": meta["splits"]["dev"]["tokens"],
+                "sha256": meta["splits"]["dev"]["sha256"]},
+        "val": {"path": args.val_file, "tokens": args.val_file.stat().st_size // 2,
+                "sha256": sha256_file(args.val_file)},
+    }
+    if args.replay > 0:
+        path = args.replay_dir / "stage1_l2.bin"
+        course_meta = json.loads((args.replay_dir / "metadata.json").read_text())
+        if course_meta.get("vocab_size") != 32_768 or path.stat().st_size // 2 != course_meta["files"]["stage1_l2.bin"]:
+            raise ValueError(f"{args.replay_dir} is not a complete course prepare_data.py corpus")
+        sources["eng"] = {"path": path, "tokens": path.stat().st_size // 2, "sha256": sha256_file(path)}
+    mixer = LanguageMixer(args.replay)
+    schedule = schedule_for(args, mixer, sources)
+    schedule["dtype"] = str(dtype)
+
+    # Model: architecture from the checkpoint, runtime options from the command line.
+    ckpt = None
+    if args.resume is not None:
+        ckpt = torch.load(args.resume, map_location="cpu", weights_only=False)
+        previous = ckpt.get("schedule") or {}
+        mismatched = [k for k in RESUME_KEYS if previous.get(k) != schedule.get(k)]
+        if previous.get("kind") != SCHEDULE_KIND or mismatched:
+            raise ValueError(f"Resume mismatch with {args.resume}: {mismatched or ['not an adaptation checkpoint']}")
+        source_config = ckpt["model_config"]
+    else:
+        source_config = torch.load(args.init_weights, map_location="cpu", weights_only=False)["model_config"]
+    cfg = MiniPLEConfig.from_checkpoint(source_config)
+    if args.seq_len > cfg.max_seq_len:
+        raise ValueError(f"--seq-len exceeds the model context {cfg.max_seq_len}")
+    cfg.attn_backend, cfg.loss_backend = args.attn, args.loss_backend
+    cfg.gradient_checkpointing, cfg.ce_chunk_size = args.grad_checkpointing, args.ce_chunk_size
+    raw_model = MiniPLE(cfg).to(device)
+    if ckpt is None:
+        schedule["init_weights"] = load_initial_weights(raw_model, args.init_weights)
+    else:
+        schedule["init_weights"] = ckpt["schedule"]["init_weights"]
+    optimizer = make_optimizer(raw_model, args, device)
+    scaler = torch.amp.GradScaler(device.type, enabled=(device.type in {"cuda", "mps"} and dtype == torch.float16))
+
+    loaders = {"ita": MemmapTokenLoader(sources["ita"]["path"], args.micro_batch, args.seq_len, device, args.seed + 10)}
+    if "eng" in sources:
+        loaders["eng"] = MemmapTokenLoader(sources["eng"]["path"], args.micro_batch, args.seq_len, device, args.seed + 20)
+    if args.eval_seq_len > cfg.max_seq_len:
+        raise ValueError(f"--eval-seq-len exceeds the model context {cfg.max_seq_len}")
+    dev_loader = MemmapTokenLoader(sources["dev"]["path"], args.eval_batch, args.eval_seq_len, device, args.seed + 30)
+    val_loader = MemmapTokenLoader(sources["val"]["path"], args.eval_batch, args.eval_seq_len, device, args.seed + 40)
+    counters = {"ita_tokens": 0, "eng_tokens": 0}
+
+    start_step = 0
+    if ckpt is not None:
+        raw_model.load_state_dict(ckpt["model"], strict=True)
+        optimizer.load_state_dict(ckpt["optimizer"])
+        scaler.load_state_dict(ckpt["scaler"])
+        states = ckpt["loader_states"]
+        for lang, loader in loaders.items():
+            loader.load_state_dict(states[lang])
+        mixer.load_state_dict(states["mixer"])
+        counters = dict(states["counters"])
+        torch.set_rng_state(ckpt["torch_rng"].cpu())
+        np.random.set_state(ckpt["numpy_rng"])
+        random.setstate(ckpt["python_rng"])
+        start_step = int(ckpt["step"]) + 1
+        del ckpt
+        print(f"resumed from {args.resume} at step {start_step}", flush=True)
+
+    model = torch.compile(raw_model, mode=args.compile_mode, dynamic=False) if args.compile else raw_model
+    total_steps, tokens_per_step = schedule["total_steps"], schedule["tokens_per_step"]
+    end_step = total_steps if args.stop_after_steps is None else min(total_steps, args.stop_after_steps)
+    print(json.dumps({k: v for k, v in schedule.items() if k != "sources"}, indent=1), flush=True)
+
+    def loader_states():
+        return {**{lang: loader.state_dict() for lang, loader in loaders.items()},
+                "mixer": mixer.state_dict(), "counters": dict(counters)}
+
+    def validate(step: int):
+        dev = evaluate(raw_model, dev_loader, args.eval_sequences, device, dtype)
+        val = evaluate(raw_model, val_loader, args.eval_sequences, device, dtype)
+        print(f"  step {step}: dev Italian loss {dev:.4f} | val English loss {val:.4f}", flush=True)
+        log_metrics(args.out_dir, "validation", step=step, tokens=step * tokens_per_step,
+                    ita_tokens=counters["ita_tokens"], eng_tokens=counters["eng_tokens"],
+                    dev_ita_loss=dev, val_eng_loss=val, sequences=args.eval_sequences,
+                    seq_len=args.eval_seq_len, full_vocabulary=True)
+
+    log_metrics(args.out_dir, "start", step=start_step, resume=str(args.resume) if args.resume else None,
+                args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
+                model_config=asdict(cfg), schedule=schedule)
+    (args.out_dir / "status").write_text("training\n")
+    if start_step == 0:
+        validate(0)
+
+    raw_model.train()
+    optimizer.zero_grad(set_to_none=True)
+
+    def new_window():
+        # Loss sums stay on the device; reading them every micro-batch would force a GPU sync.
+        return {lang: [torch.zeros((), device=device), 0] for lang in ("ita", "eng")}
+
+    window = new_window()
+    window_start, window_tokens = time.perf_counter(), 0
+    for step in range(start_step, end_step):
+        lr_factor = wsd_lr(step, total_steps, schedule["stage1_steps"], 1.0, schedule["warmup_steps"])
+        for group in optimizer.param_groups:
+            group["lr"] = group["initial_lr"] * lr_factor
+        optimizer.record_diagnostics = (step + 1) % args.log_interval == 0 or step == start_step
+        for _ in range(args.grad_accum):
+            lang = mixer.next()
+            loader = loaders[lang]
+            before = loader.pos
+            x, y = loader.next_batch()
+            if loader.pos != before + args.micro_batch * args.seq_len:
+                raise RuntimeError(f"{lang} data would repeat; the schedule check should have prevented this")
+            with autocast_context(device, dtype):
+                loss = model(x, y)
+            window[lang][0] += loss.detach().float()
+            window[lang][1] += 1
+            counters[f"{lang}_tokens"] += args.micro_batch * args.seq_len
+            scaler.scale(loss / args.grad_accum).backward()
+        scaler.unscale_(optimizer)
+        grad_norm = torch.nn.utils.clip_grad_norm_(raw_model.parameters(), args.grad_clip,
+                                                   foreach=(device.type == "cuda"), error_if_nonfinite=True)
+        scaler.step(optimizer)
+        scaler.update()
+        optimizer.zero_grad(set_to_none=True)
+        window_tokens += tokens_per_step
+
+        done = step + 1
+        if done % args.log_interval == 0 or step == start_step or done == end_step:
+            if device.type == "cuda":
+                torch.cuda.synchronize()
+            elapsed = time.perf_counter() - window_start
+            losses = {lang: (float(s) / n if n else None) for lang, (s, n) in window.items()}
+            seen = sum(n for _, n in window.values())
+            mean = sum(float(s) for s, _ in window.values()) / seen
+            print(f"step {done:6d}/{total_steps} | loss {mean:.4f} (ita {losses['ita'] or float('nan'):.4f}, "
+                  f"eng {losses['eng'] or float('nan'):.4f}) | lr x{lr_factor:.3f} | grad {float(grad_norm):.2f} | "
+                  f"{window_tokens / max(elapsed, 1e-9):,.0f} tok/s", flush=True)
+            log_metrics(args.out_dir, "train", step=done, tokens=done * tokens_per_step,
+                        ita_tokens=counters["ita_tokens"], eng_tokens=counters["eng_tokens"],
+                        loss=mean, ita_loss=losses["ita"], eng_loss=losses["eng"],
+                        lr_factor=lr_factor, adamw_lr=args.lr * lr_factor, muon_lr=args.muon_lr * lr_factor,
+                        grad_norm=float(grad_norm), tokens_per_second=window_tokens / max(elapsed, 1e-9),
+                        **optimizer.diagnostics())
+            window = new_window()
+            window_start, window_tokens = time.perf_counter(), 0
+
+        if (args.eval_interval > 0 and done % args.eval_interval == 0) or done == total_steps:
+            validate(done)
+        if (args.save_interval > 0 and done % args.save_interval == 0) or (done == end_step and done < total_steps):
+            save_checkpoint(args.out_dir / "latest.pt", raw_model, optimizer, step, loader_states(),
+                            args, schedule, scaler)
+
+    if end_step < total_steps:
+        (args.out_dir / "status").write_text(f"stopped at step {end_step} (--stop-after-steps)\n")
+        log_metrics(args.out_dir, "stopped", step=end_step, checkpoint=str(args.out_dir / "latest.pt"))
+        return
+    final = args.out_dir / "final.pt"
+    save_checkpoint(final, raw_model, optimizer, total_steps - 1, loader_states(), args, schedule, scaler)
+    digest = sha256_file(final)
+    print(f"saved {final} (sha256 {digest})", flush=True)
+    log_metrics(args.out_dir, "complete", step=total_steps, tokens=total_steps * tokens_per_step,
+                ita_tokens=counters["ita_tokens"], eng_tokens=counters["eng_tokens"],
+                checkpoint=str(final), checkpoint_sha256=digest)
+    (args.out_dir / "status").write_text("complete\n")
+
+
+if __name__ == "__main__":
+    main()

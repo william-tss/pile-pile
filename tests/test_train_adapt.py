@@ -1,0 +1,183 @@
+"""Checks for train_adapt.py on a tiny model and tiny synthetic corpora (CPU, a few seconds)."""
+from dataclasses import asdict
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+import train_adapt  # noqa: E402
+from model import MiniPLE  # noqa: E402
+from test_init_weights import TINY, tiny_model  # noqa: E402
+
+
+class MixerTests(unittest.TestCase):
+    def test_english_share_is_exact_on_every_prefix(self):
+        for replay in (0.0, 0.1, 0.25, 0.3):
+            mixer = train_adapt.LanguageMixer(replay)
+            english = 0
+            for n in range(1, 1001):
+                english += mixer.next() == "eng"
+                self.assertEqual(english, math.floor(n * mixer.share), (replay, n))
+
+    def test_resume_continues_the_same_sequence(self):
+        straight = train_adapt.LanguageMixer(0.1)
+        expected = [straight.next() for _ in range(80)]
+        first = train_adapt.LanguageMixer(0.1)
+        got = [first.next() for _ in range(37)]
+        second = train_adapt.LanguageMixer(0.1)
+        second.load_state_dict(first.state_dict())
+        got += [second.next() for _ in range(43)]
+        self.assertEqual(got, expected)
+        with self.assertRaises(ValueError):
+            train_adapt.LanguageMixer(0.25).load_state_dict(first.state_dict())
+
+
+def write_tokens(path: Path, n: int, seed: int) -> str:
+    np.random.default_rng(seed).integers(0, 32_768, n, dtype=np.uint16).tofile(path)
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class TinyRunTests(unittest.TestCase):
+    """Runs train_adapt.main in-process on synthetic data with a tiny model on CPU."""
+
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        root = Path(self.directory.name)
+        self.ita, self.eng = root / "ita", root / "eng"
+        self.ita.mkdir()
+        self.eng.mkdir()
+        splits = {}
+        for name, n, seed in (("train", 6_000, 1), ("dev", 2_000, 2)):
+            sha = write_tokens(self.ita / f"{name}.bin", n, seed)
+            splits[name] = {"file": f"{name}.bin", "tokens": n, "sha256": sha}
+        (self.ita / "metadata.json").write_text(json.dumps(
+            {"format": "miniple-ita-v1", "vocab_size": 32_768, "dtype": "uint16", "splits": splits}))
+        write_tokens(self.eng / "stage1_l2.bin", 3_000, 3)
+        (self.eng / "metadata.json").write_text(json.dumps(
+            {"vocab_size": 32_768, "files": {"stage1_l2.bin": 3_000}}))
+        self.val = root / "val.bin"
+        write_tokens(self.val, 2_000, 4)
+        self.init = root / "init.pt"
+        source = tiny_model(0)
+        torch.save({"model": source.state_dict(), "model_config": asdict(source.cfg), "step": 9,
+                    "schedule": {"tokens_per_step": 100}}, self.init)
+        self.root = root
+        # The tiny validation file stands in for the frozen course validation.
+        patcher = patch.object(train_adapt, "verify_validation_reference", lambda path: "ok")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def argv(self, out: str, *extra: str):
+        return ["--ita-dir", str(self.ita), "--replay-dir", str(self.eng), "--replay", "0.25",
+                "--val-file", str(self.val), "--out-dir", str(self.root / out),
+                "--total-tokens", str(8 * 2 * 32 * 2), "--micro-batch", "2", "--grad-accum", "2",
+                "--seq-len", "32", "--warmup-tokens", "128", "--decay-fraction", "0.25",
+                "--eval-interval", "4", "--eval-sequences", "4", "--eval-seq-len", "32", "--save-interval", "0",
+                "--log-interval", "1", "--device", "cpu", "--dtype", "fp32",
+                "--attn", "sdpa", "--loss-backend", "chunked", *extra]
+
+    def events(self, out: str):
+        return [json.loads(line) for line in (self.root / out / "metrics.jsonl").read_text().splitlines()]
+
+    def test_resume_gives_identical_weights_and_accounting(self):
+        train_adapt.main(self.argv("straight", "--init-weights", str(self.init)))
+        train_adapt.main(self.argv("split", "--init-weights", str(self.init), "--stop-after-steps", "3"))
+        self.assertTrue((self.root / "split/latest.pt").exists())
+        self.assertFalse((self.root / "split/final.pt").exists())
+        train_adapt.main(self.argv("split", "--resume", str(self.root / "split/latest.pt")))
+        a = torch.load(self.root / "straight/final.pt", weights_only=False)
+        b = torch.load(self.root / "split/final.pt", weights_only=False)
+        for name, tensor in a["model"].items():
+            self.assertTrue(torch.equal(tensor, b["model"][name]), name)
+        for out in ("straight", "split"):
+            done = self.events(out)[-1]
+            self.assertEqual(done["event"], "complete")
+            # 8 steps x 2 micro-batches = 16; 25% English -> 4 x (2 x 32) tokens
+            self.assertEqual(done["eng_tokens"], 4 * 64)
+            self.assertEqual(done["ita_tokens"], 12 * 64)
+            self.assertEqual((self.root / out / "status").read_text().strip(), "complete")
+        self.assertEqual(b["schedule"]["init_weights"]["sha256"], a["schedule"]["init_weights"]["sha256"])
+
+    def test_step_zero_validation_is_the_initial_model(self):
+        train_adapt.main(self.argv("zero", "--init-weights", str(self.init), "--stop-after-steps", "1"))
+        first = [e for e in self.events("zero") if e["event"] == "validation"][0]
+        self.assertEqual(first["step"], 0)
+        model = tiny_model(0)
+        loader = train_adapt.MemmapTokenLoader(self.ita / "dev.bin", 2, 32, torch.device("cpu"), 0)
+        expected = train_adapt.evaluate(model, loader, 4, torch.device("cpu"), torch.float32)
+        self.assertAlmostEqual(first["dev_ita_loss"], expected, places=6)
+
+    def test_learning_rate_schedule(self):
+        train_adapt.main(self.argv("lr", "--init-weights", str(self.init)))
+        factors = [e["lr_factor"] for e in self.events("lr") if e["event"] == "train"]
+        # warmup 1 step, stable until step 6, decay over the last 2 steps to zero
+        self.assertEqual(factors, [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0])
+
+    def test_refuses_existing_run_and_mismatched_resume(self):
+        train_adapt.main(self.argv("guard", "--init-weights", str(self.init), "--stop-after-steps", "2"))
+        with self.assertRaises(SystemExit):
+            train_adapt.main(self.argv("guard", "--init-weights", str(self.init)))
+        with self.assertRaisesRegex(ValueError, "lr"):
+            train_adapt.main(self.argv("guard", "--resume", str(self.root / "guard/latest.pt"), "--lr", "1e-4"))
+
+    def test_refuses_schedules_that_would_repeat_data(self):
+        with self.assertRaisesRegex(ValueError, "never repeated"):
+            train_adapt.main(self.argv("big", "--init-weights", str(self.init), "--total-tokens", "100000"))
+
+    def test_refuses_changed_corpus(self):
+        with (self.ita / "train.bin").open("r+b") as f:
+            f.write(b"\x00\x01")
+        with self.assertRaisesRegex(ValueError, "sha256"):
+            train_adapt.main(self.argv("changed", "--init-weights", str(self.init)))
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+ITA_DIR = ROOT / "data/ita_v2"
+REPLAY_DIR = ROOT / "data/eng_replay_v1"
+
+
+@unittest.skipUnless(__import__("os").environ.get("RUN_50B_INIT_CHECK") == "1"
+                     and (ROOT / "baselines/50b/final_l3_mix.pt").exists()
+                     and (ITA_DIR / "metadata.json").exists() and (REPLAY_DIR / "metadata.json").exists(),
+                     "set RUN_50B_INIT_CHECK=1 (needs the 50B checkpoint, data/ita_v2 and data/eng_replay_v1)")
+class Real50BAdaptTest(unittest.TestCase):
+    """Step-0 evaluation of a real adaptation run equals the course protocol on the 50B (~5 min, CPU)."""
+
+    def test_step_zero_losses_and_one_step(self):
+        from test_init_weights import REFERENCE_LOSS_CPU_FP32
+
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "run"
+            train_adapt.main([
+                "--init-weights", str(ROOT / "baselines/50b/final_l3_mix.pt"),
+                "--ita-dir", str(ITA_DIR), "--replay-dir", str(REPLAY_DIR), "--replay", "0.1",
+                "--out-dir", str(out), "--total-tokens", str(256 * 20), "--micro-batch", "1",
+                "--grad-accum", "1", "--seq-len", "256", "--warmup-tokens", "256",
+                "--eval-sequences", "128", "--eval-batch", "4", "--eval-seq-len", "2048",
+                "--eval-interval", "0", "--save-interval", "0", "--stop-after-steps", "1",
+                "--device", "cpu", "--dtype", "fp32", "--attn", "sdpa", "--loss-backend", "chunked"])
+            events = [json.loads(line) for line in (out / "metrics.jsonl").read_text().splitlines()]
+        zero = [e for e in events if e["event"] == "validation"][0]
+        print(f"\n50B step 0: dev Italian loss {zero['dev_ita_loss']:.6f}, val English loss {zero['val_eng_loss']:.6f}")
+        self.assertTrue(math.isclose(zero["val_eng_loss"], REFERENCE_LOSS_CPU_FP32, rel_tol=0, abs_tol=1e-6))
+        train = [e for e in events if e["event"] == "train"]
+        self.assertEqual(len(train), 1)
+        self.assertTrue(math.isfinite(train[0]["loss"]))
+        self.assertEqual(events[-1]["event"], "stopped")
+        start = events[0]["schedule"]
+        self.assertEqual(start["init_weights"]["sha256"],
+                         "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898")
