@@ -19,7 +19,9 @@ LIMIT=20 bash scripts/evaluate_all.sh CHECKPOINT OUT_DIR LABEL     # quick check
 ```
 
 It writes one JSON per step and `summary.json` (with the checkpoint sha256, git commit, device,
-dtype, and a `reportable` flag that is false when `LIMIT` is set).
+dtype, and a `reportable` flag that is false when `LIMIT` is set). Step 7 writes `items_<task>.jsonl`
+for the twin tasks; the analysis of research question 2 is pre-registered in
+`scripts/analyze_unlocking.py` (groups, standard error, verdict rule, gap closure).
 
 ## Metrics
 
@@ -32,6 +34,7 @@ dtype, and a `reportable` flag that is false when `LIMIT` is set).
 | Secondary: English tasks | HellaSwag `acc_norm`, ARC-Easy `acc`, PIQA `acc` (ARC-Challenge reported, at chance for the 50B) | `scripts/evaluate.py` | course benchmark revisions |
 | Secondary: cross-language | bits per byte of the Italian dev/test and of the English validation | `scripts/evaluate_loss_ita.py` | as above |
 | Qualitative | 20 frozen prompts, graded blind with `notes/grading_rubric.md` | `scripts/fixed_prompts.py` | `notes/fixed_prompts.json` |
+| Research question 2 | per-item correctness on the twin tasks (ARC-Easy `acc`, HellaSwag `acc_norm`, English and Italian); recovery of "known" vs "unknown" items and gap closure | `scripts/evaluate_items.py`, then `scripts/analyze_unlocking.py R0_DIR RUN_DIR` | same pinned splits as above |
 
 Why these: the Italian test loss measures Italian language modelling on held-out FineWeb2 text;
 the English validation loss measures forgetting with the course's own protocol; HellaSwag-ita

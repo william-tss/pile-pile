@@ -141,9 +141,37 @@ class TinyRunTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sha256"):
             train_adapt.main(self.argv("changed", "--init-weights", str(self.init)))
 
+    def test_tables_only_trains_only_the_token_tables(self):
+        train_adapt.main(self.argv("tables", "--init-weights", str(self.init), "--train-only", "tables"))
+        initial = torch.load(self.init, weights_only=False)["model"]
+        final = torch.load(self.root / "tables/final.pt", weights_only=False)
+        changed = {name for name, tensor in final["model"].items() if not torch.equal(tensor, initial[name])}
+        self.assertEqual(changed, set(train_adapt.TABLE_PARAMETERS))
+        expected = sum(initial[name].numel() for name in train_adapt.TABLE_PARAMETERS)
+        self.assertEqual(final["schedule"]["trainable_parameters"], expected)
+        self.assertEqual(final["schedule"]["trainable"], "tables")
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_tables_only_resume_gives_identical_weights(self):
+        train_adapt.main(self.argv("t_straight", "--init-weights", str(self.init), "--train-only", "tables"))
+        train_adapt.main(self.argv("t_split", "--init-weights", str(self.init), "--train-only", "tables",
+                                   "--stop-after-steps", "3"))
+        with self.assertRaisesRegex(ValueError, "trainable"):
+            train_adapt.main(self.argv("t_split", "--resume", str(self.root / "t_split/latest.pt")))
+        train_adapt.main(self.argv("t_split", "--resume", str(self.root / "t_split/latest.pt"),
+                                   "--train-only", "tables"))
+        a = torch.load(self.root / "t_straight/final.pt", weights_only=False)["model"]
+        b = torch.load(self.root / "t_split/final.pt", weights_only=False)["model"]
+        for name, tensor in a.items():
+            self.assertTrue(torch.equal(tensor, b[name]), name)
+
+
+class TableSizeTests(unittest.TestCase):
+    def test_course_model_tables(self):
+        from model import MiniPLEConfig
+
+        named = dict(MiniPLE(MiniPLEConfig()).named_parameters())
+        self.assertEqual(sum(named[name].numel() for name in train_adapt.TABLE_PARAMETERS), 58_720_256)
+        self.assertEqual(sum(p.numel() for p in named.values()), 146_496_016)
 
 
 ITA_DIR = ROOT / "data/ita_v2"
@@ -181,3 +209,7 @@ class Real50BAdaptTest(unittest.TestCase):
         start = events[0]["schedule"]
         self.assertEqual(start["init_weights"]["sha256"],
                          "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898")
+
+
+if __name__ == "__main__":
+    unittest.main()
