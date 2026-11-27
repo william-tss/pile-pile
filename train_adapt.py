@@ -129,6 +129,9 @@ def parse_args(argv=None):
     p.add_argument("--device", default="auto")
     p.add_argument("--dtype", choices=["auto", "bf16", "fp16", "fp32"], default="auto")
     p.add_argument("--seed", type=int, default=1337)
+    p.add_argument("--train-only", choices=["all", "tables"], default="all",
+                   help="'tables': train only the token-indexed tables (token embedding, also the tied "
+                        "output layer, and the per-layer PLE embedding); everything else is frozen")
     args = p.parse_args(argv)
 
     if (args.init_weights is None) == (args.resume is None):
@@ -196,13 +199,38 @@ def schedule_for(args, mixer: LanguageMixer, sources: dict[str, Any]) -> dict[st
         "decay_fraction": args.decay_fraction,
         "sources": {lang: {k: v for k, v in s.items() if k != "path"} for lang, s in sources.items()},
         "softmax": "full",
+        "trainable": args.train_only,
     }
 
 
 # Keys that must be equal when resuming (everything except lineage-only fields).
 RESUME_KEYS = ("kind", "micro_batch", "grad_accum", "seq_len", "tokens_per_step", "total_steps",
                "stage1_steps", "decay_steps", "warmup_steps", "replay", "lr", "muon_lr", "muon_momentum",
-               "weight_decay", "beta1", "beta2", "grad_clip", "sources", "dtype")
+               "weight_decay", "beta1", "beta2", "grad_clip", "sources", "dtype", "trainable")
+
+# Token-indexed lookup tables of MiniPLE (58,720,256 of 146,496,016 parameters in the course model).
+TABLE_PARAMETERS = ("token_embedding.weight", "ple_embedding.weight")
+
+
+def make_stage_optimizer(model: MiniPLE, args, device):
+    """The course MuonAdamW for full training; for --train-only tables, freeze everything else and use
+    the same torch.optim.AdamW settings that MuonAdamW applies to these tables (lr, betas, eps 1e-8,
+    no weight decay, fused on CUDA): MuonAdamW itself refuses an empty Muon group."""
+    if args.train_only == "all":
+        return make_optimizer(model, args, device)
+    tables = []
+    for name, parameter in model.named_parameters():
+        parameter.requires_grad_(name in TABLE_PARAMETERS)
+        if name in TABLE_PARAMETERS:
+            tables.append(parameter)
+    if len(tables) != len(TABLE_PARAMETERS):
+        raise ValueError(f"Model is missing a token table: expected {TABLE_PARAMETERS}")
+    optimizer = torch.optim.AdamW(tables, lr=args.lr, betas=(args.beta1, args.beta2), eps=1e-8,
+                                  weight_decay=0.0, fused=(device.type == "cuda"))
+    optimizer.param_groups[0].update(initial_lr=args.lr, kind="adamw")
+    print(f"optimizer adamw (tables only): {sum(p.numel() for p in tables):,} trainable parameters; "
+          f"{sum(p.numel() for p in model.parameters() if not p.requires_grad):,} frozen; peak_lr={args.lr}")
+    return optimizer
 
 
 def main(argv=None):
@@ -277,7 +305,8 @@ def run(args):
         schedule["init_weights"] = load_initial_weights(raw_model, args.init_weights)
     else:
         schedule["init_weights"] = ckpt["schedule"]["init_weights"]
-    optimizer = make_optimizer(raw_model, args, device)
+    optimizer = make_stage_optimizer(raw_model, args, device)
+    schedule["trainable_parameters"] = sum(p.numel() for p in raw_model.parameters() if p.requires_grad)
     scaler = torch.amp.GradScaler(device.type, enabled=(device.type in {"cuda", "mps"} and dtype == torch.float16))
 
     loaders = {"ita": MemmapTokenLoader(sources["ita"]["path"], args.micro_batch, args.seq_len, device, args.seed + 10)}
@@ -382,7 +411,7 @@ def run(args):
                         loss=mean, ita_loss=losses["ita"], eng_loss=losses["eng"],
                         lr_factor=lr_factor, adamw_lr=args.lr * lr_factor, muon_lr=args.muon_lr * lr_factor,
                         grad_norm=float(grad_norm), tokens_per_second=window_tokens / max(elapsed, 1e-9),
-                        **optimizer.diagnostics())
+                        **(optimizer.diagnostics() if hasattr(optimizer, "diagnostics") else {}))
             window = new_window()
             window_start, window_tokens = time.perf_counter(), 0
 

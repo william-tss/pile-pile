@@ -119,3 +119,28 @@ batches here are 80× smaller than on the GPU, so this is only a point to watch 
 
 **Not covered yet.** GPU-specific paths (`--compile`, FlashAttention, bf16, Liger) are exercised
 only on the 3090; a launcher script for the GPU runs and the Phase 4 evaluation tools are next.
+
+## `train_adapt.py --train-only tables` (2026-11-27)
+
+**What.** Trains only the token-indexed lookup tables of MiniPLE, `token_embedding.weight`
+(20,971,520 parameters; also the tied output layer) and `ple_embedding.weight` (37,748,736; the
+per-layer embeddings), 58,720,256 of 146,496,016 parameters (40.1%). Every other parameter is frozen
+(`requires_grad=False`), including the PLE context projection, attention, MLPs, norms and sinks.
+
+**Why.** Research question 3 of the proposal (run T): is learning Italian mostly lexical?
+
+**Optimizer.** The course MuonAdamW refuses an empty Muon group, so this mode uses
+`torch.optim.AdamW` on the two tables with exactly the settings MuonAdamW gives them in full
+training (MuonAdamW's auxiliary group is itself a `torch.optim.AdamW`): same peak learning rate
+`--lr`, betas, eps 1e-8, no weight decay, fused on CUDA. Schedule, data, mixture and evaluation
+are unchanged.
+
+**Known difference from full training.** Gradient clipping (`--grad-clip`) is computed on the
+trainable parameters only, i.e. on the tables in T and on all parameters in R1.
+
+**Checks** (`tests/test_train_adapt.py`): after a tiny run only the two tables differ from the
+initial weights (all other tensors bit-identical); the schedule records `trainable: tables` and
+the trainable count; interrupt + resume gives identical weights; resuming without
+`--train-only tables` is refused; the course model's tables total 58,720,256 parameters.
+Mac smoke test on the real 50B (`runs/mini_mac_tables`, 30 steps × 2,048 tokens, MPS fp32): the
+optimizer reports 58,720,256 trainable and 87,775,760 frozen parameters and the run completes.

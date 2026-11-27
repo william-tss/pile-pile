@@ -9,7 +9,8 @@
 #   PYTHON=...     interpreter (default .venv/bin/python)
 #
 # Steps: English validation loss with the course script; Italian dev (and test) loss and bits per
-# byte; English validation bits per byte; ItaEval subset; English course benchmarks; frozen prompts.
+# byte; English validation bits per byte; ItaEval subset; English course benchmarks; frozen prompts;
+# per-item results on the twin tasks (scripts/evaluate_items.py, for scripts/analyze_unlocking.py).
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -48,10 +49,10 @@ Path(out, "run_info.json").write_text(json.dumps({
     "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=2) + "\n")
 EOF
 
-echo "== 1/6 English validation loss (course script)"
+echo "== 1/7 English validation loss (course script)"
 "$python_bin" scripts/evaluate_loss.py --checkpoint "$checkpoint" --device "$device" --dtype "$dtype" \
   --out "$out/loss_eng_val_course.json"
-echo "== 2/6 Italian dev loss and bits per byte (all windows)"
+echo "== 2/7 Italian dev loss and bits per byte (all windows)"
 "$python_bin" scripts/evaluate_loss_ita.py --checkpoint "$checkpoint" --split dev --device "$device" \
   --dtype "$dtype" --out "$out/loss_ita_dev.json"
 if [[ "${WITH_TEST:-0}" == 1 ]]; then
@@ -59,15 +60,19 @@ if [[ "${WITH_TEST:-0}" == 1 ]]; then
   "$python_bin" scripts/evaluate_loss_ita.py --checkpoint "$checkpoint" --split test --device "$device" \
     --dtype "$dtype" --out "$out/loss_ita_test.json"
 fi
-echo "== 3/6 English validation bits per byte (128 x 2048, course protocol windows)"
+echo "== 3/7 English validation bits per byte (128 x 2048, course protocol windows)"
 "$python_bin" scripts/evaluate_loss_ita.py --checkpoint "$checkpoint" --split eng-val --device "$device" \
   --dtype "$dtype" --out "$out/loss_eng_val.json"
-echo "== 4/6 ItaEval subset"
+echo "== 4/7 ItaEval subset"
 "$python_bin" scripts/evaluate_ita.py --checkpoint "$checkpoint" ${limit_args[@]+"${limit_args[@]}"} --out "$out/itaeval.json"
-echo "== 5/6 English course benchmarks"
+echo "== 5/7 English course benchmarks"
 "$python_bin" scripts/evaluate.py --checkpoint "$checkpoint" --data-dir baselines/validation \
   ${limit_args[@]+"${limit_args[@]}"} --out "$out/eval_eng.json"
-echo "== 6/6 Frozen prompts"
+echo "== 6/7 Frozen prompts"
 "$python_bin" scripts/fixed_prompts.py --checkpoint "$checkpoint" --label "$label" --out "$out/fixed_prompts"
+
+echo "== 7/7 Twin-task items, English and Italian (research question 2)"
+"$python_bin" scripts/evaluate_items.py --checkpoint "$checkpoint" ${limit_args[@]+"${limit_args[@]}"} \
+  --out-dir "$out"
 
 "$python_bin" scripts/summarize_eval.py "$out"
