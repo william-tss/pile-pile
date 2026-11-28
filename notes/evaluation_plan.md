@@ -103,6 +103,34 @@ both languages. Bits per byte compare languages despite the tokenizer cost (Ital
 
 The final R0 row is measured again with `WITH_TEST=1` on the same setup as R1 and R2.
 
+### Final R0 (Mac CPU fp32, 2026-11-28)
+
+Measured with `caffeinate -i env WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh
+baselines/50b/final_l3_mix.pt runs/eval/r0 "R0 50B original"` at commit `a859f0f` (clean tree),
+torch 2.8.0, lm-eval 0.4.14.dev0; 2 h 04 min in total. Copies of the summaries are in
+`notes/results/r0_summary.json` and `notes/results/r0_items_summary.json`. Standard errors of the
+losses come from the block bootstrap of `scripts/paired_stats.py` (defaults).
+
+| Measure | Value | Block-bootstrap SE |
+|---|---:|---:|
+| English validation loss (course protocol, 128 × 2,048) | 2.796270 | 0.031 |
+| English validation bits per byte | 0.8554 | – |
+| Italian dev loss / bits per byte (1,221 windows; first 128 average 4.189227) | 4.222192 / 2.2187 | 0.015 |
+| Italian test loss / bits per byte (2,441 windows) | 4.215755 / 2.2082 | 0.0094 |
+| HellaSwag-ita `acc_norm` / ARC-Easy-ita `acc` / XCOPA-it `acc` / ItaCoLA `mcc` | 0.2928 / 0.2706 / 0.496 / 0.000 | – |
+| English HellaSwag `acc_norm` / ARC-Easy `acc` / PIQA `acc` / ARC-Challenge `acc_norm` | 0.3904 / 0.5838 / 0.6779 / 0.2782 | – |
+| English HellaSwag / ARC-Easy gold-answer nats per byte (F_OOD inputs) | 0.6269 / 0.6942 | – |
+
+Question 2 item groups at R0 (all items aligned between English and Italian):
+
+| Task | Items | K (EN right, IT wrong) | U (both wrong) | both right | IT right only |
+|---|---:|---:|---:|---:|---:|
+| ARC-Easy | 2,376 | 932 | 801 | 455 | 188 |
+| HellaSwag | 10,042 | 2,421 | 4,681 | 1,499 | 1,441 |
+
+The English benchmark scores differ from the GPU bf16 reference above by at most 0.002, which is
+expected from the different dtype.
+
 ## Planned analyses (scripts written before training, 2026-11-28)
 
 Run on the Mac after the final checkpoints are downloaded; none needs the GPU.
