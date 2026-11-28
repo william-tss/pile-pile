@@ -144,3 +144,48 @@ the trainable count; interrupt + resume gives identical weights; resuming withou
 `--train-only tables` is refused; the course model's tables total 58,720,256 parameters.
 Mac smoke test on the real 50B (`runs/mini_mac_tables`, 30 steps × 2,048 tokens, MPS fp32): the
 optimizer reports 58,720,256 trainable and 87,775,760 frozen parameters and the run completes.
+
+## `train_adapt.py`: stop rules, clipped steps, start offset, English only, snapshots (2026-11-28)
+
+**Why.** Proposal version 3 (`notes/proposal.md`): the runs must stop by themselves if they
+diverge (nobody watches them at night), the noise pilot reads a different Italian slice, the
+re-warm check trains on English only, and the clipped-step fraction and mid-run snapshots are
+reported.
+
+**What.**
+- `--ita-start-token N` (default 0): the Italian train stream is read from token N. The
+  no-repetition check uses the tokens after N; N is in the schedule and must match on resume.
+- `--replay 1` is now allowed (English only). Italian dev is still evaluated.
+- Clipped steps: every step whose gradient norm exceeds `--grad-clip` is counted on the device (no
+  extra GPU sync); train events report `clipped_steps_window`, `steps_window` and
+  `clipped_steps_total`; the count is saved in `latest.pt` and in the `complete` event.
+- Automatic stops (rules in the module docstring and the proposal): non-finite gradient norm;
+  non-finite validation loss; after warmup, Italian dev loss above its step-0 value for
+  `--stop-ita-evals` (2) consecutive evaluations; English validation loss more than
+  `--stop-eng-nats` (3.0) above step 0 while the Italian dev loss is not improving. A stop writes a
+  `stopped` event with `reason` and `automatic: true`, the status file `stopped at step N: …`, keeps
+  the previous `latest.pt`, writes no `final.pt`, and exits with status 3. The validation monitor
+  (step-0 values, consecutive count) is saved in `latest.pt`, so the rules continue after a resume.
+  A non-finite validation loss is logged as `null` (JSON has no NaN).
+- `--snapshot-fractions 0.25,0.5,0.75`: model-only checkpoints (`model`, `model_config`, step and
+  token counts; no optimizer) as `snapshot_stepNNNNN.pt`, with a `snapshot` event and sha256. About
+  586 MB each.
+- `scripts/run_adapt.sh`: new presets `noise` (from token 1,050,000,000), `rewarm` (r1's schedule,
+  English only, 250 steps, Italian stop rule off), `tpilot_1x`, `tpilot_2x`; `PILOT_TOKENS`
+  (default 150M, 75M in the fallback); r1, r2 and t save snapshots at 25/50/75%.
+
+**Checks** (`tests/test_train_adapt.py`, tiny model on CPU): reading starts at the offset and the
+loader position is offset + tokens read; a resume with a different offset and an offset that would
+run out of data are refused; English-only run reads 0 Italian tokens; clipped steps are 0 with a
+huge clip and 8/8 with a tiny one, also across interrupt + resume; a NaN validation and a
+non-finite gradient each stop the run with exit status 3, a `stopped` event and no `final.pt`;
+snapshots load strictly into `MiniPLE` and match their logged sha256; the stop rules on synthetic
+evaluation sequences (no stop at step 0 or inside warmup, count reset by a good evaluation, large
+English forgetting with improving Italian never stops, divergence with stalled Italian stops,
+each rule can be disabled). `DRY_RUN=1` printed the expected arguments for every launcher preset.
+
+Mac check on the real 50B (`runs/mini_mac_v3`, MPS fp32, 20 steps × 2,048 tokens, 10% replay,
+`--ita-start-token 1050000000 --snapshot-fractions 0.5`): the run completes, one snapshot at step 10
+(586,074,088 bytes), Italian dev loss 4.097 → 3.855 and English validation loss 2.815 → 2.906 on 8
+evaluation windows (steps 0 → 20), no automatic stop, 20 of 20 steps clipped (gradient norms 4–8
+with batches 80× smaller than on the GPU, as in the earlier mini-run).

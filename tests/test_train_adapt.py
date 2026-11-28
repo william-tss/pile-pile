@@ -165,6 +165,118 @@ class TinyRunTests(unittest.TestCase):
             self.assertTrue(torch.equal(tensor, b[name]), name)
 
 
+    # --- proposal version 3: start offset, English only, clipped steps, automatic stops, snapshots
+
+    def test_italian_start_token_reads_a_later_slice(self):
+        train_adapt.main(self.argv("offset", "--init-weights", str(self.init), "--replay", "0",
+                                   "--ita-start-token", "4000", "--stop-after-steps", "3"))
+        state = torch.load(self.root / "offset/latest.pt", weights_only=False)
+        self.assertEqual(state["schedule"]["ita_start_token"], 4000)
+        # 3 steps x 2 micro-batches x 2 x 32 tokens read after token 4,000
+        self.assertEqual(state["loader_states"]["ita"]["pos"], 4000 + 3 * 2 * 64)
+        with self.assertRaisesRegex(ValueError, "ita_start_token"):
+            train_adapt.main(self.argv("offset", "--resume", str(self.root / "offset/latest.pt"), "--replay", "0"))
+        with self.assertRaisesRegex(ValueError, "never repeated"):
+            train_adapt.main(self.argv("late", "--init-weights", str(self.init), "--ita-start-token", "5500"))
+
+    def test_english_only_replay(self):
+        train_adapt.main(self.argv("english", "--init-weights", str(self.init), "--replay", "1",
+                                   "--stop-ita-evals", "0"))
+        done = self.events("english")[-1]
+        self.assertEqual((done["event"], done["ita_tokens"], done["eng_tokens"]), ("complete", 0, 16 * 64))
+
+    def test_clipped_steps_are_counted_and_survive_resume(self):
+        train_adapt.main(self.argv("noclip", "--init-weights", str(self.init), "--grad-clip", "1e6"))
+        self.assertEqual(self.events("noclip")[-1]["clipped_steps"], 0)
+        train_adapt.main(self.argv("clip", "--init-weights", str(self.init), "--grad-clip", "1e-6"))
+        events = self.events("clip")
+        self.assertEqual(events[-1]["clipped_steps"], 8)
+        train = [e for e in events if e["event"] == "train"]
+        self.assertEqual([e["clipped_steps_window"] for e in train], [1] * 8)
+        self.assertEqual(train[-1]["clipped_steps_total"], 8)
+        train_adapt.main(self.argv("clip_split", "--init-weights", str(self.init), "--grad-clip", "1e-6",
+                                   "--stop-after-steps", "3"))
+        train_adapt.main(self.argv("clip_split", "--resume", str(self.root / "clip_split/latest.pt"),
+                                   "--grad-clip", "1e-6"))
+        self.assertEqual(self.events("clip_split")[-1]["clipped_steps"], 8)
+
+    def test_non_finite_validation_stops_the_run(self):
+        real = train_adapt.evaluate
+        calls = []
+
+        def evaluate(*a, **k):
+            calls.append(1)
+            return float("nan") if len(calls) > 2 else real(*a, **k)  # finite at step 0, NaN at step 4
+
+        with patch.object(train_adapt, "evaluate", evaluate), self.assertRaises(SystemExit) as stopped:
+            train_adapt.main(self.argv("nan", "--init-weights", str(self.init)))
+        self.assertEqual(stopped.exception.code, 3)
+        last = self.events("nan")[-1]
+        self.assertEqual((last["event"], last["step"], last["automatic"]), ("stopped", 4, True))
+        self.assertIn("non-finite", last["reason"])
+        self.assertTrue((self.root / "nan/status").read_text().startswith("stopped at step 4"))
+        self.assertFalse((self.root / "nan/final.pt").exists())
+
+    def test_non_finite_gradient_stops_the_run(self):
+        error = RuntimeError("The total norm of order 2.0 for gradients from `parameters` is non-finite, "
+                             "so it cannot be clipped.")
+        with patch("torch.nn.utils.clip_grad_norm_", side_effect=error), self.assertRaises(SystemExit) as stopped:
+            train_adapt.main(self.argv("nan_grad", "--init-weights", str(self.init)))
+        self.assertEqual(stopped.exception.code, 3)
+        last = self.events("nan_grad")[-1]
+        self.assertEqual((last["event"], last["step"]), ("stopped", 0))
+        self.assertIn("non-finite gradient", last["reason"])
+
+    def test_snapshots_are_model_only_checkpoints(self):
+        train_adapt.main(self.argv("snap", "--init-weights", str(self.init), "--snapshot-fractions", "0.25,0.5"))
+        snapshots = [e for e in self.events("snap") if e["event"] == "snapshot"]
+        self.assertEqual([e["step"] for e in snapshots], [2, 4])
+        state = torch.load(self.root / "snap/snapshot_step00004.pt", weights_only=False)
+        self.assertNotIn("optimizer", state)
+        model = MiniPLE(train_adapt.MiniPLEConfig.from_checkpoint(state["model_config"]))
+        model.load_state_dict(state["model"], strict=True)
+        self.assertEqual(hashlib.sha256((self.root / "snap/snapshot_step00004.pt").read_bytes()).hexdigest(),
+                         snapshots[1]["checkpoint_sha256"])
+
+
+class StopRuleTests(unittest.TestCase):
+    """stop_reason(monitor, step, dev, val, warmup_steps, stop_ita_evals, stop_eng_nats)"""
+
+    def run_rules(self, evaluations, warmup=62, ita=2, eng=3.0):
+        monitor = train_adapt.new_monitor()
+        return [train_adapt.stop_reason(monitor, step, dev, val, warmup, ita, eng) for step, dev, val in evaluations]
+
+    def test_step_zero_only_records_references(self):
+        self.assertEqual(self.run_rules([(0, 4.2, 2.8)]), [None])
+
+    def test_italian_rule_needs_two_consecutive_post_warmup_evaluations(self):
+        reasons = self.run_rules([(0, 4.2, 2.8), (50, 5.0, 2.9), (250, 4.3, 3.0), (500, 4.1, 3.1),
+                                  (750, 4.3, 3.2), (1000, 4.4, 3.2)])
+        self.assertEqual(reasons[:5], [None] * 5)  # step 50 is inside warmup; 500 resets the count
+        self.assertIn("Italian dev loss", reasons[5])
+        self.assertEqual(self.run_rules([(0, 4.2, 2.8), (250, 4.3, 3.0), (500, 4.4, 3.0)], ita=0), [None] * 3)
+
+    def test_large_english_forgetting_alone_never_stops(self):
+        reasons = self.run_rules([(0, 4.2, 2.8), (250, 3.5, 6.5), (500, 3.2, 7.5), (750, 3.0, 9.0)])
+        self.assertEqual(reasons, [None] * 4)
+
+    def test_english_divergence_while_italian_stalls_stops(self):
+        reasons = self.run_rules([(0, 4.2, 2.8), (250, 3.5, 4.0), (500, 3.6, 6.0)])
+        self.assertEqual(reasons[:2], [None, None])
+        self.assertIn("English validation loss", reasons[2])
+        self.assertEqual(self.run_rules([(0, 4.2, 2.8), (250, 3.5, 4.0), (500, 3.6, 6.0)], eng=0), [None] * 3)
+
+    def test_non_finite_losses_stop(self):
+        self.assertIn("non-finite", self.run_rules([(0, 4.2, 2.8), (250, float("nan"), 3.0)])[1])
+        self.assertIn("non-finite", self.run_rules([(0, 4.2, float("inf"))])[0])
+
+    def test_mixer_accepts_english_only(self):
+        mixer = train_adapt.LanguageMixer(1.0)
+        self.assertEqual({mixer.next() for _ in range(10)}, {"eng"})
+        with self.assertRaises(ValueError):
+            train_adapt.LanguageMixer(1.5)
+
+
 class TableSizeTests(unittest.TestCase):
     def test_course_model_tables(self):
         from model import MiniPLEConfig

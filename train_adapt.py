@@ -11,16 +11,34 @@ Data (all verified before training):
   --replay-dir  a corpus from the course prepare_data.py; its stage1_l2.bin is the English replay
   --val-file    the frozen course English validation (sha256 checked)
 
-Mixture: --replay r makes a fixed, deterministic share r of the micro-batches English. Micro-batch
+Mixture: --replay r makes a fixed, deterministic share r of the micro-batches English (r = 1: English
+only, for the re-warm check of the proposal). Micro-batch
 k (counted from the start of the run) is English if floor((k+1)*r) > floor(k*r), so over any
 prefix the English share is r up to one micro-batch, and runs with different r read the Italian
 stream in the same order. Data is never repeated: the run stops before starting if a source is
-too small for the scheduled tokens.
+too small for the scheduled tokens. --ita-start-token N starts reading the Italian train stream at
+token N instead of 0 (noise pilot: a different slice of the same shuffled corpus).
 
 Schedule: linear warmup (--warmup-tokens), constant peak, linear decay to zero over the last
 --decay-fraction of the steps (train.wsd_lr). Full-vocabulary softmax for every step.
 
-Logs: metrics.jsonl (start / train / validation / complete events). Validation reports the
+Automatic stops (a "stopped" event with the reason; latest.pt is not overwritten, no final.pt,
+exit status 3):
+  - non-finite gradient norm (from a non-finite loss or gradient);
+  - non-finite Italian dev or English validation loss;
+  - after warmup, Italian dev loss above its step-0 value for --stop-ita-evals consecutive
+    evaluations (default 2; 0 disables, e.g. for English-only runs);
+  - English validation loss more than --stop-eng-nats (default 3.0) above its step-0 value while the
+    Italian dev loss is not lower than at the previous evaluation (divergence; large English
+    forgetting alone never stops a run).
+
+Clipped steps: every step whose gradient norm exceeds --grad-clip is counted on the device; train
+events report the count since the previous event and the running total.
+
+Snapshots: --snapshot-fractions 0.25,0.5,0.75 saves model-only checkpoints (weights and config,
+loadable by the evaluation scripts) after those shares of the steps, as snapshot_stepNNNNN.pt.
+
+Logs: metrics.jsonl (start / train / validation / snapshot / stopped / complete events). Validation reports the
 full-vocabulary next-token CE on the first --eval-sequences x --eval-seq-len (default 2048) tokens of the Italian dev
 set and of the frozen English validation, at step 0 and every --eval-interval steps.
 
@@ -62,8 +80,8 @@ class LanguageMixer:
     """Deterministic micro-batch language choice with an exact long-run English share."""
 
     def __init__(self, replay: float):
-        if not 0 <= replay < 1:
-            raise ValueError("--replay must be in [0, 1)")
+        if not 0 <= replay <= 1:
+            raise ValueError("--replay must be in [0, 1]")
         self.share = Fraction(str(replay)).limit_denominator(10_000)
         self.index = 0
 
@@ -89,11 +107,13 @@ def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--ita-dir", type=Path, required=True)
     p.add_argument("--replay-dir", type=Path)
-    p.add_argument("--replay", type=float, default=0.0, help="Share of English micro-batches, in [0, 1)")
+    p.add_argument("--replay", type=float, default=0.0, help="Share of English micro-batches, in [0, 1]")
     p.add_argument("--val-file", type=Path, default=ROOT / "baselines/validation/val_l2.bin")
     p.add_argument("--init-weights", type=Path, help="Pretrained checkpoint; only its model weights are loaded")
     p.add_argument("--resume", type=Path, help="latest.pt of this run, to continue after an interruption")
     p.add_argument("--out-dir", type=Path, required=True)
+    p.add_argument("--ita-start-token", type=int, default=0,
+                   help="First Italian train token to read (default 0); the slice must fit without repetition")
 
     p.add_argument("--total-tokens", type=int, required=True, help="Training tokens of the whole stage")
     p.add_argument("--decay-fraction", type=float, default=0.2, help="Share of steps for the final linear decay")
@@ -129,6 +149,15 @@ def parse_args(argv=None):
     p.add_argument("--device", default="auto")
     p.add_argument("--dtype", choices=["auto", "bf16", "fp16", "fp32"], default="auto")
     p.add_argument("--seed", type=int, default=1337)
+    p.add_argument("--stop-ita-evals", type=int, default=2,
+                   help="Stop after this many consecutive post-warmup evaluations with Italian dev loss above "
+                        "its step-0 value (0: never)")
+    p.add_argument("--stop-eng-nats", type=float, default=3.0,
+                   help="Stop if English validation loss exceeds its step-0 value by this much while Italian dev "
+                        "loss is not improving (0: never)")
+    p.add_argument("--snapshot-fractions", default="",
+                   help="Comma-separated shares of the steps after which to save a model-only snapshot, e.g. "
+                        "0.25,0.5,0.75 (default: none)")
     p.add_argument("--train-only", choices=["all", "tables"], default="all",
                    help="'tables': train only the token-indexed tables (token embedding, also the tied "
                         "output layer, and the per-layer PLE embedding); everything else is frozen")
@@ -144,6 +173,14 @@ def parse_args(argv=None):
                  "ce_chunk_size", "warmup_tokens"):
         if getattr(args, name) <= 0:
             p.error(f"--{name.replace('_', '-')} must be positive")
+    if args.ita_start_token < 0 or args.stop_ita_evals < 0 or args.stop_eng_nats < 0:
+        p.error("--ita-start-token, --stop-ita-evals and --stop-eng-nats must not be negative")
+    try:
+        args.snapshot_fractions = sorted({float(f) for f in args.snapshot_fractions.split(",") if f.strip()})
+    except ValueError:
+        p.error("--snapshot-fractions must be comma-separated numbers")
+    if any(not 0 < f < 1 for f in args.snapshot_fractions):
+        p.error("--snapshot-fractions must be in (0, 1)")
     if args.eval_batch is None:
         args.eval_batch = args.micro_batch
     return args
@@ -176,13 +213,15 @@ def schedule_for(args, mixer: LanguageMixer, sources: dict[str, Any]) -> dict[st
     eng_microbatches = mixer.english_before(microbatches)
     ita_microbatches = microbatches - eng_microbatches
     tokens_per_microbatch = args.micro_batch * args.seq_len
+    start = {"ita": args.ita_start_token, "eng": 0}
     needed = {"ita": ita_microbatches * tokens_per_microbatch + 1,
               "eng": eng_microbatches * tokens_per_microbatch + 1 if eng_microbatches else 0}
     for lang, count in needed.items():
-        available = sources[lang]["tokens"] if lang in sources else 0
-        if count > available:
-            raise ValueError(f"{lang} source has {available:,} tokens but the schedule needs {count:,}; "
-                             "data is never repeated, so reduce --total-tokens or prepare more data")
+        available = (sources[lang]["tokens"] if lang in sources else 0) - start[lang]
+        if count > max(available, 0):
+            raise ValueError(f"{lang} source has {max(available, 0):,} tokens from token {start[lang]:,} but the "
+                             f"schedule needs {count:,}; data is never repeated, so reduce --total-tokens, "
+                             "move --ita-start-token or prepare more data")
     return {
         "kind": SCHEDULE_KIND,
         "micro_batch": args.micro_batch, "grad_accum": args.grad_accum, "seq_len": args.seq_len,
@@ -190,6 +229,7 @@ def schedule_for(args, mixer: LanguageMixer, sources: dict[str, Any]) -> dict[st
         "decay_steps": decay_steps, "warmup_steps": warmup_steps,
         "total_scheduled_tokens": total_steps * tokens_per_step,
         "replay": str(mixer.share),
+        "ita_start_token": args.ita_start_token,
         "ita_microbatches": ita_microbatches, "eng_microbatches": eng_microbatches,
         "ita_tokens": ita_microbatches * tokens_per_microbatch,
         "eng_tokens": eng_microbatches * tokens_per_microbatch,
@@ -206,7 +246,8 @@ def schedule_for(args, mixer: LanguageMixer, sources: dict[str, Any]) -> dict[st
 # Keys that must be equal when resuming (everything except lineage-only fields).
 RESUME_KEYS = ("kind", "micro_batch", "grad_accum", "seq_len", "tokens_per_step", "total_steps",
                "stage1_steps", "decay_steps", "warmup_steps", "replay", "lr", "muon_lr", "muon_momentum",
-               "weight_decay", "beta1", "beta2", "grad_clip", "sources", "dtype", "trainable")
+               "weight_decay", "beta1", "beta2", "grad_clip", "sources", "dtype", "trainable",
+               "ita_start_token")
 
 # Token-indexed lookup tables of MiniPLE (58,720,256 of 146,496,016 parameters in the course model).
 TABLE_PARAMETERS = ("token_embedding.weight", "ple_embedding.weight")
@@ -233,6 +274,36 @@ def make_stage_optimizer(model: MiniPLE, args, device):
     return optimizer
 
 
+class StoppedRun(Exception):
+    """An automatic stop rule fired; the run is recorded as stopped, not failed."""
+
+
+def new_monitor() -> dict[str, Any]:
+    return {"dev0": None, "val0": None, "previous_dev": None, "bad_ita_evals": 0}
+
+
+def stop_reason(monitor: dict[str, Any], step: int, dev: float, val: float, warmup_steps: int,
+                stop_ita_evals: int, stop_eng_nats: float) -> str | None:
+    """Update the validation monitor with one evaluation and return why the run must stop, or None.
+    Rules in the module docstring; step 0 only records the reference values."""
+    if not (math.isfinite(dev) and math.isfinite(val)):
+        return f"non-finite validation loss (Italian dev {dev}, English validation {val})"
+    if monitor["dev0"] is None:
+        monitor.update(dev0=dev, val0=val, previous_dev=dev)
+        return None
+    reason = None
+    if step > warmup_steps:
+        monitor["bad_ita_evals"] = monitor["bad_ita_evals"] + 1 if dev > monitor["dev0"] else 0
+        if stop_ita_evals and monitor["bad_ita_evals"] >= stop_ita_evals:
+            reason = (f"Italian dev loss {dev:.4f} above its step-0 value {monitor['dev0']:.4f} for "
+                      f"{monitor['bad_ita_evals']} consecutive evaluations after warmup")
+    if reason is None and stop_eng_nats and val > monitor["val0"] + stop_eng_nats and dev >= monitor["previous_dev"]:
+        reason = (f"English validation loss {val:.4f} more than {stop_eng_nats} nats above its step-0 value "
+                  f"{monitor['val0']:.4f} while Italian dev loss is not improving ({dev:.4f})")
+    monitor["previous_dev"] = dev
+    return reason
+
+
 def main(argv=None):
     args = parse_args(argv)
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -248,6 +319,8 @@ def main(argv=None):
     status.write_text("preparing\n")
     try:
         run(args)
+    except StoppedRun as exc:
+        raise SystemExit(3) from exc
     except BaseException as exc:
         status.write_text(f"failed ({type(exc).__name__})\n")
         raise
@@ -316,7 +389,9 @@ def run(args):
         raise ValueError(f"--eval-seq-len exceeds the model context {cfg.max_seq_len}")
     dev_loader = MemmapTokenLoader(sources["dev"]["path"], args.eval_batch, args.eval_seq_len, device, args.seed + 30)
     val_loader = MemmapTokenLoader(sources["val"]["path"], args.eval_batch, args.eval_seq_len, device, args.seed + 40)
-    counters = {"ita_tokens": 0, "eng_tokens": 0}
+    loaders["ita"].reset(args.ita_start_token)
+    counters = {"ita_tokens": 0, "eng_tokens": 0, "clipped_steps": 0}
+    monitor = new_monitor()
 
     start_step = 0
     if ckpt is not None:
@@ -327,7 +402,8 @@ def run(args):
         for lang, loader in loaders.items():
             loader.load_state_dict(states[lang])
         mixer.load_state_dict(states["mixer"])
-        counters = dict(states["counters"])
+        counters = {"clipped_steps": 0, **states["counters"]}
+        monitor = {**new_monitor(), **states.get("monitor", {})}
         torch.set_rng_state(ckpt["torch_rng"].cpu())
         np.random.set_state(ckpt["numpy_rng"])
         random.setstate(ckpt["python_rng"])
@@ -342,7 +418,7 @@ def run(args):
 
     def loader_states():
         return {**{lang: loader.state_dict() for lang, loader in loaders.items()},
-                "mixer": mixer.state_dict(), "counters": dict(counters)}
+                "mixer": mixer.state_dict(), "counters": dict(counters), "monitor": dict(monitor)}
 
     def validate(step: int):
         dev = evaluate(raw_model, dev_loader, args.eval_sequences, device, dtype)
@@ -350,8 +426,33 @@ def run(args):
         print(f"  step {step}: dev Italian loss {dev:.4f} | val English loss {val:.4f}", flush=True)
         log_metrics(args.out_dir, "validation", step=step, tokens=step * tokens_per_step,
                     ita_tokens=counters["ita_tokens"], eng_tokens=counters["eng_tokens"],
-                    dev_ita_loss=dev, val_eng_loss=val, sequences=args.eval_sequences,
+                    # JSON has no NaN: a non-finite loss is logged as null and stops the run below
+                    dev_ita_loss=dev if math.isfinite(dev) else None,
+                    val_eng_loss=val if math.isfinite(val) else None, sequences=args.eval_sequences,
                     seq_len=args.eval_seq_len, full_vocabulary=True)
+        reason = stop_reason(monitor, step, dev, val, schedule["warmup_steps"], args.stop_ita_evals,
+                             args.stop_eng_nats)
+        if reason:
+            stop(step, reason)
+
+    def stop(step: int, reason: str):
+        print(f"STOPPED at step {step}: {reason}", flush=True)
+        (args.out_dir / "status").write_text(f"stopped at step {step}: {reason}\n")
+        log_metrics(args.out_dir, "stopped", step=step, reason=reason, automatic=True,
+                    clipped_steps=counters["clipped_steps"],
+                    checkpoint=str(args.out_dir / "latest.pt") if (args.out_dir / "latest.pt").exists() else None)
+        raise StoppedRun(reason)
+
+    snapshot_steps = {max(1, round(f * total_steps)) for f in args.snapshot_fractions}
+
+    def save_snapshot(done: int):
+        path = args.out_dir / f"snapshot_step{done:05d}.pt"
+        torch.save({"model": raw_model.state_dict(), "model_config": asdict(raw_model.cfg), "step": done,
+                    "tokens": done * tokens_per_step, "ita_tokens": counters["ita_tokens"],
+                    "eng_tokens": counters["eng_tokens"], "schedule": schedule}, path)
+        log_metrics(args.out_dir, "snapshot", step=done, tokens=done * tokens_per_step,
+                    ita_tokens=counters["ita_tokens"], eng_tokens=counters["eng_tokens"],
+                    checkpoint=str(path), checkpoint_sha256=sha256_file(path))
 
     log_metrics(args.out_dir, "start", step=start_step, resume=str(args.resume) if args.resume else None,
                 args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
@@ -369,6 +470,16 @@ def run(args):
 
     window = new_window()
     window_start, window_tokens = time.perf_counter(), 0
+    clipped = torch.zeros((), dtype=torch.long, device=device)  # clipped steps not yet added to counters
+    window_clipped, window_steps = 0, 0
+
+    def flush_clipped() -> int:
+        nonlocal clipped
+        count = int(clipped)
+        counters["clipped_steps"] += count
+        clipped = torch.zeros((), dtype=torch.long, device=device)
+        return count
+
     for step in range(start_step, end_step):
         lr_factor = wsd_lr(step, total_steps, schedule["stage1_steps"], 1.0, schedule["warmup_steps"])
         for group in optimizer.param_groups:
@@ -388,8 +499,16 @@ def run(args):
             counters[f"{lang}_tokens"] += args.micro_batch * args.seq_len
             scaler.scale(loss / args.grad_accum).backward()
         scaler.unscale_(optimizer)
-        grad_norm = torch.nn.utils.clip_grad_norm_(raw_model.parameters(), args.grad_clip,
-                                                   foreach=(device.type == "cuda"), error_if_nonfinite=True)
+        try:
+            grad_norm = torch.nn.utils.clip_grad_norm_(raw_model.parameters(), args.grad_clip,
+                                                       foreach=(device.type == "cuda"), error_if_nonfinite=True)
+        except RuntimeError as exc:
+            if "non-finite" not in str(exc):
+                raise
+            flush_clipped()
+            stop(step, "non-finite gradient norm (non-finite training loss or gradient)")
+        clipped += grad_norm > args.grad_clip
+        window_steps += 1
         scaler.step(optimizer)
         scaler.update()
         optimizer.zero_grad(set_to_none=True)
@@ -403,6 +522,7 @@ def run(args):
             losses = {lang: (float(s) / n if n else None) for lang, (s, n) in window.items()}
             seen = sum(n for _, n in window.values())
             mean = sum(float(s) for s, _ in window.values()) / seen
+            window_clipped = flush_clipped()
             print(f"step {done:6d}/{total_steps} | loss {mean:.4f} (ita {losses['ita'] or float('nan'):.4f}, "
                   f"eng {losses['eng'] or float('nan'):.4f}) | lr x{lr_factor:.3f} | grad {float(grad_norm):.2f} | "
                   f"{window_tokens / max(elapsed, 1e-9):,.0f} tok/s", flush=True)
@@ -411,13 +531,19 @@ def run(args):
                         loss=mean, ita_loss=losses["ita"], eng_loss=losses["eng"],
                         lr_factor=lr_factor, adamw_lr=args.lr * lr_factor, muon_lr=args.muon_lr * lr_factor,
                         grad_norm=float(grad_norm), tokens_per_second=window_tokens / max(elapsed, 1e-9),
+                        clipped_steps_window=window_clipped, steps_window=window_steps,
+                        clipped_steps_total=counters["clipped_steps"],
                         **(optimizer.diagnostics() if hasattr(optimizer, "diagnostics") else {}))
             window = new_window()
             window_start, window_tokens = time.perf_counter(), 0
+            window_steps = 0
 
+        if done in snapshot_steps:
+            save_snapshot(done)
         if (args.eval_interval > 0 and done % args.eval_interval == 0) or done == total_steps:
             validate(done)
         if (args.save_interval > 0 and done % args.save_interval == 0) or (done == end_step and done < total_steps):
+            flush_clipped()
             save_checkpoint(args.out_dir / "latest.pt", raw_model, optimizer, step, loader_states(),
                             args, schedule, scaler)
 
@@ -425,13 +551,14 @@ def run(args):
         (args.out_dir / "status").write_text(f"stopped at step {end_step} (--stop-after-steps)\n")
         log_metrics(args.out_dir, "stopped", step=end_step, checkpoint=str(args.out_dir / "latest.pt"))
         return
+    flush_clipped()
     final = args.out_dir / "final.pt"
     save_checkpoint(final, raw_model, optimizer, total_steps - 1, loader_states(), args, schedule, scaler)
     digest = sha256_file(final)
     print(f"saved {final} (sha256 {digest})", flush=True)
     log_metrics(args.out_dir, "complete", step=total_steps, tokens=total_steps * tokens_per_step,
                 ita_tokens=counters["ita_tokens"], eng_tokens=counters["eng_tokens"],
-                checkpoint=str(final), checkpoint_sha256=digest)
+                clipped_steps=counters["clipped_steps"], checkpoint=str(final), checkpoint_sha256=digest)
     (args.out_dir / "status").write_text("complete\n")
 
 

@@ -3,41 +3,62 @@
 #
 #   bash scripts/run_adapt.sh NAME
 #
-# NAME     what                                                         tokens       LR scale
-# smoke    first GPU check: compile, bf16, FlashAttention, memory,      30 steps     0.25
-#          throughput (10% replay, schedule of a 1B run)
-# pilot_q  learning-rate pilot, 100% Italian                            150M         0.25
-# pilot_h  learning-rate pilot, 100% Italian                            150M         0.5
-# pilot_f  learning-rate pilot, 100% Italian                            150M         1.0
-# r1       100% Italian, all parameters                                 TOTAL_TOKENS LR_SCALE
-# r2       90% Italian / 10% English replay, all parameters             TOTAL_TOKENS LR_SCALE
-# t        100% Italian, token tables only (--train-only tables)        TOTAL_TOKENS LR_SCALE
+# NAME       what                                                       tokens        LR scale
+# smoke      first GPU check: compile, bf16, FlashAttention, memory,    30 steps      0.25
+#            throughput (10% replay, schedule of a 1B run)
+# pilot_q    learning-rate pilot, 100% Italian                          PILOT_TOKENS  0.25
+# pilot_h    learning-rate pilot, 100% Italian                          PILOT_TOKENS  0.5
+# pilot_f    learning-rate pilot, 100% Italian                          PILOT_TOKENS  1.0
+# noise      the winning pilot on another Italian slice (from token     PILOT_TOKENS  LR_SCALE
+#            1,050,000,000, which no main run reads)
+# r1         100% Italian, all parameters                               TOTAL_TOKENS  LR_SCALE
+# r2         90% Italian / 10% English replay, all parameters           TOTAL_TOKENS  LR_SCALE
+# t          100% Italian, token tables only (--train-only tables)      TOTAL_TOKENS  LR_SCALE
+# rewarm     first 250 steps of r1's schedule on English replay only    250 steps     LR_SCALE
+# tpilot_1x  optional: tables only, 100% Italian                        PILOT_TOKENS  LR_SCALE
+# tpilot_2x  optional: tables only, 100% Italian                        PILOT_TOKENS  2 x LR_SCALE
 #
-# LR scale multiplies the original 50B peak rates (AdamW 6e-4, Muon 8e-4). For r1/r2/t set
-# LR_SCALE to the pilot winner (selection rule in the proposal). TOTAL_TOKENS defaults to
-# 1000000000; set 500000000 for the fallback budget (always the same for r1, r2 and t).
+# LR scale multiplies the original 50B peak rates (AdamW 6e-4, Muon 8e-4). For every run after
+# the pilots set LR_SCALE to the pilot winner (selection rule in the proposal). PILOT_TOKENS
+# defaults to 150000000 (75000000 in the fallback); TOTAL_TOKENS defaults to 1000000000
+# (500000000 in the fallback; always the same for r1, r2, t and rewarm). r1, r2 and t save
+# model-only snapshots at 25/50/75% of the steps.
 #
 # Environment: RESUME=1 continues runs/NAME from latest.pt; DRY_RUN=1 prints the command only;
 # PYTHON (default .venv/bin/python). Output: runs/NAME/ (metrics.jsonl, train.log, launch.json,
 # checkpoints). Run inside tmux: tmux new -s NAME
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-(( $# == 1 )) || { sed -n '2,20p' "$0" >&2; exit 2; }
+(( $# == 1 )) || { sed -n '2,29p' "$0" >&2; exit 2; }
 name="$1"
 python_bin="${PYTHON:-$PWD/.venv/bin/python}"
 out="runs/$name"
 
 replay=0; train_only=all; extra=()
+pilot_tokens="${PILOT_TOKENS:-150000000}"
+winner() { echo "${LR_SCALE:?set LR_SCALE to the pilot winner (0.25, 0.5 or 1.0)}"; }
 case "$name" in
   smoke)   scale=0.25; tokens=1000000000; replay=0.1; extra=(--stop-after-steps 30 --eval-interval 0 --save-interval 0) ;;
-  pilot_q) scale=0.25; tokens=150000000 ;;
-  pilot_h) scale=0.5;  tokens=150000000 ;;
-  pilot_f) scale=1.0;  tokens=150000000 ;;
+  pilot_q) scale=0.25; tokens="$pilot_tokens" ;;
+  pilot_h) scale=0.5;  tokens="$pilot_tokens" ;;
+  pilot_f) scale=1.0;  tokens="$pilot_tokens" ;;
+  noise)   scale="$(winner)"; tokens="$pilot_tokens"; extra=(--ita-start-token 1050000000) ;;
   r1|r2|t)
-    scale="${LR_SCALE:?set LR_SCALE to the pilot winner (0.25, 0.5 or 1.0)}"
+    scale="$(winner)"
     tokens="${TOTAL_TOKENS:-1000000000}"
     [[ "$name" == r2 ]] && replay=0.1
     [[ "$name" == t ]] && train_only=tables
+    extra=(--snapshot-fractions 0.25,0.5,0.75)
+    ;;
+  rewarm)
+    # Same schedule as r1 (same TOTAL_TOKENS, so the same warmup and peak), stopped at step 250 where
+    # r1 is also evaluated; English only, so the Italian stop rule is off.
+    scale="$(winner)"; tokens="${TOTAL_TOKENS:-1000000000}"; replay=1
+    extra=(--stop-after-steps 250 --stop-ita-evals 0)
+    ;;
+  tpilot_1x|tpilot_2x)
+    scale="$(winner)"; tokens="$pilot_tokens"; train_only=tables
+    [[ "$name" == tpilot_2x ]] && scale="$(awk -v s="$scale" 'BEGIN { printf "%.6g", 2 * s }')"
     ;;
   *) echo "Unknown run: $name" >&2; exit 2 ;;
 esac
