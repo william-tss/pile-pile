@@ -4,23 +4,28 @@ Fixed before any adaptation run. Changes after training starts are logged in `no
 with date and reason. The hypothesis and its falsification thresholds belong to the proposal
 (Phase 6), which uses the metrics defined here.
 
-**Change on 2026-11-28 (proposal version 2, before any adaptation run):** R3 is dropped and T and
-the frequency control B are added; final evaluation of all models on the Mac CPU in fp32 (GPU bf16
-only as a fallback for all models); paired comparisons (McNemar, paired bootstrap, paired loss
-standard errors) replace the unpaired 2-standard-error rule below; question 2 compares K and U at
-equal initial margin. The criteria are in `notes/proposal.md`, which wins where this file differs.
+**Change on 2026-11-28 (proposal version 3, before any adaptation run):** R3 is dropped; T, the
+frequency control B, the noise pilots and the re-warm check are added; final evaluation of all
+models on the Mac CPU in fp32 (GPU bf16 only as a fallback, for all models); paired comparisons
+replace the unpaired rule; an out-of-distribution English loss is added; question 2 compares K and U
+at equal initial margin. The success criteria are in `notes/proposal.md`; the lines below are
+updated to match it.
 
 ## Models
 
 - **R0**: the original 50B checkpoint (`baselines/50b/final_l3_mix.pt`, sha256 `957249a4…`).
-- **R1**: adapted with 100% Italian. **R2**: adapted with 10% English replay. (R3 only if time allows.)
-- Pilots (learning-rate choice) are evaluated on the dev set only.
+- **R1**: adapted with 100% Italian. **R2**: adapted with 10% English replay. **T**: 100% Italian,
+  token tables only.
+- **B**: R0 plus a fitted output bias (frequency control); Italian test and English validation loss
+  only, with its own script.
+- Pilots (learning-rate choice, noise pilots, re-warm check) are evaluated on the dev set, the
+  English validation and, for the noise pilots, the Italian twin tasks; never on the test split.
 
 ## One command
 
 ```bash
 bash scripts/evaluate_all.sh CHECKPOINT OUT_DIR LABEL              # development: dev set only
-WITH_TEST=1 bash scripts/evaluate_all.sh CHECKPOINT OUT_DIR LABEL  # final evaluation (Phase 8)
+WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh CHECKPOINT OUT_DIR LABEL  # final evaluation (Phase 8)
 LIMIT=20 bash scripts/evaluate_all.sh CHECKPOINT OUT_DIR LABEL     # quick check, NOT reportable
 ```
 
@@ -59,8 +64,8 @@ both languages. Bits per byte compare languages despite the tokenizer cost (Ital
 
 ## Comparability
 
-- All final numbers of R0, R1 and R2 come from the **same machine, device and dtype** (all on
-  the GPU in bf16, or all on the Mac in fp32). Numbers from different setups are not mixed in
+- All final numbers of R0, R1, R2 and T come from the **same machine, device and dtype**: the Mac
+  CPU in fp32 (`DEVICE=cpu`; all on the GPU in bf16 only as a fallback). Numbers from different setups are not mixed in
   one table: for example the 50B English validation loss is 2.796270 on the Mac CPU in fp32 and
   2.799718 in the GPU training log in bf16.
 - Zero-shot for every benchmark (as the course's English evaluation); scores are not comparable
@@ -69,12 +74,13 @@ both languages. Bits per byte compare languages despite the tokenizer cost (Ital
 
 ## Significance
 
-- Benchmarks: a difference counts only if it exceeds about 2 standard errors of the difference,
-  √(se₁² + se₂²), using the standard errors reported by lm-eval. For the 50B this means about
-  1.3 points for HellaSwag-ita, 2.6 for ARC-Easy-ita, 6 for XCOPA-it.
-- Losses are averages over 2.5M (dev), 5M (test) or 262k (English validation) predicted tokens;
-  no standard error is computed for them yet. Small loss differences are reported as measured and
-  interpreted together with the benchmark changes.
+- Benchmarks: paired, item by item: McNemar's exact test for accuracies, paired bootstrap over
+  items (10,000 resamples) for ItaCoLA `mcc`; significant at p < 0.05.
+- Losses: per-window losses of both models on the same windows; standard error of the mean
+  difference from a block bootstrap over blocks of 10 consecutive windows (10,000 resamples). These
+  intervals cover evaluation noise only; the noise pilots give a rough reference for training noise.
+- Noise floor of a loss effect: max(2 · SE, 0.05 nats); details and verdict rules in
+  `notes/proposal.md`.
 
 ## Reference numbers for R0 (development, Mac)
 
