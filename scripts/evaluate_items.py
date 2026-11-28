@@ -5,6 +5,20 @@ translations (ita_benchmarks.py) zero-shot with the course model adapter, and wr
 item: a key shared by both languages and whether the model answered correctly with the task's
 primary metric (ARC-Easy: acc, HellaSwag: acc_norm, as in notes/evaluation_plan.md).
 
+Each line also keeps what proposal version 3 needs (questions 1 and 2):
+- `lls`: the log-likelihood of every answer choice given the question (lm-eval's numbers), `gold`
+  (index of the correct choice), `choice_chars` (length of each choice in characters, the
+  normalisation of lm-eval's acc_norm) and `continuation_bytes` (UTF-8 bytes of each scored
+  continuation, including its leading space);
+- `margin_acc` = ll[gold] - max_{j != gold} ll[j]; `margin_acc_norm` the same with ll / chars;
+  `margin` is the one of the task's primary metric. A positive margin means a correct answer;
+- `gold_nats_per_byte` = -ll[gold] / continuation_bytes[gold]: how surprising the correct ending
+  is, per byte. On English HellaSwag (WikiHow and ActivityNet text) its mean is the
+  out-of-distribution English loss of the proposal (summary: `gold_nats_per_byte`, total nats over
+  total bytes).
+acc and acc_norm are recomputed from `lls` exactly as lm-eval does (argmax, first index on ties)
+and the script stops if they differ from lm-eval's, so the margins match the reported metrics.
+
 Output: OUT_DIR/items_<task>.jsonl and OUT_DIR/items_summary.json.
 
 Example:
@@ -39,6 +53,39 @@ def item_key(task: str, doc: dict) -> str:
     if task.startswith("arc_easy"):
         return str(doc["id"])
     return f"{doc['source_id']}|{doc['ind']}"
+
+
+TARGET_DELIMITER = " "  # lm-eval's default, used by all four task configurations
+
+
+def item_row(task: str, sample: dict) -> dict:
+    """One output line from an lm-eval logged sample of a multiple-choice task."""
+    _, metric = TASKS[task]
+    lls = [float(r[0]) for r in sample["filtered_resps"]]
+    continuations = [args[1] for args in sample["arguments"]]
+    if len(lls) != len(continuations) or len(lls) < 2:
+        raise ValueError(f"{task}: unexpected sample layout")
+    choices = [c[len(TARGET_DELIMITER):] if c.startswith(TARGET_DELIMITER) else c for c in continuations]
+    chars = [len(c) for c in choices]
+    gold = int(sample["target"])
+    norm = [ll / n for ll, n in zip(lls, chars)]
+
+    def argmax(values):  # first index on ties, like np.argmax
+        return max(range(len(values)), key=lambda i: (values[i], -i))
+
+    def margin(values):
+        return values[gold] - max(v for i, v in enumerate(values) if i != gold)
+
+    acc, acc_norm = float(argmax(lls) == gold), float(argmax(norm) == gold)
+    if acc != float(sample["acc"]) or acc_norm != float(sample["acc_norm"]):
+        raise ValueError(f"{task} item {item_key(task, sample['doc'])}: recomputed acc/acc_norm "
+                         f"({acc}, {acc_norm}) differ from lm-eval ({sample['acc']}, {sample['acc_norm']})")
+    margins = {"acc": margin(lls), "acc_norm": margin(norm)}
+    nbytes = [len(c.encode("utf-8")) for c in continuations]
+    return {"key": item_key(task, sample["doc"]), "correct": bool(sample[metric]), "acc": acc,
+            "acc_norm": acc_norm, "gold": gold, "lls": lls, "choice_chars": chars, "continuation_bytes": nbytes,
+            "margin_acc": margins["acc"], "margin_acc_norm": margins["acc_norm"], "margin": margins[metric],
+            "gold_nats_per_byte": -lls[gold] / nbytes[gold]}
 
 
 def course_module():
@@ -77,15 +124,16 @@ def main():
     summary = {"checkpoint": str(args.checkpoint), "step": model.step, "limit": args.limit,
                "dataset_revisions": {task: list(rev) for task, rev in revisions.items()}, "tasks": {}}
     for task, (language, metric) in TASKS.items():
-        rows = [{"key": item_key(task, s["doc"]), "correct": bool(s[metric]), "acc": s["acc"],
-                 "acc_norm": s["acc_norm"]} for s in result["samples"][task]]
+        rows = [item_row(task, s) for s in result["samples"][task]]
         keys = [row["key"] for row in rows]
         if len(keys) != len(set(keys)):
             raise ValueError(f"{task}: item keys are not unique")
         with (args.out_dir / f"items_{task}.jsonl").open("w") as f:
             f.writelines(json.dumps(row) + "\n" for row in rows)
         summary["tasks"][task] = {"language": language, "metric": metric, "items": len(rows),
-                                  "score": sum(r["correct"] for r in rows) / len(rows)}
+                                  "score": sum(r["correct"] for r in rows) / len(rows),
+                                  "gold_nats_per_byte": sum(-r["lls"][r["gold"]] for r in rows)
+                                  / sum(r["continuation_bytes"][r["gold"]] for r in rows)}
     (args.out_dir / "items_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary["tasks"], indent=2))
 
