@@ -4,6 +4,12 @@ Fixed before any adaptation run. Changes after training starts are logged in `no
 with date and reason. The hypothesis and its falsification thresholds belong to the proposal
 (Phase 6), which uses the metrics defined here.
 
+**Change on 2026-11-28 (proposal version 2, before any adaptation run):** R3 is dropped and T and
+the frequency control B are added; final evaluation of all models on the Mac CPU in fp32 (GPU bf16
+only as a fallback for all models); paired comparisons (McNemar, paired bootstrap, paired loss
+standard errors) replace the unpaired 2-standard-error rule below; question 2 compares K and U at
+equal initial margin. The criteria are in `notes/proposal.md`, which wins where this file differs.
+
 ## Models
 
 - **R0**: the original 50B checkpoint (`baselines/50b/final_l3_mix.pt`, sha256 `957249a4…`).
