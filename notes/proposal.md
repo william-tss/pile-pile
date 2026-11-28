@@ -137,7 +137,7 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
   - T uses the learning rate chosen for full training (R1), including for the tied output layer, and
     its gradient clipping acts on the table gradients alone; if that rate is too low for tables-only
     training, G(T) is under-estimated, so the verdict is "under R1's learning rate" unless the
-    optional T pilot (below) has been run;
+    optional T pilots (below) have been run;
   - forgetting F(T) and F_OOD(T) reported against R1 and R2, with the same noise floor.
 
   Ratios relative to R1 keep the criteria independent of the absolute size of the effects.
@@ -156,7 +156,7 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
     Italian documents (R2 reads the first 90% of R1's Italian stream; T reads exactly R1's), and
     evaluation. R1 vs R2: only the English share changes. R1 vs T: only which parameters train.
   - The former optional R3 (25% English) is dropped: spare budget goes to the noise pilot, the
-    re-warm check and the optional T pilot.
+    re-warm check and the optional T pilots.
 
 - **Parameters:** 146,496,016 total, all active, no auxiliary heads. Trainable: 146,496,016 in R1
   and R2; 58,720,256 (40.1%) in T; 32,768 in B. Peak VRAM: to measure in GPU session 0
@@ -208,14 +208,14 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
   | Noise pilot (150M tokens) | 0.56 |
   | R1, R2, T (1B tokens each) | at most 3 × 3.7 |
   | Re-warm check (250 steps, 41M tokens) | 0.15 |
-  | Optional T pilot (150M tokens) | 0.56 |
-  | Total, without compilation | about 15.6 |
+  | Optional T pilots (150M tokens, 1× and 2× the rate) | 2 × 0.56 |
+  | Total, without compilation | about 16.2 |
 
   Each run also pays a `torch.compile` warm-up (about 9 runs; measured on 2026-11-30, then added to
   this table). Final evaluation runs on the Mac, not on the GPU. Hard cap: 20 GPU-hours or 6 $ for
   the whole project, whichever comes first; at more than 0.30 $/h the cost cap binds first, so the
   rented offer should cost at most 0.30 $/h. Priority if time or budget runs short: R1 and R2, then
-  the noise pilot, then T, then the re-warm check, then the optional T pilot.
+  the noise pilot, then T, then the re-warm check, then the optional T pilots.
 
 - **Pilot, correctness check, ablation:**
   - Correctness checks done on the Mac (`notes/training_changes.md`, ledger): weights-only
@@ -238,9 +238,9 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
   - **Re-warm check:** the first 250 steps of R1's exact schedule (same peak rates, same warmup), on
     English replay only. Its English validation loss at step 250, compared with R1's at step 250,
     separates forgetting caused by re-warming the learning rate from forgetting caused by Italian.
-  - Optional T pilot (only if budget remains): tables-only at 2× the chosen rate, 150M tokens,
-    compared with the same pilot at 1×; if clearly better, T's verdict carries a note that its rate
-    was not tuned.
+  - Optional T pilots (only if budget remains; `run_adapt.sh tpilot_1x`, `tpilot_2x`): tables-only,
+    150M tokens, at 1× and 2× the chosen rate; if 2× is clearly better, T's verdict carries a note
+    that its rate was not tuned.
   - Recommended, no GPU: a manual audit of 50 random ARC-Easy-ita items (seed 1234), each tagged
     answerable / translation error / ambiguous, plus whether the answer is a cognate of the English
     one; reported as a limitation of question 2.
@@ -321,7 +321,7 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
 
 | Code | Needed for | Needed by |
 |---|---|---|
-| `train_adapt.py`: `--ita-start-token`, English-only replay (`--replay 1`), per-step clipped-step count, automatic stops, snapshots; `run_adapt.sh` presets (noise pilot, re-warm check, T pilot, `PILOT_TOKENS`) | pilots and runs | before the first pilot |
+| `train_adapt.py`: `--ita-start-token`, English-only replay (`--replay 1`), per-step clipped-step count, automatic stops, snapshots; `run_adapt.sh` presets (`noise`, `rewarm`, `tpilot_1x`, `tpilot_2x`, `PILOT_TOKENS`) | pilots and runs | before the first pilot (PR #10) |
 | `evaluate_loss_ita.py`: per-window losses for dev, test and English validation; block-bootstrap SE | all loss criteria | 2026-12-02 |
 | `evaluate_items.py`: per-choice log-likelihoods, choice lengths, margins, recomputed metric check; F_OOD | questions 1 and 2 | 2026-12-02 (before the full R0 item run) |
 | `analyze_unlocking.py` rewrite; paired comparisons (McNemar, bootstrap) | questions 1 and 2 | 2026-12-05 |
