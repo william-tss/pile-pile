@@ -12,10 +12,12 @@ its GPU type.
 
 | When | Session | GPU time (estimate) |
 |---|---|---:|
-| 29–30/11 | **Session 0**: setup, smoke test, throughput and memory, then destroy | ~1 h |
-| 2/12 | **Day 1**: setup, 3 pilots, choose the LR, start R1 | ~7 h |
-| 3/12 | **Day 2**: R2, then T | ~7.5 h |
-| 4/12 | **Day 3**: final evaluation of R0, R1, R2, T, download, destroy | ~1–2 h |
+| 30/11 | **Session 0** (hardware check, before the proposal freeze): setup, smoke test, throughput, memory and compile time, then destroy | ~1.5 h |
+| 1–2/12 | **Day 1** (after the proposal is frozen): setup, 3 pilots, choose the LR, noise pilot, start R1 | ~7.5 h |
+| 2–3/12 | **Day 2**: R2, then T, then the re-warm check (optional T pilots if budget remains) | ~7.7 h |
+| 4–6/12 | Final evaluation on the Mac CPU (no GPU), as each checkpoint arrives | 0 |
+
+Every number here is an estimate until session 0 measures the throughput (proposal, GPU table).
 
 Hard cap: 20 GPU-hours / 6 $ for the whole project (proposal). Record start and stop time and the
 hourly price of every session in `notes/LEDGER.md`.
@@ -91,12 +93,17 @@ for run in pilot_q pilot_h pilot_f; do bash scripts/run_adapt.sh "$run"; done   
 python3 scripts/summarize_runs.py runs/pilot_q runs/pilot_h runs/pilot_f --pilots
 ```
 
-The last line prints the winner by the proposal's rule. Write it in the ledger with the table, then:
+The last line prints the winner by the proposal's rule. Write it in the ledger with the table, then
+the noise pilot (the winner on another Italian slice) and R1:
 
 ```bash
+LR_SCALE=<winner: 0.25, 0.5 or 1.0> bash scripts/run_adapt.sh noise
 tmux new -s r1
-LR_SCALE=<winner: 0.25, 0.5 or 1.0> bash scripts/run_adapt.sh r1
+LR_SCALE=<winner> bash scripts/run_adapt.sh r1
 ```
+
+Add `PILOT_TOKENS=75000000` to the pilots and the noise pilot if the fallback was chosen in
+session 0.
 
 ## Day 2 (3/12): R2 and T
 
@@ -106,21 +113,28 @@ LR_SCALE=<same> bash scripts/run_adapt.sh r2
 # when r2 is complete
 tmux new -s t
 LR_SCALE=<same> bash scripts/run_adapt.sh t
+# re-warm check: r1's schedule for 250 steps on English only (~0.15 h)
+LR_SCALE=<same> bash scripts/run_adapt.sh rewarm
+# optional, only if budget remains: tables-only pilots at 1x and 2x the rate
+LR_SCALE=<same> bash scripts/run_adapt.sh tpilot_1x
+LR_SCALE=<same> bash scripts/run_adapt.sh tpilot_2x
 ```
 
-Add `TOTAL_TOKENS=500000000` to all three if the fallback was chosen in session 0.
+Add `TOTAL_TOKENS=500000000` to r1, r2, t and rewarm if the fallback was chosen in session 0.
 
-## Day 3 (4/12): final evaluation
+## Final evaluation (on the Mac, 4–6/12)
+
+Copy each `final.pt` (and the snapshots) back to the Mac with rsync (below), then:
 
 ```bash
-tmux new -s eval
 for run in r1 r2 t; do
-  WITH_TEST=1 bash scripts/evaluate_all.sh "runs/$run/final.pt" "runs/eval/$run" "$run"
+  WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh "runs/$run/final.pt" "runs/eval/$run" "$run"
 done
-WITH_TEST=1 bash scripts/evaluate_all.sh baselines/50b/final_l3_mix.pt runs/eval/r0 "R0 50B original"
+WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh baselines/50b/final_l3_mix.pt runs/eval/r0 "R0 50B original"
 ```
 
-All four on the same machine and dtype (evaluation plan). Then back up and destroy.
+All on the Mac CPU in fp32 (evaluation plan). Only if the Mac cannot finish by 6/12 are all models
+evaluated on the GPU in bf16 instead, never a mix.
 
 ## Monitoring a run
 
@@ -130,9 +144,12 @@ python3 scripts/summarize_runs.py runs/NAME  # latest evaluation and throughput
 cat runs/NAME/status                         # training / stopped / complete / failed (...)
 ```
 
-Stopping rules (proposal): non-finite loss (the code stops by itself); after warmup, Italian dev
-loss above its step-0 value at two consecutive evaluations; GPU-hour or cost cap reached. Never
-change a running run.
+Stopping rules (proposal), automatic in `train_adapt.py`: non-finite gradient norm or validation
+loss; after warmup, Italian dev loss above its step-0 value at two consecutive evaluations; English
+validation loss more than 3 nats above step 0 while Italian is not improving. A stopped run shows
+`stopped at step N: <reason>` in `runs/NAME/status` and exits with status 3, so a `for` loop of runs
+continues with the next one. Stop by hand only at the GPU-hour or cost cap. Never change a running
+run.
 
 **Interrupted instance:** `latest.pt` is saved every 500 steps. On the same or a new instance (after
 `gpu_setup.sh`, copying `runs/NAME/` back if needed): `RESUME=1 LR_SCALE=<same> bash scripts/run_adapt.sh NAME`
