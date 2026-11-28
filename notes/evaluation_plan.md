@@ -84,3 +84,36 @@ both languages. Bits per byte compare languages despite the tokenizer cost (Ital
 | English HellaSwag `acc_norm` / ARC-Easy `acc` / PIQA `acc` / ARC-Challenge `acc_norm` | 0.392 / 0.584 / 0.680 / 0.276 | GPU (`baselines/50b/evaluation.json`) |
 
 The final R0 row is measured again with `WITH_TEST=1` on the same setup as R1 and R2.
+
+## Planned analyses (scripts written before training, 2026-11-28)
+
+Run on the Mac after the final checkpoints are downloaded; none needs the GPU.
+
+```bash
+# which Italian tokens get easier (all 1,221 dev windows; reference first)
+.venv/bin/python scripts/analyze_token_loss.py baselines/50b/final_l3_mix.pt runs/r1/final.pt runs/r2/final.pt \
+    runs/t/final.pt --labels R0 R1 R2 T --out runs/analysis/token_loss.json
+# forgetting curves (PNG + CSV with the underlying numbers)
+.venv/bin/python scripts/plot_curves.py runs/r1 runs/r2 runs/t --labels R1 R2 T --out runs/analysis/curves
+# where the model changes
+.venv/bin/python scripts/analyze_weight_change.py baselines/50b/final_l3_mix.pt runs/r1/final.pt \
+    --out runs/analysis/weight_change_r1.json   # and the same for r2, t
+# question 2 (from the final evaluation directories)
+.venv/bin/python scripts/analyze_unlocking.py runs/eval/r0 runs/eval/r1 --out runs/eval/r1/unlocking.json
+```
+
+- `analyze_token_loss.py`: per-token full-vocabulary loss on the dev windows (its overall mean
+  equals `evaluate_loss_ita.py`: 4.189228 vs 4.189227 for the 50B on 128 windows, CPU fp32),
+  grouped into byte fragments (tokens that are not valid UTF-8 alone), all tokens of words with
+  an accented letter, all tokens of Italian function words (word-level, because the tokenizer
+  splits 36 of the 69 listed words, e.g. "della" → " d" + "ella", "una" → " un" + "a"; and even
+  "più", "così", "perciò" end in two single-byte halves of the accented letter), and frequency
+  bands from the first 100M Italian training tokens. Reports mean loss change and share of the
+  total reduction per category.
+- `plot_curves.py`: Italian dev and English validation loss at every evaluation against training
+  tokens, with warmup end and decay start marked.
+- `analyze_weight_change.py`: relative Frobenius change per parameter, per group (tables,
+  attention, MLP, PLE blocks, PLE context, norms and sinks) and per layer.
+
+Smoke tests on the Mac mini-runs (not results): the tables-only mini-run shows a change of exactly
+0 outside the tables; group sizes add up to 146,496,016 parameters.

@@ -1,0 +1,75 @@
+"""Forgetting curves: Italian dev loss and English validation loss versus training tokens.
+
+Planned analysis of the proposal. Reads the "validation" events of each run's metrics.jsonl
+(train_adapt.py evaluates both every --eval-interval steps, at step 0 and at the end) and draws
+two panels sharing the x axis (training tokens). Dashed vertical lines mark the end of warmup and
+the start of the decay of each run's schedule. The underlying numbers are written next to the
+figure as CSV, as the course asks for plots.
+
+Example:
+  .venv/bin/python scripts/plot_curves.py runs/r1 runs/r2 runs/t --out runs/analysis/curves
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+
+def load(run: Path) -> tuple[dict, list[dict]]:
+    events = [json.loads(line) for line in (run / "metrics.jsonl").read_text().splitlines()]
+    start = next(e for e in events if e["event"] == "start")
+    points = {e["step"]: e for e in events if e["event"] == "validation"}  # a resumed run may repeat a step
+    return start["schedule"], [points[s] for s in sorted(points)]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("runs", nargs="+", type=Path)
+    p.add_argument("--labels", nargs="+")
+    p.add_argument("--out", type=Path, required=True, help="Output path without extension (.png, .csv)")
+    args = p.parse_args()
+    labels = args.labels or [r.name for r in args.runs]
+    if len(labels) != len(args.runs):
+        p.error("one label per run")
+
+    figure, (ita, eng) = plt.subplots(2, 1, figsize=(8, 7), sharex=True)
+    rows = []
+    for label, run in zip(labels, args.runs):
+        schedule, points = load(run)
+        tokens = [pt["tokens"] / 1e6 for pt in points]
+        line, = ita.plot(tokens, [pt["dev_ita_loss"] for pt in points], marker="o", markersize=3, label=label)
+        eng.plot(tokens, [pt["val_eng_loss"] for pt in points], marker="o", markersize=3, color=line.get_color())
+        per_step = schedule["tokens_per_step"] / 1e6
+        for axis in (ita, eng):
+            axis.axvline(schedule["warmup_steps"] * per_step, color=line.get_color(), linestyle=":", linewidth=0.8)
+            axis.axvline(schedule["stage1_steps"] * per_step, color=line.get_color(), linestyle="--", linewidth=0.8)
+        rows += [{"run": label, "step": pt["step"], "tokens": pt["tokens"], "ita_tokens": pt.get("ita_tokens"),
+                  "eng_tokens": pt.get("eng_tokens"), "dev_ita_loss": pt["dev_ita_loss"],
+                  "val_eng_loss": pt["val_eng_loss"]} for pt in points]
+    ita.set_ylabel("Italian dev loss (nats/token)")
+    eng.set_ylabel("English validation loss (nats/token)")
+    eng.set_xlabel("training tokens (millions)")
+    ita.set_title("Italian gain and English forgetting during adaptation\n"
+                  "(dotted: end of warmup, dashed: start of decay)", fontsize=10)
+    ita.legend()
+    for axis in (ita, eng):
+        axis.grid(alpha=0.3)
+    figure.tight_layout()
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(args.out.with_suffix(".png"), dpi=150)
+    with args.out.with_suffix(".csv").open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Wrote {args.out.with_suffix('.png')} and {args.out.with_suffix('.csv')} ({len(rows)} points)")
+
+
+if __name__ == "__main__":
+    main()
