@@ -1,0 +1,41 @@
+{
+  "note": "Frozen corpora (notes/data_preparation.md). Regenerate with scripts/gpu_setup.sh or the commands in that note, then check with scripts/verify_data.py.",
+  "files": {
+    "data/ita_v2/train.bin": {
+      "bytes": 2400002230,
+      "sha256": "2487254a5288b97b743802d3317569a0991917549d9cf9a32fd0acf527f39bad"
+    },
+    "data/ita_v2/dev.bin": {
+      "bytes": 5002720,
+      "sha256": "9c3023c72fda4f62d54ef58d018b52fa205f479fec58d33bda5c82f398ab99ba"
+    },
+    "data/ita_v2/test.bin": {
+      "bytes": 10000386,
+      "sha256": "5f3b80c0897c2ae99db3b371546fcf15b9d95500264f9195702fdadd1e8ebd5c"
+    },
+    "data/ita_v2/train_docs.jsonl": {
+      "bytes": 204659218,
+      "sha256": "cf9ef4f7a056b76560ab39fbb7a780db5de9b4f52e99cba3f28a25dea4711e8e"
+    },
+    "data/ita_v2/dev_docs.jsonl": {
+      "bytes": 328602,
+      "sha256": "56c75715d175a4f3b329723de9cf1a255107b2ee3871a669d7d0bb5548b42270"
+    },
+    "data/ita_v2/test_docs.jsonl": {
+      "bytes": 700887,
+      "sha256": "3c7e0b3894da88d9090d20581f273731b098993779bcec71694d2c05b95547ab"
+    },
+    "data/ita_v2/dropped_docs.jsonl": {
+      "bytes": 18765,
+      "sha256": "e4a9284cffb08522e843bca38ef22702d5aabd9539fcdc4630b4f197e8e9c8b4"
+    },
+    "data/eng_replay_v1/stage1_l2.bin": {
+      "bytes": 500000002,
+      "sha256": "a769239a82d677320949c27d2c960695a38735b41dd9af643d7760d0ae4269c7"
+    },
+    "data/eng_replay_v1/val_l2.bin": {
+      "bytes": 10000002,
+      "sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8"
+    }
+  }
+}
