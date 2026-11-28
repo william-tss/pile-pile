@@ -1,0 +1,80 @@
+{
+  "label": "R0 50B original",
+  "checkpoint": "baselines/50b/final_l3_mix.pt",
+  "checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+  "git_commit": "a859f0f48fd1fe2469121667fa07d9683f5298c4",
+  "device": "cpu",
+  "benchmark_limit": null,
+  "reportable": true,
+  "english_val_loss_course_protocol": 2.796269528567791,
+  "loss": {
+    "ita_dev": {
+      "loss": 4.222191602455408,
+      "bits_per_byte": 2.2187319421491996,
+      "sequences": 1221
+    },
+    "ita_test": {
+      "loss": 4.215755464209244,
+      "bits_per_byte": 2.2081602324949,
+      "sequences": 2441
+    },
+    "eng_val": {
+      "loss": 2.796269539743662,
+      "bits_per_byte": 0.8553675336672963,
+      "sequences": 128
+    }
+  },
+  "itaeval": {
+    "hellaswag_ita_mp": {
+      "metric": "acc_norm",
+      "value": 0.2927703644692292,
+      "stderr": 0.004541039698730025,
+      "items": 10042
+    },
+    "arc_easy_ita_mp": {
+      "metric": "acc",
+      "value": 0.2706228956228956,
+      "stderr": 0.009116466166404035,
+      "items": 2376
+    },
+    "xcopa_it": {
+      "metric": "acc",
+      "value": 0.496,
+      "stderr": 0.022382357781962105,
+      "items": 500
+    },
+    "itacola_mp": {
+      "metric": "mcc",
+      "value": 0.0,
+      "stderr": 0.0,
+      "items": 975
+    }
+  },
+  "english_benchmarks": {
+    "hellaswag": {
+      "metric": "acc_norm",
+      "value": 0.3903604859589723,
+      "stderr": 0.0048683410565662135,
+      "items": 10042
+    },
+    "arc_easy": {
+      "metric": "acc",
+      "value": 0.5837542087542088,
+      "stderr": 0.010114819404500796,
+      "items": 2376
+    },
+    "piqa": {
+      "metric": "acc",
+      "value": 0.6779107725788901,
+      "stderr": 0.010902341695103377,
+      "items": 1838
+    },
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "value": 0.2781569965870307,
+      "stderr": 0.013094469919538899,
+      "items": 1172
+    }
+  },
+  "fixed_prompts": "runs/eval/r0/fixed_prompts.md"
+}

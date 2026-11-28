@@ -1,0 +1,53 @@
+{
+  "checkpoint": "baselines/50b/final_l3_mix.pt",
+  "step": 305175,
+  "limit": null,
+  "dataset_revisions": {
+    "arc_easy": [
+      "allenai/ai2_arc",
+      "210d026faf9955653af8916fad021475a3f00453"
+    ],
+    "hellaswag": [
+      "Rowan/hellaswag",
+      "218ec52e09a7e7462a5400043bb9a69a41d06b76"
+    ],
+    "arc_easy_ita_mp": [
+      "RiTA-nlp/ai2_arc_ita",
+      "e1987bacf2849d530138e6719966af7a1e6d6750"
+    ],
+    "hellaswag_ita_mp": [
+      "RiTA-nlp/hellaswag_ita",
+      "dfe58f10e1b4de94ae95fd86b02385027b938ad2"
+    ]
+  },
+  "tasks": {
+    "arc_easy": {
+      "language": "en",
+      "metric": "acc",
+      "items": 2376,
+      "score": 0.5837542087542088,
+      "gold_nats_per_byte": 0.694191558205195
+    },
+    "arc_easy_ita_mp": {
+      "language": "it",
+      "metric": "acc",
+      "items": 2376,
+      "score": 0.2706228956228956,
+      "gold_nats_per_byte": 1.771456375852667
+    },
+    "hellaswag": {
+      "language": "en",
+      "metric": "acc_norm",
+      "items": 10042,
+      "score": 0.3903604859589723,
+      "gold_nats_per_byte": 0.6268763582041551
+    },
+    "hellaswag_ita_mp": {
+      "language": "it",
+      "metric": "acc_norm",
+      "items": 10042,
+      "score": 0.2927703644692292,
+      "gold_nats_per_byte": 1.5534007900342306
+    }
+  }
+}
