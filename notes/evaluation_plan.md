@@ -81,6 +81,12 @@ both languages. Bits per byte compare languages despite the tokenizer cost (Ital
   intervals cover evaluation noise only; the noise pilots give a rough reference for training noise.
 - Noise floor of a loss effect: max(2 · SE, 0.05 nats); details and verdict rules in
   `notes/proposal.md`.
+- Tools: `scripts/evaluate_loss_ita.py` writes the loss of every window (`window_losses`) next to
+  the mean; `scripts/paired_stats.py REFERENCE.json OTHER.json` gives the paired difference, its
+  block-bootstrap SE and 95% interval. `scripts/evaluate_items.py` writes, per item, the
+  log-likelihood of every choice, the margin (`margin_acc`, `margin_acc_norm`, `margin`) and
+  `gold_nats_per_byte`; the English HellaSwag mean of the latter is the out-of-distribution English
+  loss F_OOD of the proposal.
 
 ## Reference numbers for R0 (development, Mac)
 

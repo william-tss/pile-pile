@@ -9,7 +9,11 @@ Protocol (fixed in notes/evaluation_plan.md):
   <|bos|> count 0 bytes. Bits per byte do not depend on the tokenizer, so they compare Italian
   with English (Italian needs about 1.7x more tokens for the same text);
 - --sequences defaults to every full window of the split ("all"); the English validation uses
-  the first 128 windows, the course protocol.
+  the first 128 windows, the course protocol;
+- the report also lists the loss of every window ("window_losses", nats per token, in file order),
+  computed in the same forward pass with the same loss backend as the mean; their mean is the
+  reported loss. Two models scored on the same windows are compared window by window
+  (scripts/paired_stats.py: paired difference with a block-bootstrap standard error).
 
 Sources: --split dev|test reads data/ita_v2 (sha256 checked against its metadata); --split eng-val
 reads the frozen course validation (sha256 checked).
@@ -36,7 +40,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from corpus_stats import byte_decoder  # noqa: E402
 from model import MiniPLE, MiniPLEConfig  # noqa: E402
 from tokenizer_utils import load_fixed_nanochat_tokenizer  # noqa: E402
-from train import MemmapTokenLoader, choose_device, evaluate, sha256_file  # noqa: E402
+from train import MemmapTokenLoader, autocast_context, choose_device, sha256_file  # noqa: E402
 from validation_reference import verify_validation_reference  # noqa: E402
 
 ENGLISH_PROTOCOL_SEQUENCES = 128
@@ -52,6 +56,26 @@ def token_byte_lengths(tokenizer) -> np.ndarray:
             continue
         lengths[token_id] = len(bytes(decode[c] for c in piece))
     return lengths
+
+
+@torch.inference_mode()
+def window_losses(model: MiniPLE, loader: MemmapTokenLoader, sequences: int, device, dtype) -> list[float]:
+    """Mean full-vocabulary CE of each of the first `sequences` windows, in file order. Same windows,
+    autocast and loss backend as train.evaluate (which averages them), one forward pass per batch."""
+    if sequences * loader.seq_len + 1 > len(loader.tokens):
+        raise ValueError("The file is too short for this many windows without repeating data")
+    model.eval()
+    loader.reset(0)
+    out, remaining = [], sequences
+    while remaining > 0:
+        take = min(remaining, loader.batch_size)
+        x, y = loader.next_batch(batch_size=take)
+        with autocast_context(device, dtype):
+            hidden = model._decoder(x)
+            for row in range(take):
+                out.append(float(model._linear_ce(hidden[row], y[row])))
+        remaining -= take
+    return out
 
 
 def resolve_source(args) -> tuple[Path, dict]:
@@ -113,7 +137,8 @@ def main():
 
     start = time.perf_counter()
     loader = MemmapTokenLoader(path, args.batch_size, args.seq_len, device, seed=0)
-    loss = evaluate(model, loader, sequences, device, dtype)
+    windows = window_losses(model, loader, sequences, device, dtype)
+    loss = math.fsum(windows) / len(windows)
     seconds = time.perf_counter() - start
 
     tokenizer, _ = load_fixed_nanochat_tokenizer(ROOT / "baselines/validation")
@@ -130,10 +155,11 @@ def main():
         "bits_per_byte": loss * n_tokens / math.log(2) / n_bytes,
         "full_vocabulary": True, "device": str(device), "dtype": str(dtype),
         "batch_size": args.batch_size, "torch_version": torch.__version__, "seconds": round(seconds, 1),
+        "window_losses": windows,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n")
-    print(json.dumps(report, indent=2))
+    print(json.dumps({k: v for k, v in report.items() if k != "window_losses"}, indent=2))
 
 
 if __name__ == "__main__":
