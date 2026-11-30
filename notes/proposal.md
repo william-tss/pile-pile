@@ -197,24 +197,28 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
     steps (disk only), for trajectories of forgetting and unlocking. Final evaluation:
     `notes/evaluation_plan.md`.
 
-- **GPU, estimated GPU-hours:** one rented RTX 3090 (Vast.ai, on-demand). Estimates at about
-  75,000 tokens/s (handout estimate, to measure on 2026-11-30; T should be faster because the
-  frozen transformer needs no weight gradients):
+- **GPU, estimated GPU-hours:** one rented RTX 3090 (Vast.ai, on-demand). Estimates at the
+  throughput measured in session 0 on 2026-11-30 (median 57,505 tokens/s, `notes/session0/`; the
+  version 3 table assumed about 75,000 tokens/s). T should be faster because the frozen transformer
+  needs no weight gradients:
 
   | Item | GPU-hours (estimate) |
   |---|---:|
-  | Session 0: setup, data regeneration, checks, smoke run | about 1.5 |
-  | Three learning-rate pilots (150M tokens each) | 3 × 0.56 |
-  | Noise pilot (150M tokens) | 0.56 |
-  | R1, R2, T (1B tokens each) | at most 3 × 3.7 |
-  | Re-warm check (250 steps, 41M tokens) | 0.15 |
-  | Optional T pilots (150M tokens, 1× and 2× the rate) | 2 × 0.56 |
-  | Total, without compilation | about 16.2 |
+  | Session 0: setup, data regeneration, checks, smoke run | 1.30 (measured) |
+  | Setup of each new instance (install, data regeneration, checks) | about 0.9 (52 min in session 0) |
+  | Three learning-rate pilots (150M tokens each) | 3 × 0.73 |
+  | Noise pilot (150M tokens) | 0.73 |
+  | R1, R2, T (1B tokens each) | at most 3 × 4.83 |
+  | Re-warm check (250 steps, 41M tokens) | 0.20 |
+  | Optional T pilots (150M tokens, 1× and 2× the rate) | 2 × 0.73 |
+  | `torch.compile` warm-up (355 s measured, about 9 runs) | about 0.9 |
+  | Total with one Day-1/Day-2 setup, without the optional T pilots | about 20.7 |
+  | Total with a second setup and the optional T pilots | about 23.1 |
 
-  Each run also pays a `torch.compile` warm-up (about 9 runs; measured on 2026-11-30, then added to
-  this table). Final evaluation runs on the Mac, not on the GPU. Hard cap: 20 GPU-hours or 6 $ for
-  the whole project, whichever comes first; at more than 0.30 $/h the cost cap binds first, so the
-  rented offer should cost at most 0.30 $/h. Priority if time or budget runs short: R1 and R2, then
+  Final evaluation runs on the Mac, not on the GPU. Hard cap: **30 GPU-hours** (raised from 20 on
+  2026-11-30, see "Changes after version 3") or 6 $ for the whole project, whichever comes first; at
+  the 0.217 $/h of session 0 the cost cap binds first, at about 27.6 GPU-hours. The rented offer
+  should cost at most 0.30 $/h. Priority if time or budget runs short: R1 and R2, then
   the noise pilot, then T, then the re-warm check, then the optional T pilots.
 
 - **Pilot, correctness check, ablation:**
@@ -360,6 +364,12 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
 | Model-only snapshots at 25/50/75% | Trajectories at no GPU cost |
 | Dates aligned (session 0 is a hardware check; freeze before the pilots), `DEVICE=cpu` explicit, Mac evaluation schedule, budget recounted with the compile warm-up and the price cap | Inconsistencies found by the reviewers |
 | Limits added: winner's curse of the pilot choice, selection ignores forgetting, clipping on tables alone in T; list of code still to write | Honest scope |
+
+## Changes after version 3
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-11-30 | GPU-hour cap raised from 20 to 30; GPU table re-estimated at the measured 57,505 tokens/s; R1, R2 and T keep 1B tokens | Session 0 measured 57,505 tokens/s instead of the assumed 75,000; at 1B tokens the plan needs about 20.7–23.1 GPU-hours. Team decision. |
 
 ## Experiment ledger
 

@@ -13,13 +13,15 @@ its GPU type.
 | When | Session | GPU time (estimate) |
 |---|---|---:|
 | 30/11 | **Session 0** (hardware check, before the proposal freeze): setup, smoke test, throughput, memory and compile time, then destroy | ~1.5 h |
-| 1–2/12 | **Day 1** (after the proposal is frozen): setup, 3 pilots, choose the LR, noise pilot, start R1 | ~7.5 h |
-| 2–3/12 | **Day 2**: R2, then T, then the re-warm check (optional T pilots if budget remains) | ~7.7 h |
+| 1–2/12 | **Day 1** (after the proposal is frozen): setup, 3 pilots, choose the LR, noise pilot, start R1 | ~9.2 h |
+| 2–3/12 | **Day 2**: R2, then T, then the re-warm check (optional T pilots if budget remains) | ~10.2 h (+0.9 h on a new instance) |
 | 4–6/12 | Final evaluation on the Mac CPU (no GPU), as each checkpoint arrives | 0 |
 
-Every number here is an estimate until session 0 measures the throughput (proposal, GPU table).
+Estimates use the session 0 throughput (57,505 tokens/s, `notes/session0/`; proposal, GPU table).
 
-Hard cap: 20 GPU-hours / 6 $ for the whole project (proposal). Record start and stop time and the
+Hard cap: 30 GPU-hours / 6 $ for the whole project (proposal; raised from 20 h on 2026-11-30).
+Before each long run, check that the Vast credit covers its hours at the current price plus a
+margin: when the credit reaches 0, Vast stops the instance and may delete it. Record start and stop time and the
 hourly price of every session in `notes/LEDGER.md`.
 
 ## Before renting (team, once)
