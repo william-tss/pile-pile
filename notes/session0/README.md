@@ -40,7 +40,8 @@ memory than the 3090 has are skipped; the run continued normally.
 Budget decision: by the runbook rule (median ≥ 55,600 tok/s) R1, R2 and T keep 1B tokens. The
 throughput fell in each 10-step block and the last block is below the threshold; temperature and
 clocks were not logged, so the cause is not known. At 54,824 tok/s a 1B-token run takes about 5.1 h
-of training. Final choice left to the team before Day 1; it applies to all three runs alike.
+of training. **Team decision (2026-11-30): keep 1B tokens for R1, R2 and T** (the runbook rule), the same for
+all three runs; watch the throughput in the Day 1 pilots.
 
 ## Lessons for the next sessions
 
