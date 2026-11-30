@@ -130,10 +130,10 @@ Copy each `final.pt` (and the snapshots) back to the Mac with rsync (below), the
 for run in r1 r2 t; do
   WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh "runs/$run/final.pt" "runs/eval/$run" "$run"
 done
-WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh baselines/50b/final_l3_mix.pt runs/eval/r0 "R0 50B original"
 ```
 
-All on the Mac CPU in fp32 (evaluation plan). Only if the Mac cannot finish by 6/12 are all models
+R0 was already evaluated with the same setup on 2026-11-28 (`notes/evaluation_plan.md`, ledger
+`eval-r0-final`). All on the Mac CPU in fp32 (evaluation plan). Only if the Mac cannot finish by 6/12 are all models
 evaluated on the GPU in bf16 instead, never a mix.
 
 ## Monitoring a run
