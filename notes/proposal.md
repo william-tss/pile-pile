@@ -216,8 +216,8 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
   | Total with a second setup and the optional T pilots | about 23.1 |
 
   Final evaluation runs on the Mac, not on the GPU. Hard cap: **30 GPU-hours** (raised from 20 on
-  2026-11-30, see "Changes after version 3") or 6 $ for the whole project, whichever comes first; at
-  the 0.217 $/h of session 0 the cost cap binds first, at about 27.6 GPU-hours. The rented offer
+  2026-11-30, see "Changes after version 3") or **10 $** (raised from 6 $ the same day) for the whole
+  project, whichever comes first; at the 0.217 $/h of session 0 the hour cap binds first (30 h ≈ 6.5 $). The rented offer
   should cost at most 0.30 $/h. Priority if time or budget runs short: R1 and R2, then
   the noise pilot, then T, then the re-warm check, then the optional T pilots.
 
@@ -369,7 +369,7 @@ later change is written in `notes/LEDGER.md` and here, with date and reason.
 
 | Date | Change | Reason |
 |---|---|---|
-| 2026-11-30 | GPU-hour cap raised from 20 to 30; GPU table re-estimated at the measured 57,505 tokens/s; R1, R2 and T keep 1B tokens | Session 0 measured 57,505 tokens/s instead of the assumed 75,000; at 1B tokens the plan needs about 20.7–23.1 GPU-hours. Team decision. |
+| 2026-11-30 | GPU-hour cap raised from 20 to 30 and cost cap from 6 $ to 10 $; GPU table re-estimated at the measured 57,505 tokens/s; R1, R2 and T keep 1B tokens | Session 0 measured 57,505 tokens/s instead of the assumed 75,000; at 1B tokens the plan needs about 20.7–23.1 GPU-hours. Team decision. |
 
 ## Experiment ledger
 

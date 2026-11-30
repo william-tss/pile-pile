@@ -19,7 +19,7 @@ its GPU type.
 
 Estimates use the session 0 throughput (57,505 tokens/s, `notes/session0/`; proposal, GPU table).
 
-Hard cap: 30 GPU-hours / 6 $ for the whole project (proposal; raised from 20 h on 2026-11-30).
+Hard cap: 30 GPU-hours / 10 $ for the whole project (proposal; raised from 20 h / 6 $ on 2026-11-30).
 Before each long run, check that the Vast credit covers its hours at the current price plus a
 margin: when the credit reaches 0, Vast stops the instance and may delete it. Record start and stop time and the
 hourly price of every session in `notes/LEDGER.md`.
