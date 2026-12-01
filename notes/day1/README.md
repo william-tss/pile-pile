@@ -73,8 +73,10 @@ Checkpoints on the Mac (`runs/r1/`, not in git), SHA256 equal to the `checkpoint
 | `snapshot_step04577.pt` | 4577 | `2366338d9de55613a3145b9fb3b6e3696f983358ce5c762b2f6a1f58614e2b39` |
 | `final.pt` | 6103 | `efe65138ef54b45bd08f2324370c5074934201dcf10b17715cd144f8137ac0cb` |
 
-The pilot checkpoints were not copied (not needed by the plan); their hashes are in each
-`metrics.jsonl`.
+The pilot checkpoints were not copied before the instance was destroyed; their hashes are in each
+`metrics.jsonl`. This was a mistake for `pilot_f` and `noise`: the proposal evaluates both on the
+Mac (all 1,221 Italian dev windows, English validation, Italian twin tasks) to obtain D and the
+question 2 noise references. Those two checkpoints no longer exist; see the Day 2 plan.
 
 ## Notes
 
