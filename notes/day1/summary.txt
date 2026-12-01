@@ -1,0 +1,4 @@
+run | status | steps | ita_tokens | eng_tokens | dev_ita_0 | val_eng_0 | eval_step | dev_ita | val_eng | max_grad_norm | median_tok_s
+pilot_f | complete | 915/915 | 149,913,600 | 0 | 4.1903 | 2.7996 | 915 | 2.1888 | 4.2676 | 3.4578 | 49,055
+noise | complete | 915/915 | 149,913,600 | 0 | 4.1903 | 2.7996 | 915 | 2.1909 | 4.2326 | 3.0501 | 48,918
+r1 | complete | 6103/6103 | 999,915,520 | 0 | 4.1903 | 2.7996 | 6,103 | 1.9446 | 4.4356 | 4.0448 | 47,387
