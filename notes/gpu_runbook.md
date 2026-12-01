@@ -13,8 +13,8 @@ its GPU type.
 | When | Session | GPU time (estimate) |
 |---|---|---:|
 | 30/11 | **Session 0** (hardware check, before the proposal freeze): setup, smoke test, throughput, memory and compile time, then destroy | ~1.5 h |
-| 1–2/12 | **Day 1** (after the proposal is frozen): setup, 3 pilots, choose the LR, noise pilot, start R1 | ~9.2 h |
-| 2–3/12 | **Day 2**: R2, then T, then the re-warm check (optional T pilots if budget remains) | ~10.2 h (+0.9 h on a new instance) |
+| 1/12 | **Day 1** (done): setup, 3 pilots, LR scale 1.0, noise pilot, R1 | 10.35 h measured |
+| 2/12 | **Day 2**: setup, re-warm check, pilot_f and noise again (checkpoints), R2, T (optional T pilots if budget remains) | ~14.5 h at Day 1 speed |
 | 4–6/12 | Final evaluation on the Mac CPU (no GPU), as each checkpoint arrives | 0 |
 
 Estimates use the session 0 throughput (57,505 tokens/s, `notes/session0/`; proposal, GPU table).
@@ -107,22 +107,48 @@ LR_SCALE=<winner> bash scripts/run_adapt.sh r1
 Add `PILOT_TOKENS=75000000` to the pilots and the noise pilot if the fallback was chosen in
 session 0.
 
-## Day 2 (3/12): R2 and T
+## Day 2 (2/12): re-warm, pilot_f and noise again, R2, T
+
+The pilot winner is LR scale 1.0 (Day 1, `notes/day1/`). The `pilot_f` and `noise` checkpoints of Day 1
+were not kept (see `notes/day1/README.md`), so both run again with the same commands. Short runs go
+first, so the Mac can evaluate them while R2 trains. Logs go to `/workspace/logs/`, outside the
+repository, so `launch.json` keeps `git_dirty: false`.
 
 ```bash
-tmux new -s r2
-LR_SCALE=<same> bash scripts/run_adapt.sh r2
-# when r2 is complete
-tmux new -s t
-LR_SCALE=<same> bash scripts/run_adapt.sh t
-# re-warm check: r1's schedule for 250 steps on English only (~0.15 h)
-LR_SCALE=<same> bash scripts/run_adapt.sh rewarm
+mkdir -p /workspace/logs
+tmux new -s day2
+for run in rewarm pilot_f noise r2 t; do
+  LR_SCALE=1.0 bash scripts/run_adapt.sh "$run" > "/workspace/logs/$run.stdout" 2>&1
+  echo "$run EXIT=$?" >> /workspace/logs/exit_codes
+done
 # optional, only if budget remains: tables-only pilots at 1x and 2x the rate
-LR_SCALE=<same> bash scripts/run_adapt.sh tpilot_1x
-LR_SCALE=<same> bash scripts/run_adapt.sh tpilot_2x
+LR_SCALE=1.0 bash scripts/run_adapt.sh tpilot_1x
+LR_SCALE=1.0 bash scripts/run_adapt.sh tpilot_2x
 ```
 
+`rewarm` stops on purpose after 250 steps and exits with status 0 and `status` = `stopped at step 250
+(--stop-after-steps)`. Check that `pilot_f` ends near Day 1's Italian dev loss (2.1888): the loaders
+are deterministic, so a large difference means something changed. Before R2 and before T, check that
+the Vast credit covers the run plus a margin.
+
 Add `TOTAL_TOKENS=500000000` to r1, r2, t and rewarm if the fallback was chosen in session 0.
+
+## Keep or discard, per run (check before destroying an instance)
+
+Every file marked "keep" is copied to the Mac and its SHA256 compared with the instance (and with
+`checkpoint_sha256` in `metrics.jsonl` where it is logged) **before** the instance is destroyed. Source
+of each need: `notes/proposal.md` and `notes/evaluation_plan.md`. When in doubt, keep: a copy takes
+minutes, a re-run takes GPU hours.
+
+| Run | Keep (to the Mac) | Used for | Discard |
+|---|---|---|---|
+| every run | `launch.json`, `metrics.jsonl`, `train.log`, `status`, `/workspace/logs/<run>.stdout` | ledger, curves, commands | – |
+| r1, r2, t | `final.pt`, `snapshot_step*.pt` (25/50/75%) | final evaluation with the test split; curves and weight-change analyses | `latest.pt` (resume only) |
+| pilot_f, noise | `final.pt` | Mac evaluation on dev (1,221 windows), English val, Italian twin tasks: D and question 2 noise references | `latest.pt` |
+| rewarm | **`latest.pt`** (its only checkpoint: a stopped run writes no `final.pt`) | English val and dev at step 250 vs R1 at step 250 | – |
+| pilot_q, pilot_h | – (already decided by the selection rule) | – | `final.pt`, `latest.pt` |
+| tpilot_1x, tpilot_2x | `final.pt` | dev and English val only, to judge T's rate | `latest.pt` |
+| setup | `gpu_setup.log`, `environment_gpu.txt`, `nvidia_smi_setup.txt` | environment record | – |
 
 ## Final evaluation (on the Mac, 4–6/12)
 
@@ -163,10 +189,12 @@ From the Mac, with the port and host of the instance's **SSH Connect** dialog:
 
 ```bash
 rsync -avP -e "ssh -p PORT" --exclude latest.pt root@HOST:/workspace/pile-pile/runs/ runs/
+rsync -avP -e "ssh -p PORT" root@HOST:/workspace/pile-pile/runs/rewarm/latest.pt runs/rewarm/   # rewarm has no final.pt
 shasum -a 256 runs/r1/final.pt   # must equal checkpoint_sha256 in the "complete" event of runs/r1/metrics.jsonl
 ```
 
-Each `final.pt` is about 1.4 GB. Destroy the instance only after the copies are verified.
+Each `final.pt` is about 1.4 GB. Destroy the instance only after every file marked "keep" in the
+table above is on the Mac with a matching SHA256.
 
 ## After each session
 
