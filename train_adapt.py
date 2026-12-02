@@ -214,8 +214,14 @@ def schedule_for(args, mixer: LanguageMixer, sources: dict[str, Any]) -> dict[st
     ita_microbatches = microbatches - eng_microbatches
     tokens_per_microbatch = args.micro_batch * args.seq_len
     start = {"ita": args.ita_start_token, "eng": 0}
-    needed = {"ita": ita_microbatches * tokens_per_microbatch + 1,
-              "eng": eng_microbatches * tokens_per_microbatch + 1 if eng_microbatches else 0}
+    # Check only the data this invocation will read: a run stopped by --stop-after-steps (the
+    # re-warm check) reads the first steps of the full schedule, not all of it. A later --resume
+    # without the stop calls this again and checks the whole schedule.
+    run_steps = total_steps if args.stop_after_steps is None else min(total_steps, args.stop_after_steps)
+    run_eng = mixer.english_before(run_steps * args.grad_accum)
+    run_ita = run_steps * args.grad_accum - run_eng
+    needed = {"ita": run_ita * tokens_per_microbatch + 1,
+              "eng": run_eng * tokens_per_microbatch + 1 if run_eng else 0}
     for lang, count in needed.items():
         available = (sources[lang]["tokens"] if lang in sources else 0) - start[lang]
         if count > max(available, 0):
