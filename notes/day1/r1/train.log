@@ -1,0 +1,679 @@
+optimizer muon: 87,736,320 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+{
+ "kind": "italian-adaptation-v1",
+ "micro_batch": 20,
+ "grad_accum": 4,
+ "seq_len": 2048,
+ "tokens_per_step": 163840,
+ "total_steps": 6103,
+ "stage1_steps": 4882,
+ "decay_steps": 1221,
+ "warmup_steps": 62,
+ "total_scheduled_tokens": 999915520,
+ "replay": "0",
+ "ita_start_token": 0,
+ "ita_microbatches": 24412,
+ "eng_microbatches": 0,
+ "ita_tokens": 999915520,
+ "eng_tokens": 0,
+ "lr": 0.0006,
+ "muon_lr": 0.0008,
+ "muon_momentum": 0.95,
+ "weight_decay": 0.1,
+ "beta1": 0.9,
+ "beta2": 0.95,
+ "grad_clip": 1.0,
+ "warmup_tokens": 10000000,
+ "decay_fraction": 0.2,
+ "softmax": "full",
+ "trainable": "all",
+ "dtype": "torch.bfloat16",
+ "init_weights": {
+  "path": "baselines/50b/final_l3_mix.pt",
+  "sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+  "source_completed_steps": 305175,
+  "source_training_tokens": 49999872000,
+  "loaded": "model weights only (fresh optimizer, step 0, new schedule)"
+ },
+ "trainable_parameters": 146496016
+}
+  step 0: dev Italian loss 4.1903 | val English loss 2.7996
+step      1/6103 | loss 4.2316 (ita 4.2316, eng nan) | lr x0.016 | grad 1.84 | 6,362 tok/s
+step     10/6103 | loss 4.1354 (ita 4.1354, eng nan) | lr x0.161 | grad 0.89 | 48,860 tok/s
+step     20/6103 | loss 3.7806 (ita 3.7806, eng nan) | lr x0.323 | grad 1.11 | 48,577 tok/s
+step     30/6103 | loss 3.5348 (ita 3.5348, eng nan) | lr x0.484 | grad 1.85 | 48,367 tok/s
+step     40/6103 | loss 3.3447 (ita 3.3447, eng nan) | lr x0.645 | grad 2.29 | 48,187 tok/s
+step     50/6103 | loss 3.2473 (ita 3.2473, eng nan) | lr x0.806 | grad 4.04 | 48,077 tok/s
+step     60/6103 | loss 3.1055 (ita 3.1055, eng nan) | lr x0.968 | grad 2.61 | 48,602 tok/s
+step     70/6103 | loss 3.0710 (ita 3.0710, eng nan) | lr x1.000 | grad 2.71 | 49,066 tok/s
+step     80/6103 | loss 2.9653 (ita 2.9653, eng nan) | lr x1.000 | grad 2.11 | 48,953 tok/s
+step     90/6103 | loss 2.8845 (ita 2.8845, eng nan) | lr x1.000 | grad 2.41 | 48,971 tok/s
+step    100/6103 | loss 2.8162 (ita 2.8162, eng nan) | lr x1.000 | grad 2.75 | 48,847 tok/s
+step    110/6103 | loss 2.7618 (ita 2.7618, eng nan) | lr x1.000 | grad 2.18 | 48,930 tok/s
+step    120/6103 | loss 2.7450 (ita 2.7450, eng nan) | lr x1.000 | grad 2.00 | 48,914 tok/s
+step    130/6103 | loss 2.7215 (ita 2.7215, eng nan) | lr x1.000 | grad 2.60 | 48,942 tok/s
+step    140/6103 | loss 2.6664 (ita 2.6664, eng nan) | lr x1.000 | grad 2.73 | 48,885 tok/s
+step    150/6103 | loss 2.6546 (ita 2.6546, eng nan) | lr x1.000 | grad 2.04 | 48,870 tok/s
+step    160/6103 | loss 2.6169 (ita 2.6169, eng nan) | lr x1.000 | grad 1.68 | 48,879 tok/s
+step    170/6103 | loss 2.6037 (ita 2.6037, eng nan) | lr x1.000 | grad 1.96 | 48,875 tok/s
+step    180/6103 | loss 2.5401 (ita 2.5401, eng nan) | lr x1.000 | grad 1.84 | 48,847 tok/s
+step    190/6103 | loss 2.5368 (ita 2.5368, eng nan) | lr x1.000 | grad 1.49 | 48,889 tok/s
+step    200/6103 | loss 2.5841 (ita 2.5841, eng nan) | lr x1.000 | grad 1.53 | 48,947 tok/s
+step    210/6103 | loss 2.5318 (ita 2.5318, eng nan) | lr x1.000 | grad 1.74 | 49,004 tok/s
+step    220/6103 | loss 2.4871 (ita 2.4871, eng nan) | lr x1.000 | grad 1.88 | 48,945 tok/s
+step    230/6103 | loss 2.5115 (ita 2.5115, eng nan) | lr x1.000 | grad 1.49 | 48,930 tok/s
+step    240/6103 | loss 2.5061 (ita 2.5061, eng nan) | lr x1.000 | grad 1.69 | 49,048 tok/s
+step    250/6103 | loss 2.5081 (ita 2.5081, eng nan) | lr x1.000 | grad 1.89 | 49,060 tok/s
+  step 250: dev Italian loss 2.5122 | val English loss 4.2084
+step    260/6103 | loss 2.4580 (ita 2.4580, eng nan) | lr x1.000 | grad 1.39 | 41,410 tok/s
+step    270/6103 | loss 2.4548 (ita 2.4548, eng nan) | lr x1.000 | grad 1.73 | 48,977 tok/s
+step    280/6103 | loss 2.3985 (ita 2.3985, eng nan) | lr x1.000 | grad 1.69 | 48,963 tok/s
+step    290/6103 | loss 2.4488 (ita 2.4488, eng nan) | lr x1.000 | grad 1.42 | 48,972 tok/s
+step    300/6103 | loss 2.4466 (ita 2.4466, eng nan) | lr x1.000 | grad 1.52 | 48,998 tok/s
+step    310/6103 | loss 2.3772 (ita 2.3772, eng nan) | lr x1.000 | grad 1.82 | 48,976 tok/s
+step    320/6103 | loss 2.4193 (ita 2.4193, eng nan) | lr x1.000 | grad 1.43 | 48,894 tok/s
+step    330/6103 | loss 2.3941 (ita 2.3941, eng nan) | lr x1.000 | grad 1.36 | 48,982 tok/s
+step    340/6103 | loss 2.3549 (ita 2.3549, eng nan) | lr x1.000 | grad 1.60 | 48,950 tok/s
+step    350/6103 | loss 2.3964 (ita 2.3964, eng nan) | lr x1.000 | grad 1.28 | 49,109 tok/s
+step    360/6103 | loss 2.3776 (ita 2.3776, eng nan) | lr x1.000 | grad 1.39 | 49,178 tok/s
+step    370/6103 | loss 2.4060 (ita 2.4060, eng nan) | lr x1.000 | grad 1.48 | 49,101 tok/s
+step    380/6103 | loss 2.3972 (ita 2.3972, eng nan) | lr x1.000 | grad 1.24 | 48,993 tok/s
+step    390/6103 | loss 2.3884 (ita 2.3884, eng nan) | lr x1.000 | grad 1.60 | 49,092 tok/s
+step    400/6103 | loss 2.4046 (ita 2.4046, eng nan) | lr x1.000 | grad 1.35 | 49,143 tok/s
+step    410/6103 | loss 2.3989 (ita 2.3989, eng nan) | lr x1.000 | grad 1.53 | 49,059 tok/s
+step    420/6103 | loss 2.3434 (ita 2.3434, eng nan) | lr x1.000 | grad 1.15 | 48,924 tok/s
+step    430/6103 | loss 2.3602 (ita 2.3602, eng nan) | lr x1.000 | grad 1.22 | 48,896 tok/s
+step    440/6103 | loss 2.3621 (ita 2.3621, eng nan) | lr x1.000 | grad 1.21 | 49,009 tok/s
+step    450/6103 | loss 2.3361 (ita 2.3361, eng nan) | lr x1.000 | grad 1.44 | 49,011 tok/s
+step    460/6103 | loss 2.3287 (ita 2.3287, eng nan) | lr x1.000 | grad 1.32 | 48,979 tok/s
+step    470/6103 | loss 2.3220 (ita 2.3220, eng nan) | lr x1.000 | grad 1.25 | 48,899 tok/s
+step    480/6103 | loss 2.2936 (ita 2.2936, eng nan) | lr x1.000 | grad 1.22 | 48,922 tok/s
+step    490/6103 | loss 2.2761 (ita 2.2761, eng nan) | lr x1.000 | grad 1.22 | 48,982 tok/s
+step    500/6103 | loss 2.3118 (ita 2.3118, eng nan) | lr x1.000 | grad 1.20 | 49,055 tok/s
+  step 500: dev Italian loss 2.3505 | val English loss 4.3966
+step    510/6103 | loss 2.2761 (ita 2.2761, eng nan) | lr x1.000 | grad 1.24 | 40,563 tok/s
+step    520/6103 | loss 2.2610 (ita 2.2610, eng nan) | lr x1.000 | grad 1.24 | 48,990 tok/s
+step    530/6103 | loss 2.3205 (ita 2.3205, eng nan) | lr x1.000 | grad 1.50 | 48,878 tok/s
+step    540/6103 | loss 2.3680 (ita 2.3680, eng nan) | lr x1.000 | grad 1.39 | 48,914 tok/s
+step    550/6103 | loss 2.3167 (ita 2.3167, eng nan) | lr x1.000 | grad 1.15 | 48,908 tok/s
+step    560/6103 | loss 2.3218 (ita 2.3218, eng nan) | lr x1.000 | grad 1.31 | 48,943 tok/s
+step    570/6103 | loss 2.3367 (ita 2.3367, eng nan) | lr x1.000 | grad 1.29 | 48,856 tok/s
+step    580/6103 | loss 2.3051 (ita 2.3051, eng nan) | lr x1.000 | grad 1.19 | 48,960 tok/s
+step    590/6103 | loss 2.2690 (ita 2.2690, eng nan) | lr x1.000 | grad 1.21 | 49,000 tok/s
+step    600/6103 | loss 2.2976 (ita 2.2976, eng nan) | lr x1.000 | grad 1.16 | 48,949 tok/s
+step    610/6103 | loss 2.2599 (ita 2.2599, eng nan) | lr x1.000 | grad 1.34 | 48,899 tok/s
+step    620/6103 | loss 2.2806 (ita 2.2806, eng nan) | lr x1.000 | grad 1.25 | 48,932 tok/s
+step    630/6103 | loss 2.2649 (ita 2.2649, eng nan) | lr x1.000 | grad 1.14 | 49,015 tok/s
+step    640/6103 | loss 2.2772 (ita 2.2772, eng nan) | lr x1.000 | grad 1.30 | 49,044 tok/s
+step    650/6103 | loss 2.2933 (ita 2.2933, eng nan) | lr x1.000 | grad 1.04 | 49,113 tok/s
+step    660/6103 | loss 2.2687 (ita 2.2687, eng nan) | lr x1.000 | grad 1.31 | 49,174 tok/s
+step    670/6103 | loss 2.3170 (ita 2.3170, eng nan) | lr x1.000 | grad 1.20 | 49,080 tok/s
+step    680/6103 | loss 2.3274 (ita 2.3274, eng nan) | lr x1.000 | grad 1.14 | 49,007 tok/s
+step    690/6103 | loss 2.2855 (ita 2.2855, eng nan) | lr x1.000 | grad 1.17 | 49,025 tok/s
+step    700/6103 | loss 2.2559 (ita 2.2559, eng nan) | lr x1.000 | grad 1.22 | 49,093 tok/s
+step    710/6103 | loss 2.2615 (ita 2.2615, eng nan) | lr x1.000 | grad 1.13 | 49,136 tok/s
+step    720/6103 | loss 2.3037 (ita 2.3037, eng nan) | lr x1.000 | grad 1.08 | 49,173 tok/s
+step    730/6103 | loss 2.2463 (ita 2.2463, eng nan) | lr x1.000 | grad 1.19 | 49,069 tok/s
+step    740/6103 | loss 2.2337 (ita 2.2337, eng nan) | lr x1.000 | grad 1.03 | 48,970 tok/s
+step    750/6103 | loss 2.2316 (ita 2.2316, eng nan) | lr x1.000 | grad 1.09 | 48,942 tok/s
+  step 750: dev Italian loss 2.2867 | val English loss 4.5297
+step    760/6103 | loss 2.2591 (ita 2.2591, eng nan) | lr x1.000 | grad 1.34 | 41,377 tok/s
+step    770/6103 | loss 2.3690 (ita 2.3690, eng nan) | lr x1.000 | grad 1.47 | 49,029 tok/s
+step    780/6103 | loss 2.3279 (ita 2.3279, eng nan) | lr x1.000 | grad 1.37 | 48,953 tok/s
+step    790/6103 | loss 2.2725 (ita 2.2725, eng nan) | lr x1.000 | grad 1.13 | 48,900 tok/s
+step    800/6103 | loss 2.2576 (ita 2.2576, eng nan) | lr x1.000 | grad 1.07 | 48,902 tok/s
+step    810/6103 | loss 2.2689 (ita 2.2689, eng nan) | lr x1.000 | grad 0.82 | 49,077 tok/s
+step    820/6103 | loss 2.2068 (ita 2.2068, eng nan) | lr x1.000 | grad 0.95 | 48,994 tok/s
+step    830/6103 | loss 2.1413 (ita 2.1413, eng nan) | lr x1.000 | grad 1.02 | 48,871 tok/s
+step    840/6103 | loss 2.1525 (ita 2.1525, eng nan) | lr x1.000 | grad 1.30 | 48,801 tok/s
+step    850/6103 | loss 2.1488 (ita 2.1488, eng nan) | lr x1.000 | grad 0.84 | 48,707 tok/s
+step    860/6103 | loss 2.1482 (ita 2.1482, eng nan) | lr x1.000 | grad 0.93 | 48,690 tok/s
+step    870/6103 | loss 2.1342 (ita 2.1342, eng nan) | lr x1.000 | grad 1.09 | 48,716 tok/s
+step    880/6103 | loss 2.2124 (ita 2.2124, eng nan) | lr x1.000 | grad 0.97 | 48,578 tok/s
+step    890/6103 | loss 2.2392 (ita 2.2392, eng nan) | lr x1.000 | grad 1.14 | 48,567 tok/s
+step    900/6103 | loss 2.2194 (ita 2.2194, eng nan) | lr x1.000 | grad 0.97 | 48,493 tok/s
+step    910/6103 | loss 2.2121 (ita 2.2121, eng nan) | lr x1.000 | grad 1.08 | 48,361 tok/s
+step    920/6103 | loss 2.2183 (ita 2.2183, eng nan) | lr x1.000 | grad 1.05 | 48,328 tok/s
+step    930/6103 | loss 2.2312 (ita 2.2312, eng nan) | lr x1.000 | grad 0.84 | 48,206 tok/s
+step    940/6103 | loss 2.2676 (ita 2.2676, eng nan) | lr x1.000 | grad 0.86 | 48,014 tok/s
+step    950/6103 | loss 2.2342 (ita 2.2342, eng nan) | lr x1.000 | grad 1.23 | 47,760 tok/s
+step    960/6103 | loss 2.2111 (ita 2.2111, eng nan) | lr x1.000 | grad 1.07 | 47,671 tok/s
+step    970/6103 | loss 2.2208 (ita 2.2208, eng nan) | lr x1.000 | grad 0.82 | 47,511 tok/s
+step    980/6103 | loss 2.2034 (ita 2.2034, eng nan) | lr x1.000 | grad 0.89 | 47,345 tok/s
+step    990/6103 | loss 2.1736 (ita 2.1736, eng nan) | lr x1.000 | grad 1.11 | 47,289 tok/s
+step   1000/6103 | loss 2.1466 (ita 2.1466, eng nan) | lr x1.000 | grad 0.92 | 47,167 tok/s
+  step 1000: dev Italian loss 2.2526 | val English loss 4.5255
+step   1010/6103 | loss 2.1738 (ita 2.1738, eng nan) | lr x1.000 | grad 1.13 | 38,801 tok/s
+step   1020/6103 | loss 2.1907 (ita 2.1907, eng nan) | lr x1.000 | grad 0.81 | 47,105 tok/s
+step   1030/6103 | loss 2.1479 (ita 2.1479, eng nan) | lr x1.000 | grad 0.93 | 47,139 tok/s
+step   1040/6103 | loss 2.1717 (ita 2.1717, eng nan) | lr x1.000 | grad 1.01 | 47,015 tok/s
+step   1050/6103 | loss 2.1578 (ita 2.1578, eng nan) | lr x1.000 | grad 0.96 | 46,902 tok/s
+step   1060/6103 | loss 2.1619 (ita 2.1619, eng nan) | lr x1.000 | grad 0.82 | 46,915 tok/s
+step   1070/6103 | loss 2.1333 (ita 2.1333, eng nan) | lr x1.000 | grad 1.01 | 46,851 tok/s
+step   1080/6103 | loss 2.1525 (ita 2.1525, eng nan) | lr x1.000 | grad 0.98 | 46,818 tok/s
+step   1090/6103 | loss 2.1467 (ita 2.1467, eng nan) | lr x1.000 | grad 0.93 | 46,805 tok/s
+step   1100/6103 | loss 2.2165 (ita 2.2165, eng nan) | lr x1.000 | grad 0.79 | 46,609 tok/s
+step   1110/6103 | loss 2.1419 (ita 2.1419, eng nan) | lr x1.000 | grad 0.80 | 46,639 tok/s
+step   1120/6103 | loss 2.1214 (ita 2.1214, eng nan) | lr x1.000 | grad 1.02 | 46,569 tok/s
+step   1130/6103 | loss 2.1820 (ita 2.1820, eng nan) | lr x1.000 | grad 0.94 | 46,515 tok/s
+step   1140/6103 | loss 2.1071 (ita 2.1071, eng nan) | lr x1.000 | grad 0.98 | 46,562 tok/s
+step   1150/6103 | loss 2.0973 (ita 2.0973, eng nan) | lr x1.000 | grad 0.92 | 46,514 tok/s
+step   1160/6103 | loss 2.0979 (ita 2.0979, eng nan) | lr x1.000 | grad 1.13 | 46,596 tok/s
+step   1170/6103 | loss 2.1047 (ita 2.1047, eng nan) | lr x1.000 | grad 0.86 | 46,527 tok/s
+step   1180/6103 | loss 2.1831 (ita 2.1831, eng nan) | lr x1.000 | grad 0.76 | 46,544 tok/s
+step   1190/6103 | loss 2.1763 (ita 2.1763, eng nan) | lr x1.000 | grad 0.92 | 46,361 tok/s
+step   1200/6103 | loss 2.1396 (ita 2.1396, eng nan) | lr x1.000 | grad 0.96 | 46,372 tok/s
+step   1210/6103 | loss 2.1527 (ita 2.1527, eng nan) | lr x1.000 | grad 0.97 | 46,242 tok/s
+step   1220/6103 | loss 2.1389 (ita 2.1389, eng nan) | lr x1.000 | grad 0.86 | 46,586 tok/s
+step   1230/6103 | loss 2.1722 (ita 2.1722, eng nan) | lr x1.000 | grad 1.16 | 47,292 tok/s
+step   1240/6103 | loss 2.1243 (ita 2.1243, eng nan) | lr x1.000 | grad 0.96 | 47,262 tok/s
+step   1250/6103 | loss 2.1456 (ita 2.1456, eng nan) | lr x1.000 | grad 1.13 | 47,398 tok/s
+  step 1250: dev Italian loss 2.2096 | val English loss 4.5569
+step   1260/6103 | loss 2.1717 (ita 2.1717, eng nan) | lr x1.000 | grad 0.93 | 40,008 tok/s
+step   1270/6103 | loss 2.1872 (ita 2.1872, eng nan) | lr x1.000 | grad 0.84 | 47,540 tok/s
+step   1280/6103 | loss 2.1405 (ita 2.1405, eng nan) | lr x1.000 | grad 1.09 | 47,579 tok/s
+step   1290/6103 | loss 2.1064 (ita 2.1064, eng nan) | lr x1.000 | grad 0.80 | 47,618 tok/s
+step   1300/6103 | loss 2.1105 (ita 2.1105, eng nan) | lr x1.000 | grad 0.85 | 47,657 tok/s
+step   1310/6103 | loss 2.1187 (ita 2.1187, eng nan) | lr x1.000 | grad 0.89 | 47,760 tok/s
+step   1320/6103 | loss 2.1031 (ita 2.1031, eng nan) | lr x1.000 | grad 0.86 | 47,775 tok/s
+step   1330/6103 | loss 2.1107 (ita 2.1107, eng nan) | lr x1.000 | grad 0.91 | 47,791 tok/s
+step   1340/6103 | loss 2.1379 (ita 2.1379, eng nan) | lr x1.000 | grad 0.86 | 47,834 tok/s
+step   1350/6103 | loss 2.1122 (ita 2.1122, eng nan) | lr x1.000 | grad 0.89 | 47,830 tok/s
+step   1360/6103 | loss 2.1523 (ita 2.1523, eng nan) | lr x1.000 | grad 0.94 | 47,772 tok/s
+step   1370/6103 | loss 2.1693 (ita 2.1693, eng nan) | lr x1.000 | grad 0.77 | 47,787 tok/s
+step   1380/6103 | loss 2.1718 (ita 2.1718, eng nan) | lr x1.000 | grad 0.95 | 47,808 tok/s
+step   1390/6103 | loss 2.1599 (ita 2.1599, eng nan) | lr x1.000 | grad 0.83 | 47,718 tok/s
+step   1400/6103 | loss 2.1750 (ita 2.1750, eng nan) | lr x1.000 | grad 0.92 | 47,671 tok/s
+step   1410/6103 | loss 2.1802 (ita 2.1802, eng nan) | lr x1.000 | grad 1.02 | 47,565 tok/s
+step   1420/6103 | loss 2.1361 (ita 2.1361, eng nan) | lr x1.000 | grad 0.95 | 47,487 tok/s
+step   1430/6103 | loss 2.1321 (ita 2.1321, eng nan) | lr x1.000 | grad 0.93 | 47,441 tok/s
+step   1440/6103 | loss 2.1518 (ita 2.1518, eng nan) | lr x1.000 | grad 0.97 | 47,398 tok/s
+step   1450/6103 | loss 2.1227 (ita 2.1227, eng nan) | lr x1.000 | grad 0.85 | 47,460 tok/s
+step   1460/6103 | loss 2.0992 (ita 2.0992, eng nan) | lr x1.000 | grad 0.83 | 47,504 tok/s
+step   1470/6103 | loss 2.0937 (ita 2.0937, eng nan) | lr x1.000 | grad 0.99 | 47,475 tok/s
+step   1480/6103 | loss 2.1266 (ita 2.1266, eng nan) | lr x1.000 | grad 0.86 | 47,468 tok/s
+step   1490/6103 | loss 2.1323 (ita 2.1323, eng nan) | lr x1.000 | grad 0.62 | 47,460 tok/s
+step   1500/6103 | loss 2.1445 (ita 2.1445, eng nan) | lr x1.000 | grad 0.80 | 47,289 tok/s
+  step 1500: dev Italian loss 2.1977 | val English loss 4.5694
+step   1510/6103 | loss 2.1619 (ita 2.1619, eng nan) | lr x1.000 | grad 0.80 | 39,034 tok/s
+step   1520/6103 | loss 2.1170 (ita 2.1170, eng nan) | lr x1.000 | grad 0.67 | 47,398 tok/s
+step   1530/6103 | loss 2.1221 (ita 2.1221, eng nan) | lr x1.000 | grad 0.82 | 46,339 tok/s
+step   1540/6103 | loss 2.1799 (ita 2.1799, eng nan) | lr x1.000 | grad 0.97 | 47,161 tok/s
+step   1550/6103 | loss 2.1827 (ita 2.1827, eng nan) | lr x1.000 | grad 1.24 | 47,255 tok/s
+step   1560/6103 | loss 2.1411 (ita 2.1411, eng nan) | lr x1.000 | grad 0.87 | 47,223 tok/s
+step   1570/6103 | loss 2.1589 (ita 2.1589, eng nan) | lr x1.000 | grad 0.92 | 47,232 tok/s
+step   1580/6103 | loss 2.1269 (ita 2.1269, eng nan) | lr x1.000 | grad 0.85 | 47,187 tok/s
+step   1590/6103 | loss 2.1334 (ita 2.1334, eng nan) | lr x1.000 | grad 0.83 | 47,202 tok/s
+step   1600/6103 | loss 2.1256 (ita 2.1256, eng nan) | lr x1.000 | grad 0.83 | 47,208 tok/s
+step   1610/6103 | loss 2.1142 (ita 2.1142, eng nan) | lr x1.000 | grad 0.83 | 47,266 tok/s
+step   1620/6103 | loss 2.1524 (ita 2.1524, eng nan) | lr x1.000 | grad 0.89 | 47,113 tok/s
+step   1630/6103 | loss 2.1536 (ita 2.1536, eng nan) | lr x1.000 | grad 0.89 | 47,122 tok/s
+step   1640/6103 | loss 2.1713 (ita 2.1713, eng nan) | lr x1.000 | grad 0.67 | 47,284 tok/s
+step   1650/6103 | loss 2.1449 (ita 2.1449, eng nan) | lr x1.000 | grad 0.91 | 47,210 tok/s
+step   1660/6103 | loss 2.1149 (ita 2.1149, eng nan) | lr x1.000 | grad 0.89 | 47,310 tok/s
+step   1670/6103 | loss 2.1649 (ita 2.1649, eng nan) | lr x1.000 | grad 0.88 | 47,268 tok/s
+step   1680/6103 | loss 2.1625 (ita 2.1625, eng nan) | lr x1.000 | grad 0.76 | 47,252 tok/s
+step   1690/6103 | loss 2.1682 (ita 2.1682, eng nan) | lr x1.000 | grad 0.92 | 47,140 tok/s
+step   1700/6103 | loss 2.2286 (ita 2.2286, eng nan) | lr x1.000 | grad 0.88 | 47,180 tok/s
+step   1710/6103 | loss 2.1774 (ita 2.1774, eng nan) | lr x1.000 | grad 0.66 | 47,232 tok/s
+step   1720/6103 | loss 2.1305 (ita 2.1305, eng nan) | lr x1.000 | grad 0.87 | 47,207 tok/s
+step   1730/6103 | loss 2.0857 (ita 2.0857, eng nan) | lr x1.000 | grad 0.82 | 47,108 tok/s
+step   1740/6103 | loss 2.0894 (ita 2.0894, eng nan) | lr x1.000 | grad 0.67 | 47,026 tok/s
+step   1750/6103 | loss 2.1025 (ita 2.1025, eng nan) | lr x1.000 | grad 0.82 | 47,017 tok/s
+  step 1750: dev Italian loss 2.1704 | val English loss 4.5994
+step   1760/6103 | loss 2.0845 (ita 2.0845, eng nan) | lr x1.000 | grad 0.98 | 39,885 tok/s
+step   1770/6103 | loss 2.0984 (ita 2.0984, eng nan) | lr x1.000 | grad 0.96 | 47,125 tok/s
+step   1780/6103 | loss 2.1117 (ita 2.1117, eng nan) | lr x1.000 | grad 0.99 | 47,050 tok/s
+step   1790/6103 | loss 2.2268 (ita 2.2268, eng nan) | lr x1.000 | grad 0.72 | 47,070 tok/s
+step   1800/6103 | loss 2.1336 (ita 2.1336, eng nan) | lr x1.000 | grad 0.86 | 47,177 tok/s
+step   1810/6103 | loss 2.1164 (ita 2.1164, eng nan) | lr x1.000 | grad 0.62 | 47,123 tok/s
+step   1820/6103 | loss 2.1089 (ita 2.1089, eng nan) | lr x1.000 | grad 1.00 | 47,096 tok/s
+step   1830/6103 | loss 2.0814 (ita 2.0814, eng nan) | lr x1.000 | grad 0.76 | 47,168 tok/s
+step   1840/6103 | loss 2.1464 (ita 2.1464, eng nan) | lr x1.000 | grad 0.77 | 47,128 tok/s
+step   1850/6103 | loss 2.1072 (ita 2.1072, eng nan) | lr x1.000 | grad 0.94 | 47,094 tok/s
+step   1860/6103 | loss 2.1795 (ita 2.1795, eng nan) | lr x1.000 | grad 0.83 | 47,163 tok/s
+step   1870/6103 | loss 2.1714 (ita 2.1714, eng nan) | lr x1.000 | grad 0.89 | 47,230 tok/s
+step   1880/6103 | loss 2.2001 (ita 2.2001, eng nan) | lr x1.000 | grad 0.72 | 47,107 tok/s
+step   1890/6103 | loss 2.0979 (ita 2.0979, eng nan) | lr x1.000 | grad 0.70 | 47,088 tok/s
+step   1900/6103 | loss 2.1092 (ita 2.1092, eng nan) | lr x1.000 | grad 0.76 | 47,124 tok/s
+step   1910/6103 | loss 2.0693 (ita 2.0693, eng nan) | lr x1.000 | grad 0.75 | 47,085 tok/s
+step   1920/6103 | loss 2.1158 (ita 2.1158, eng nan) | lr x1.000 | grad 1.05 | 47,000 tok/s
+step   1930/6103 | loss 2.0543 (ita 2.0543, eng nan) | lr x1.000 | grad 0.64 | 47,122 tok/s
+step   1940/6103 | loss 2.0657 (ita 2.0657, eng nan) | lr x1.000 | grad 0.92 | 47,252 tok/s
+step   1950/6103 | loss 2.0954 (ita 2.0954, eng nan) | lr x1.000 | grad 0.98 | 47,091 tok/s
+step   1960/6103 | loss 2.0585 (ita 2.0585, eng nan) | lr x1.000 | grad 0.64 | 47,190 tok/s
+step   1970/6103 | loss 2.0985 (ita 2.0985, eng nan) | lr x1.000 | grad 0.77 | 47,140 tok/s
+step   1980/6103 | loss 2.0848 (ita 2.0848, eng nan) | lr x1.000 | grad 0.72 | 47,257 tok/s
+step   1990/6103 | loss 2.0946 (ita 2.0946, eng nan) | lr x1.000 | grad 1.00 | 47,167 tok/s
+step   2000/6103 | loss 2.1025 (ita 2.1025, eng nan) | lr x1.000 | grad 0.94 | 47,100 tok/s
+  step 2000: dev Italian loss 2.1530 | val English loss 4.6332
+step   2010/6103 | loss 2.1055 (ita 2.1055, eng nan) | lr x1.000 | grad 0.75 | 38,439 tok/s
+step   2020/6103 | loss 2.0936 (ita 2.0936, eng nan) | lr x1.000 | grad 0.82 | 47,125 tok/s
+step   2030/6103 | loss 2.1070 (ita 2.1070, eng nan) | lr x1.000 | grad 0.72 | 47,121 tok/s
+step   2040/6103 | loss 2.0575 (ita 2.0575, eng nan) | lr x1.000 | grad 0.96 | 47,071 tok/s
+step   2050/6103 | loss 2.1217 (ita 2.1217, eng nan) | lr x1.000 | grad 0.80 | 47,099 tok/s
+step   2060/6103 | loss 2.1787 (ita 2.1787, eng nan) | lr x1.000 | grad 1.21 | 47,165 tok/s
+step   2070/6103 | loss 2.0769 (ita 2.0769, eng nan) | lr x1.000 | grad 1.11 | 47,135 tok/s
+step   2080/6103 | loss 2.0950 (ita 2.0950, eng nan) | lr x1.000 | grad 0.97 | 47,261 tok/s
+step   2090/6103 | loss 2.0992 (ita 2.0992, eng nan) | lr x1.000 | grad 0.79 | 47,359 tok/s
+step   2100/6103 | loss 2.2096 (ita 2.2096, eng nan) | lr x1.000 | grad 0.93 | 47,338 tok/s
+step   2110/6103 | loss 2.1174 (ita 2.1174, eng nan) | lr x1.000 | grad 0.83 | 47,377 tok/s
+step   2120/6103 | loss 2.1189 (ita 2.1189, eng nan) | lr x1.000 | grad 0.88 | 47,296 tok/s
+step   2130/6103 | loss 2.1368 (ita 2.1368, eng nan) | lr x1.000 | grad 0.82 | 47,376 tok/s
+step   2140/6103 | loss 2.0939 (ita 2.0939, eng nan) | lr x1.000 | grad 0.74 | 47,280 tok/s
+step   2150/6103 | loss 2.0813 (ita 2.0813, eng nan) | lr x1.000 | grad 0.69 | 47,197 tok/s
+step   2160/6103 | loss 2.0890 (ita 2.0890, eng nan) | lr x1.000 | grad 0.65 | 47,205 tok/s
+step   2170/6103 | loss 2.0372 (ita 2.0372, eng nan) | lr x1.000 | grad 1.04 | 47,124 tok/s
+step   2180/6103 | loss 2.1024 (ita 2.1024, eng nan) | lr x1.000 | grad 0.69 | 47,114 tok/s
+step   2190/6103 | loss 2.0676 (ita 2.0676, eng nan) | lr x1.000 | grad 0.81 | 47,220 tok/s
+step   2200/6103 | loss 2.0952 (ita 2.0952, eng nan) | lr x1.000 | grad 0.92 | 47,217 tok/s
+step   2210/6103 | loss 2.1434 (ita 2.1434, eng nan) | lr x1.000 | grad 0.82 | 47,243 tok/s
+step   2220/6103 | loss 2.1387 (ita 2.1387, eng nan) | lr x1.000 | grad 0.74 | 47,235 tok/s
+step   2230/6103 | loss 2.1536 (ita 2.1536, eng nan) | lr x1.000 | grad 0.84 | 47,276 tok/s
+step   2240/6103 | loss 2.1121 (ita 2.1121, eng nan) | lr x1.000 | grad 0.79 | 47,199 tok/s
+step   2250/6103 | loss 2.1478 (ita 2.1478, eng nan) | lr x1.000 | grad 0.51 | 47,168 tok/s
+  step 2250: dev Italian loss 2.1373 | val English loss 4.6775
+step   2260/6103 | loss 2.1081 (ita 2.1081, eng nan) | lr x1.000 | grad 0.92 | 39,845 tok/s
+step   2270/6103 | loss 2.1716 (ita 2.1716, eng nan) | lr x1.000 | grad 0.68 | 47,309 tok/s
+step   2280/6103 | loss 2.1338 (ita 2.1338, eng nan) | lr x1.000 | grad 0.93 | 47,265 tok/s
+step   2290/6103 | loss 2.1569 (ita 2.1569, eng nan) | lr x1.000 | grad 0.81 | 47,309 tok/s
+step   2300/6103 | loss 2.1906 (ita 2.1906, eng nan) | lr x1.000 | grad 1.04 | 47,200 tok/s
+step   2310/6103 | loss 2.1373 (ita 2.1373, eng nan) | lr x1.000 | grad 0.66 | 47,064 tok/s
+step   2320/6103 | loss 2.1203 (ita 2.1203, eng nan) | lr x1.000 | grad 0.75 | 47,219 tok/s
+step   2330/6103 | loss 2.1230 (ita 2.1230, eng nan) | lr x1.000 | grad 0.97 | 47,317 tok/s
+step   2340/6103 | loss 2.1454 (ita 2.1454, eng nan) | lr x1.000 | grad 0.89 | 47,277 tok/s
+step   2350/6103 | loss 2.1430 (ita 2.1430, eng nan) | lr x1.000 | grad 0.88 | 47,290 tok/s
+step   2360/6103 | loss 2.1775 (ita 2.1775, eng nan) | lr x1.000 | grad 0.79 | 47,292 tok/s
+step   2370/6103 | loss 2.1325 (ita 2.1325, eng nan) | lr x1.000 | grad 0.89 | 47,197 tok/s
+step   2380/6103 | loss 2.1537 (ita 2.1537, eng nan) | lr x1.000 | grad 0.69 | 47,297 tok/s
+step   2390/6103 | loss 2.1089 (ita 2.1089, eng nan) | lr x1.000 | grad 0.71 | 47,224 tok/s
+step   2400/6103 | loss 2.1299 (ita 2.1299, eng nan) | lr x1.000 | grad 0.84 | 47,158 tok/s
+step   2410/6103 | loss 2.1097 (ita 2.1097, eng nan) | lr x1.000 | grad 0.89 | 47,128 tok/s
+step   2420/6103 | loss 2.1563 (ita 2.1563, eng nan) | lr x1.000 | grad 0.65 | 47,236 tok/s
+step   2430/6103 | loss 2.1477 (ita 2.1477, eng nan) | lr x1.000 | grad 0.57 | 47,255 tok/s
+step   2440/6103 | loss 2.0490 (ita 2.0490, eng nan) | lr x1.000 | grad 0.62 | 47,240 tok/s
+step   2450/6103 | loss 2.0371 (ita 2.0371, eng nan) | lr x1.000 | grad 0.70 | 47,257 tok/s
+step   2460/6103 | loss 2.0492 (ita 2.0492, eng nan) | lr x1.000 | grad 0.89 | 47,198 tok/s
+step   2470/6103 | loss 2.0589 (ita 2.0589, eng nan) | lr x1.000 | grad 0.79 | 47,344 tok/s
+step   2480/6103 | loss 2.0111 (ita 2.0111, eng nan) | lr x1.000 | grad 0.78 | 47,295 tok/s
+step   2490/6103 | loss 2.0792 (ita 2.0792, eng nan) | lr x1.000 | grad 0.88 | 47,248 tok/s
+step   2500/6103 | loss 2.0570 (ita 2.0570, eng nan) | lr x1.000 | grad 0.74 | 47,279 tok/s
+  step 2500: dev Italian loss 2.1263 | val English loss 4.6692
+step   2510/6103 | loss 2.1029 (ita 2.1029, eng nan) | lr x1.000 | grad 0.64 | 38,946 tok/s
+step   2520/6103 | loss 2.0866 (ita 2.0866, eng nan) | lr x1.000 | grad 0.82 | 47,172 tok/s
+step   2530/6103 | loss 2.1015 (ita 2.1015, eng nan) | lr x1.000 | grad 0.72 | 47,170 tok/s
+step   2540/6103 | loss 2.1115 (ita 2.1115, eng nan) | lr x1.000 | grad 0.56 | 47,169 tok/s
+step   2550/6103 | loss 2.0801 (ita 2.0801, eng nan) | lr x1.000 | grad 0.70 | 46,978 tok/s
+step   2560/6103 | loss 2.0984 (ita 2.0984, eng nan) | lr x1.000 | grad 0.71 | 47,087 tok/s
+step   2570/6103 | loss 2.1463 (ita 2.1463, eng nan) | lr x1.000 | grad 0.69 | 46,940 tok/s
+step   2580/6103 | loss 2.1028 (ita 2.1028, eng nan) | lr x1.000 | grad 0.75 | 47,038 tok/s
+step   2590/6103 | loss 2.0960 (ita 2.0960, eng nan) | lr x1.000 | grad 0.61 | 46,918 tok/s
+step   2600/6103 | loss 2.0735 (ita 2.0735, eng nan) | lr x1.000 | grad 0.78 | 47,058 tok/s
+step   2610/6103 | loss 2.0845 (ita 2.0845, eng nan) | lr x1.000 | grad 0.80 | 47,102 tok/s
+step   2620/6103 | loss 2.0351 (ita 2.0351, eng nan) | lr x1.000 | grad 0.81 | 47,128 tok/s
+step   2630/6103 | loss 2.2015 (ita 2.2015, eng nan) | lr x1.000 | grad 0.77 | 47,124 tok/s
+step   2640/6103 | loss 2.0474 (ita 2.0474, eng nan) | lr x1.000 | grad 0.77 | 47,097 tok/s
+step   2650/6103 | loss 2.0457 (ita 2.0457, eng nan) | lr x1.000 | grad 0.97 | 47,100 tok/s
+step   2660/6103 | loss 2.0098 (ita 2.0098, eng nan) | lr x1.000 | grad 0.58 | 47,000 tok/s
+step   2670/6103 | loss 2.0520 (ita 2.0520, eng nan) | lr x1.000 | grad 0.59 | 46,964 tok/s
+step   2680/6103 | loss 2.1466 (ita 2.1466, eng nan) | lr x1.000 | grad 0.67 | 47,003 tok/s
+step   2690/6103 | loss 2.1221 (ita 2.1221, eng nan) | lr x1.000 | grad 0.68 | 46,960 tok/s
+step   2700/6103 | loss 2.1418 (ita 2.1418, eng nan) | lr x1.000 | grad 0.57 | 46,984 tok/s
+step   2710/6103 | loss 2.1002 (ita 2.1002, eng nan) | lr x1.000 | grad 0.67 | 47,066 tok/s
+step   2720/6103 | loss 2.0990 (ita 2.0990, eng nan) | lr x1.000 | grad 0.70 | 47,015 tok/s
+step   2730/6103 | loss 2.1071 (ita 2.1071, eng nan) | lr x1.000 | grad 0.67 | 47,078 tok/s
+step   2740/6103 | loss 2.0583 (ita 2.0583, eng nan) | lr x1.000 | grad 0.61 | 47,097 tok/s
+step   2750/6103 | loss 2.0747 (ita 2.0747, eng nan) | lr x1.000 | grad 0.75 | 47,020 tok/s
+  step 2750: dev Italian loss 2.1255 | val English loss 4.7095
+step   2760/6103 | loss 2.0488 (ita 2.0488, eng nan) | lr x1.000 | grad 0.56 | 39,674 tok/s
+step   2770/6103 | loss 2.0648 (ita 2.0648, eng nan) | lr x1.000 | grad 0.56 | 46,847 tok/s
+step   2780/6103 | loss 2.0510 (ita 2.0510, eng nan) | lr x1.000 | grad 0.77 | 46,975 tok/s
+step   2790/6103 | loss 2.0917 (ita 2.0917, eng nan) | lr x1.000 | grad 0.89 | 46,987 tok/s
+step   2800/6103 | loss 2.0780 (ita 2.0780, eng nan) | lr x1.000 | grad 0.93 | 47,034 tok/s
+step   2810/6103 | loss 2.0869 (ita 2.0869, eng nan) | lr x1.000 | grad 0.79 | 46,995 tok/s
+step   2820/6103 | loss 2.0898 (ita 2.0898, eng nan) | lr x1.000 | grad 0.76 | 46,996 tok/s
+step   2830/6103 | loss 2.1037 (ita 2.1037, eng nan) | lr x1.000 | grad 0.85 | 47,104 tok/s
+step   2840/6103 | loss 2.1138 (ita 2.1138, eng nan) | lr x1.000 | grad 0.68 | 47,140 tok/s
+step   2850/6103 | loss 2.0682 (ita 2.0682, eng nan) | lr x1.000 | grad 0.98 | 47,141 tok/s
+step   2860/6103 | loss 2.0019 (ita 2.0019, eng nan) | lr x1.000 | grad 0.75 | 47,151 tok/s
+step   2870/6103 | loss 2.0162 (ita 2.0162, eng nan) | lr x1.000 | grad 0.47 | 47,182 tok/s
+step   2880/6103 | loss 1.9987 (ita 1.9987, eng nan) | lr x1.000 | grad 0.50 | 47,269 tok/s
+step   2890/6103 | loss 2.0014 (ita 2.0014, eng nan) | lr x1.000 | grad 0.71 | 47,241 tok/s
+step   2900/6103 | loss 2.0675 (ita 2.0675, eng nan) | lr x1.000 | grad 0.85 | 47,283 tok/s
+step   2910/6103 | loss 2.0258 (ita 2.0258, eng nan) | lr x1.000 | grad 0.84 | 47,102 tok/s
+step   2920/6103 | loss 2.0734 (ita 2.0734, eng nan) | lr x1.000 | grad 0.66 | 47,087 tok/s
+step   2930/6103 | loss 2.0380 (ita 2.0380, eng nan) | lr x1.000 | grad 0.95 | 46,969 tok/s
+step   2940/6103 | loss 2.0832 (ita 2.0832, eng nan) | lr x1.000 | grad 0.57 | 47,126 tok/s
+step   2950/6103 | loss 2.0807 (ita 2.0807, eng nan) | lr x1.000 | grad 0.69 | 47,168 tok/s
+step   2960/6103 | loss 2.1074 (ita 2.1074, eng nan) | lr x1.000 | grad 0.72 | 47,219 tok/s
+step   2970/6103 | loss 2.0400 (ita 2.0400, eng nan) | lr x1.000 | grad 0.72 | 47,247 tok/s
+step   2980/6103 | loss 2.1158 (ita 2.1158, eng nan) | lr x1.000 | grad 0.82 | 47,121 tok/s
+step   2990/6103 | loss 2.0688 (ita 2.0688, eng nan) | lr x1.000 | grad 0.66 | 46,998 tok/s
+step   3000/6103 | loss 2.1136 (ita 2.1136, eng nan) | lr x1.000 | grad 0.81 | 47,066 tok/s
+  step 3000: dev Italian loss 2.1026 | val English loss 4.6102
+step   3010/6103 | loss 2.0722 (ita 2.0722, eng nan) | lr x1.000 | grad 0.44 | 38,274 tok/s
+step   3020/6103 | loss 2.1130 (ita 2.1130, eng nan) | lr x1.000 | grad 0.65 | 47,127 tok/s
+step   3030/6103 | loss 2.0677 (ita 2.0677, eng nan) | lr x1.000 | grad 0.81 | 47,069 tok/s
+step   3040/6103 | loss 2.0852 (ita 2.0852, eng nan) | lr x1.000 | grad 0.70 | 47,065 tok/s
+step   3050/6103 | loss 2.1148 (ita 2.1148, eng nan) | lr x1.000 | grad 0.76 | 47,185 tok/s
+step   3060/6103 | loss 2.1154 (ita 2.1154, eng nan) | lr x1.000 | grad 0.69 | 46,088 tok/s
+step   3070/6103 | loss 2.1059 (ita 2.1059, eng nan) | lr x1.000 | grad 0.59 | 47,177 tok/s
+step   3080/6103 | loss 2.1877 (ita 2.1877, eng nan) | lr x1.000 | grad 0.86 | 47,269 tok/s
+step   3090/6103 | loss 2.0871 (ita 2.0871, eng nan) | lr x1.000 | grad 0.62 | 47,315 tok/s
+step   3100/6103 | loss 2.1706 (ita 2.1706, eng nan) | lr x1.000 | grad 0.70 | 47,124 tok/s
+step   3110/6103 | loss 2.1973 (ita 2.1973, eng nan) | lr x1.000 | grad 0.78 | 47,118 tok/s
+step   3120/6103 | loss 2.1581 (ita 2.1581, eng nan) | lr x1.000 | grad 0.80 | 47,328 tok/s
+step   3130/6103 | loss 2.1519 (ita 2.1519, eng nan) | lr x1.000 | grad 0.71 | 47,220 tok/s
+step   3140/6103 | loss 2.1649 (ita 2.1649, eng nan) | lr x1.000 | grad 0.69 | 47,200 tok/s
+step   3150/6103 | loss 2.1653 (ita 2.1653, eng nan) | lr x1.000 | grad 1.03 | 47,270 tok/s
+step   3160/6103 | loss 2.0918 (ita 2.0918, eng nan) | lr x1.000 | grad 0.68 | 47,232 tok/s
+step   3170/6103 | loss 2.0983 (ita 2.0983, eng nan) | lr x1.000 | grad 0.69 | 47,397 tok/s
+step   3180/6103 | loss 2.1208 (ita 2.1208, eng nan) | lr x1.000 | grad 0.75 | 47,262 tok/s
+step   3190/6103 | loss 2.0803 (ita 2.0803, eng nan) | lr x1.000 | grad 0.82 | 47,275 tok/s
+step   3200/6103 | loss 2.0795 (ita 2.0795, eng nan) | lr x1.000 | grad 0.72 | 47,323 tok/s
+step   3210/6103 | loss 2.0843 (ita 2.0843, eng nan) | lr x1.000 | grad 0.53 | 47,316 tok/s
+step   3220/6103 | loss 2.0871 (ita 2.0871, eng nan) | lr x1.000 | grad 0.75 | 47,415 tok/s
+step   3230/6103 | loss 2.0566 (ita 2.0566, eng nan) | lr x1.000 | grad 0.62 | 47,422 tok/s
+step   3240/6103 | loss 2.0917 (ita 2.0917, eng nan) | lr x1.000 | grad 0.77 | 47,400 tok/s
+step   3250/6103 | loss 2.0452 (ita 2.0452, eng nan) | lr x1.000 | grad 0.54 | 47,364 tok/s
+  step 3250: dev Italian loss 2.0995 | val English loss 4.6762
+step   3260/6103 | loss 2.1041 (ita 2.1041, eng nan) | lr x1.000 | grad 0.74 | 39,968 tok/s
+step   3270/6103 | loss 2.1224 (ita 2.1224, eng nan) | lr x1.000 | grad 0.57 | 47,381 tok/s
+step   3280/6103 | loss 2.0555 (ita 2.0555, eng nan) | lr x1.000 | grad 0.58 | 47,387 tok/s
+step   3290/6103 | loss 2.0346 (ita 2.0346, eng nan) | lr x1.000 | grad 0.64 | 47,307 tok/s
+step   3300/6103 | loss 2.0652 (ita 2.0652, eng nan) | lr x1.000 | grad 0.53 | 47,287 tok/s
+step   3310/6103 | loss 2.0763 (ita 2.0763, eng nan) | lr x1.000 | grad 0.86 | 47,302 tok/s
+step   3320/6103 | loss 2.0560 (ita 2.0560, eng nan) | lr x1.000 | grad 0.72 | 47,235 tok/s
+step   3330/6103 | loss 2.0448 (ita 2.0448, eng nan) | lr x1.000 | grad 0.61 | 47,370 tok/s
+step   3340/6103 | loss 2.0561 (ita 2.0561, eng nan) | lr x1.000 | grad 0.81 | 47,447 tok/s
+step   3350/6103 | loss 2.0766 (ita 2.0766, eng nan) | lr x1.000 | grad 0.95 | 47,410 tok/s
+step   3360/6103 | loss 2.0757 (ita 2.0757, eng nan) | lr x1.000 | grad 0.68 | 47,306 tok/s
+step   3370/6103 | loss 2.0810 (ita 2.0810, eng nan) | lr x1.000 | grad 0.63 | 47,162 tok/s
+step   3380/6103 | loss 2.0744 (ita 2.0744, eng nan) | lr x1.000 | grad 0.73 | 47,182 tok/s
+step   3390/6103 | loss 2.0666 (ita 2.0666, eng nan) | lr x1.000 | grad 0.68 | 47,257 tok/s
+step   3400/6103 | loss 2.0717 (ita 2.0717, eng nan) | lr x1.000 | grad 0.55 | 47,196 tok/s
+step   3410/6103 | loss 2.0679 (ita 2.0679, eng nan) | lr x1.000 | grad 0.99 | 47,064 tok/s
+step   3420/6103 | loss 2.1495 (ita 2.1495, eng nan) | lr x1.000 | grad 0.71 | 47,218 tok/s
+step   3430/6103 | loss 2.1088 (ita 2.1088, eng nan) | lr x1.000 | grad 0.82 | 47,248 tok/s
+step   3440/6103 | loss 2.1039 (ita 2.1039, eng nan) | lr x1.000 | grad 0.51 | 47,214 tok/s
+step   3450/6103 | loss 2.0703 (ita 2.0703, eng nan) | lr x1.000 | grad 0.62 | 47,266 tok/s
+step   3460/6103 | loss 2.0635 (ita 2.0635, eng nan) | lr x1.000 | grad 1.07 | 47,253 tok/s
+step   3470/6103 | loss 2.0399 (ita 2.0399, eng nan) | lr x1.000 | grad 0.92 | 47,258 tok/s
+step   3480/6103 | loss 2.0562 (ita 2.0562, eng nan) | lr x1.000 | grad 0.79 | 47,239 tok/s
+step   3490/6103 | loss 2.0126 (ita 2.0126, eng nan) | lr x1.000 | grad 0.69 | 47,478 tok/s
+step   3500/6103 | loss 2.1284 (ita 2.1284, eng nan) | lr x1.000 | grad 1.00 | 47,668 tok/s
+  step 3500: dev Italian loss 2.0895 | val English loss 4.7159
+step   3510/6103 | loss 2.1080 (ita 2.1080, eng nan) | lr x1.000 | grad 1.00 | 39,153 tok/s
+step   3520/6103 | loss 2.1171 (ita 2.1171, eng nan) | lr x1.000 | grad 0.93 | 48,084 tok/s
+step   3530/6103 | loss 2.0575 (ita 2.0575, eng nan) | lr x1.000 | grad 0.52 | 47,993 tok/s
+step   3540/6103 | loss 2.1070 (ita 2.1070, eng nan) | lr x1.000 | grad 0.96 | 47,935 tok/s
+step   3550/6103 | loss 2.1210 (ita 2.1210, eng nan) | lr x1.000 | grad 0.50 | 48,034 tok/s
+step   3560/6103 | loss 2.0272 (ita 2.0272, eng nan) | lr x1.000 | grad 0.68 | 47,940 tok/s
+step   3570/6103 | loss 2.0540 (ita 2.0540, eng nan) | lr x1.000 | grad 0.58 | 47,829 tok/s
+step   3580/6103 | loss 2.0513 (ita 2.0513, eng nan) | lr x1.000 | grad 0.75 | 47,733 tok/s
+step   3590/6103 | loss 2.0161 (ita 2.0161, eng nan) | lr x1.000 | grad 0.66 | 47,757 tok/s
+step   3600/6103 | loss 2.0539 (ita 2.0539, eng nan) | lr x1.000 | grad 0.67 | 47,708 tok/s
+step   3610/6103 | loss 2.0084 (ita 2.0084, eng nan) | lr x1.000 | grad 0.62 | 47,729 tok/s
+step   3620/6103 | loss 1.9921 (ita 1.9921, eng nan) | lr x1.000 | grad 0.61 | 47,752 tok/s
+step   3630/6103 | loss 2.0319 (ita 2.0319, eng nan) | lr x1.000 | grad 0.89 | 47,608 tok/s
+step   3640/6103 | loss 2.0918 (ita 2.0918, eng nan) | lr x1.000 | grad 0.56 | 47,511 tok/s
+step   3650/6103 | loss 2.0928 (ita 2.0928, eng nan) | lr x1.000 | grad 0.77 | 47,516 tok/s
+step   3660/6103 | loss 2.0846 (ita 2.0846, eng nan) | lr x1.000 | grad 0.65 | 47,469 tok/s
+step   3670/6103 | loss 2.1017 (ita 2.1017, eng nan) | lr x1.000 | grad 0.80 | 47,392 tok/s
+step   3680/6103 | loss 2.1050 (ita 2.1050, eng nan) | lr x1.000 | grad 0.77 | 47,431 tok/s
+step   3690/6103 | loss 2.0875 (ita 2.0875, eng nan) | lr x1.000 | grad 0.60 | 47,420 tok/s
+step   3700/6103 | loss 2.0531 (ita 2.0531, eng nan) | lr x1.000 | grad 0.77 | 47,405 tok/s
+step   3710/6103 | loss 2.0781 (ita 2.0781, eng nan) | lr x1.000 | grad 0.66 | 47,437 tok/s
+step   3720/6103 | loss 2.0732 (ita 2.0732, eng nan) | lr x1.000 | grad 0.83 | 47,436 tok/s
+step   3730/6103 | loss 2.0771 (ita 2.0771, eng nan) | lr x1.000 | grad 0.56 | 47,323 tok/s
+step   3740/6103 | loss 2.0968 (ita 2.0968, eng nan) | lr x1.000 | grad 0.53 | 47,354 tok/s
+step   3750/6103 | loss 2.0465 (ita 2.0465, eng nan) | lr x1.000 | grad 0.62 | 47,290 tok/s
+  step 3750: dev Italian loss 2.0915 | val English loss 4.6641
+step   3760/6103 | loss 2.0224 (ita 2.0224, eng nan) | lr x1.000 | grad 0.73 | 39,962 tok/s
+step   3770/6103 | loss 2.0675 (ita 2.0675, eng nan) | lr x1.000 | grad 0.78 | 47,309 tok/s
+step   3780/6103 | loss 2.0338 (ita 2.0338, eng nan) | lr x1.000 | grad 0.64 | 47,255 tok/s
+step   3790/6103 | loss 2.0408 (ita 2.0408, eng nan) | lr x1.000 | grad 0.72 | 47,180 tok/s
+step   3800/6103 | loss 2.0424 (ita 2.0424, eng nan) | lr x1.000 | grad 0.97 | 47,258 tok/s
+step   3810/6103 | loss 2.0517 (ita 2.0517, eng nan) | lr x1.000 | grad 0.72 | 47,294 tok/s
+step   3820/6103 | loss 2.0062 (ita 2.0062, eng nan) | lr x1.000 | grad 0.71 | 47,242 tok/s
+step   3830/6103 | loss 2.0317 (ita 2.0317, eng nan) | lr x1.000 | grad 0.68 | 47,250 tok/s
+step   3840/6103 | loss 2.0086 (ita 2.0086, eng nan) | lr x1.000 | grad 0.62 | 47,199 tok/s
+step   3850/6103 | loss 2.0521 (ita 2.0521, eng nan) | lr x1.000 | grad 0.73 | 47,313 tok/s
+step   3860/6103 | loss 2.1041 (ita 2.1041, eng nan) | lr x1.000 | grad 0.81 | 47,236 tok/s
+step   3870/6103 | loss 2.0772 (ita 2.0772, eng nan) | lr x1.000 | grad 0.76 | 47,313 tok/s
+step   3880/6103 | loss 2.0743 (ita 2.0743, eng nan) | lr x1.000 | grad 0.77 | 47,223 tok/s
+step   3890/6103 | loss 2.0966 (ita 2.0966, eng nan) | lr x1.000 | grad 0.62 | 47,245 tok/s
+step   3900/6103 | loss 2.0585 (ita 2.0585, eng nan) | lr x1.000 | grad 0.81 | 47,044 tok/s
+step   3910/6103 | loss 2.0808 (ita 2.0808, eng nan) | lr x1.000 | grad 0.63 | 47,057 tok/s
+step   3920/6103 | loss 2.0937 (ita 2.0937, eng nan) | lr x1.000 | grad 0.76 | 47,114 tok/s
+step   3930/6103 | loss 2.0644 (ita 2.0644, eng nan) | lr x1.000 | grad 0.61 | 47,127 tok/s
+step   3940/6103 | loss 2.0639 (ita 2.0639, eng nan) | lr x1.000 | grad 0.58 | 47,212 tok/s
+step   3950/6103 | loss 2.0608 (ita 2.0608, eng nan) | lr x1.000 | grad 0.71 | 47,212 tok/s
+step   3960/6103 | loss 2.0535 (ita 2.0535, eng nan) | lr x1.000 | grad 0.69 | 47,258 tok/s
+step   3970/6103 | loss 2.0691 (ita 2.0691, eng nan) | lr x1.000 | grad 0.75 | 47,245 tok/s
+step   3980/6103 | loss 2.0568 (ita 2.0568, eng nan) | lr x1.000 | grad 0.68 | 47,121 tok/s
+step   3990/6103 | loss 2.0465 (ita 2.0465, eng nan) | lr x1.000 | grad 0.70 | 47,054 tok/s
+step   4000/6103 | loss 2.0286 (ita 2.0286, eng nan) | lr x1.000 | grad 0.65 | 47,178 tok/s
+  step 4000: dev Italian loss 2.0787 | val English loss 4.7642
+step   4010/6103 | loss 2.0181 (ita 2.0181, eng nan) | lr x1.000 | grad 0.62 | 38,820 tok/s
+step   4020/6103 | loss 2.0601 (ita 2.0601, eng nan) | lr x1.000 | grad 0.77 | 47,344 tok/s
+step   4030/6103 | loss 2.0365 (ita 2.0365, eng nan) | lr x1.000 | grad 0.75 | 47,284 tok/s
+step   4040/6103 | loss 2.0400 (ita 2.0400, eng nan) | lr x1.000 | grad 0.79 | 47,150 tok/s
+step   4050/6103 | loss 2.0478 (ita 2.0478, eng nan) | lr x1.000 | grad 0.59 | 47,143 tok/s
+step   4060/6103 | loss 2.0999 (ita 2.0999, eng nan) | lr x1.000 | grad 0.74 | 47,126 tok/s
+step   4070/6103 | loss 2.1041 (ita 2.1041, eng nan) | lr x1.000 | grad 0.82 | 47,277 tok/s
+step   4080/6103 | loss 2.0452 (ita 2.0452, eng nan) | lr x1.000 | grad 0.66 | 47,197 tok/s
+step   4090/6103 | loss 2.0575 (ita 2.0575, eng nan) | lr x1.000 | grad 0.78 | 47,283 tok/s
+step   4100/6103 | loss 2.0738 (ita 2.0738, eng nan) | lr x1.000 | grad 0.82 | 47,251 tok/s
+step   4110/6103 | loss 2.0442 (ita 2.0442, eng nan) | lr x1.000 | grad 0.57 | 47,210 tok/s
+step   4120/6103 | loss 2.0676 (ita 2.0676, eng nan) | lr x1.000 | grad 0.61 | 47,212 tok/s
+step   4130/6103 | loss 2.0348 (ita 2.0348, eng nan) | lr x1.000 | grad 0.50 | 47,343 tok/s
+step   4140/6103 | loss 2.0990 (ita 2.0990, eng nan) | lr x1.000 | grad 0.70 | 47,418 tok/s
+step   4150/6103 | loss 2.0758 (ita 2.0758, eng nan) | lr x1.000 | grad 0.60 | 47,265 tok/s
+step   4160/6103 | loss 2.1172 (ita 2.1172, eng nan) | lr x1.000 | grad 0.58 | 47,308 tok/s
+step   4170/6103 | loss 2.0874 (ita 2.0874, eng nan) | lr x1.000 | grad 0.52 | 47,374 tok/s
+step   4180/6103 | loss 2.0938 (ita 2.0938, eng nan) | lr x1.000 | grad 0.55 | 47,374 tok/s
+step   4190/6103 | loss 2.1188 (ita 2.1188, eng nan) | lr x1.000 | grad 0.58 | 47,258 tok/s
+step   4200/6103 | loss 2.1171 (ita 2.1171, eng nan) | lr x1.000 | grad 0.60 | 47,234 tok/s
+step   4210/6103 | loss 2.0776 (ita 2.0776, eng nan) | lr x1.000 | grad 0.71 | 47,347 tok/s
+step   4220/6103 | loss 2.0958 (ita 2.0958, eng nan) | lr x1.000 | grad 0.90 | 47,379 tok/s
+step   4230/6103 | loss 2.1072 (ita 2.1072, eng nan) | lr x1.000 | grad 0.63 | 47,377 tok/s
+step   4240/6103 | loss 2.0689 (ita 2.0689, eng nan) | lr x1.000 | grad 0.54 | 47,285 tok/s
+step   4250/6103 | loss 2.1025 (ita 2.1025, eng nan) | lr x1.000 | grad 0.78 | 47,340 tok/s
+  step 4250: dev Italian loss 2.0726 | val English loss 4.6461
+step   4260/6103 | loss 2.1028 (ita 2.1028, eng nan) | lr x1.000 | grad 0.62 | 40,048 tok/s
+step   4270/6103 | loss 2.0857 (ita 2.0857, eng nan) | lr x1.000 | grad 0.63 | 47,306 tok/s
+step   4280/6103 | loss 2.0760 (ita 2.0760, eng nan) | lr x1.000 | grad 0.70 | 47,307 tok/s
+step   4290/6103 | loss 2.0766 (ita 2.0766, eng nan) | lr x1.000 | grad 0.63 | 47,324 tok/s
+step   4300/6103 | loss 2.0816 (ita 2.0816, eng nan) | lr x1.000 | grad 0.50 | 47,355 tok/s
+step   4310/6103 | loss 2.1104 (ita 2.1104, eng nan) | lr x1.000 | grad 0.68 | 47,176 tok/s
+step   4320/6103 | loss 2.1249 (ita 2.1249, eng nan) | lr x1.000 | grad 0.66 | 47,260 tok/s
+step   4330/6103 | loss 2.0163 (ita 2.0163, eng nan) | lr x1.000 | grad 0.49 | 47,231 tok/s
+step   4340/6103 | loss 2.0161 (ita 2.0161, eng nan) | lr x1.000 | grad 0.79 | 47,352 tok/s
+step   4350/6103 | loss 2.0002 (ita 2.0002, eng nan) | lr x1.000 | grad 0.65 | 47,336 tok/s
+step   4360/6103 | loss 2.0197 (ita 2.0197, eng nan) | lr x1.000 | grad 0.53 | 47,361 tok/s
+step   4370/6103 | loss 2.0696 (ita 2.0696, eng nan) | lr x1.000 | grad 0.51 | 47,296 tok/s
+step   4380/6103 | loss 2.0278 (ita 2.0278, eng nan) | lr x1.000 | grad 0.63 | 47,378 tok/s
+step   4390/6103 | loss 2.0427 (ita 2.0427, eng nan) | lr x1.000 | grad 0.79 | 47,359 tok/s
+step   4400/6103 | loss 2.0191 (ita 2.0191, eng nan) | lr x1.000 | grad 0.70 | 47,483 tok/s
+step   4410/6103 | loss 1.9967 (ita 1.9967, eng nan) | lr x1.000 | grad 0.77 | 47,347 tok/s
+step   4420/6103 | loss 2.0141 (ita 2.0141, eng nan) | lr x1.000 | grad 0.52 | 47,360 tok/s
+step   4430/6103 | loss 2.0058 (ita 2.0058, eng nan) | lr x1.000 | grad 0.81 | 47,345 tok/s
+step   4440/6103 | loss 2.0359 (ita 2.0359, eng nan) | lr x1.000 | grad 0.61 | 47,400 tok/s
+step   4450/6103 | loss 2.0008 (ita 2.0008, eng nan) | lr x1.000 | grad 0.66 | 47,558 tok/s
+step   4460/6103 | loss 1.9734 (ita 1.9734, eng nan) | lr x1.000 | grad 0.57 | 47,503 tok/s
+step   4470/6103 | loss 2.0761 (ita 2.0761, eng nan) | lr x1.000 | grad 0.58 | 47,521 tok/s
+step   4480/6103 | loss 1.9943 (ita 1.9943, eng nan) | lr x1.000 | grad 0.73 | 47,571 tok/s
+step   4490/6103 | loss 1.9861 (ita 1.9861, eng nan) | lr x1.000 | grad 0.57 | 47,620 tok/s
+step   4500/6103 | loss 1.9852 (ita 1.9852, eng nan) | lr x1.000 | grad 0.74 | 47,560 tok/s
+  step 4500: dev Italian loss 2.0630 | val English loss 4.6724
+step   4510/6103 | loss 1.9920 (ita 1.9920, eng nan) | lr x1.000 | grad 0.76 | 39,063 tok/s
+step   4520/6103 | loss 1.9931 (ita 1.9931, eng nan) | lr x1.000 | grad 0.57 | 47,531 tok/s
+step   4530/6103 | loss 2.0138 (ita 2.0138, eng nan) | lr x1.000 | grad 0.56 | 47,438 tok/s
+step   4540/6103 | loss 2.0802 (ita 2.0802, eng nan) | lr x1.000 | grad 0.87 | 47,491 tok/s
+step   4550/6103 | loss 1.9921 (ita 1.9921, eng nan) | lr x1.000 | grad 0.85 | 47,391 tok/s
+step   4560/6103 | loss 2.0095 (ita 2.0095, eng nan) | lr x1.000 | grad 0.78 | 47,401 tok/s
+step   4570/6103 | loss 2.0260 (ita 2.0260, eng nan) | lr x1.000 | grad 0.81 | 47,330 tok/s
+step   4580/6103 | loss 2.0589 (ita 2.0589, eng nan) | lr x1.000 | grad 0.95 | 46,367 tok/s
+step   4590/6103 | loss 2.0818 (ita 2.0818, eng nan) | lr x1.000 | grad 0.59 | 47,325 tok/s
+step   4600/6103 | loss 2.0436 (ita 2.0436, eng nan) | lr x1.000 | grad 0.71 | 47,380 tok/s
+step   4610/6103 | loss 2.0135 (ita 2.0135, eng nan) | lr x1.000 | grad 0.48 | 47,451 tok/s
+step   4620/6103 | loss 2.0104 (ita 2.0104, eng nan) | lr x1.000 | grad 0.53 | 47,466 tok/s
+step   4630/6103 | loss 2.0061 (ita 2.0061, eng nan) | lr x1.000 | grad 0.72 | 47,442 tok/s
+step   4640/6103 | loss 2.0266 (ita 2.0266, eng nan) | lr x1.000 | grad 0.83 | 47,429 tok/s
+step   4650/6103 | loss 1.9995 (ita 1.9995, eng nan) | lr x1.000 | grad 0.63 | 47,463 tok/s
+step   4660/6103 | loss 2.0110 (ita 2.0110, eng nan) | lr x1.000 | grad 1.01 | 47,335 tok/s
+step   4670/6103 | loss 2.0124 (ita 2.0124, eng nan) | lr x1.000 | grad 0.75 | 47,461 tok/s
+step   4680/6103 | loss 2.1215 (ita 2.1215, eng nan) | lr x1.000 | grad 0.57 | 47,548 tok/s
+step   4690/6103 | loss 2.1187 (ita 2.1187, eng nan) | lr x1.000 | grad 0.55 | 47,629 tok/s
+step   4700/6103 | loss 2.0934 (ita 2.0934, eng nan) | lr x1.000 | grad 0.44 | 47,393 tok/s
+step   4710/6103 | loss 2.0808 (ita 2.0808, eng nan) | lr x1.000 | grad 0.74 | 47,492 tok/s
+step   4720/6103 | loss 2.1013 (ita 2.1013, eng nan) | lr x1.000 | grad 0.72 | 47,588 tok/s
+step   4730/6103 | loss 2.0900 (ita 2.0900, eng nan) | lr x1.000 | grad 0.66 | 47,485 tok/s
+step   4740/6103 | loss 1.9795 (ita 1.9795, eng nan) | lr x1.000 | grad 0.55 | 47,444 tok/s
+step   4750/6103 | loss 1.9788 (ita 1.9788, eng nan) | lr x1.000 | grad 0.48 | 47,434 tok/s
+  step 4750: dev Italian loss 2.0599 | val English loss 4.7080
+step   4760/6103 | loss 1.9931 (ita 1.9931, eng nan) | lr x1.000 | grad 0.53 | 40,014 tok/s
+step   4770/6103 | loss 1.9681 (ita 1.9681, eng nan) | lr x1.000 | grad 0.55 | 47,376 tok/s
+step   4780/6103 | loss 1.9955 (ita 1.9955, eng nan) | lr x1.000 | grad 0.60 | 47,406 tok/s
+step   4790/6103 | loss 1.9761 (ita 1.9761, eng nan) | lr x1.000 | grad 0.44 | 47,510 tok/s
+step   4800/6103 | loss 2.0575 (ita 2.0575, eng nan) | lr x1.000 | grad 0.71 | 47,911 tok/s
+step   4810/6103 | loss 2.0723 (ita 2.0723, eng nan) | lr x1.000 | grad 0.49 | 47,931 tok/s
+step   4820/6103 | loss 2.0859 (ita 2.0859, eng nan) | lr x1.000 | grad 0.53 | 47,967 tok/s
+step   4830/6103 | loss 2.1027 (ita 2.1027, eng nan) | lr x1.000 | grad 0.60 | 47,976 tok/s
+step   4840/6103 | loss 2.0783 (ita 2.0783, eng nan) | lr x1.000 | grad 0.56 | 47,958 tok/s
+step   4850/6103 | loss 2.1248 (ita 2.1248, eng nan) | lr x1.000 | grad 0.53 | 47,914 tok/s
+step   4860/6103 | loss 2.0738 (ita 2.0738, eng nan) | lr x1.000 | grad 0.65 | 47,874 tok/s
+step   4870/6103 | loss 2.0746 (ita 2.0746, eng nan) | lr x1.000 | grad 0.59 | 47,904 tok/s
+step   4880/6103 | loss 2.0728 (ita 2.0728, eng nan) | lr x1.000 | grad 0.46 | 47,853 tok/s
+step   4890/6103 | loss 2.0760 (ita 2.0760, eng nan) | lr x0.994 | grad 0.78 | 47,841 tok/s
+step   4900/6103 | loss 2.1366 (ita 2.1366, eng nan) | lr x0.986 | grad 0.59 | 47,857 tok/s
+step   4910/6103 | loss 2.0478 (ita 2.0478, eng nan) | lr x0.978 | grad 0.67 | 47,859 tok/s
+step   4920/6103 | loss 2.0197 (ita 2.0197, eng nan) | lr x0.970 | grad 0.59 | 47,767 tok/s
+step   4930/6103 | loss 2.0518 (ita 2.0518, eng nan) | lr x0.961 | grad 0.59 | 47,684 tok/s
+step   4940/6103 | loss 2.0256 (ita 2.0256, eng nan) | lr x0.953 | grad 0.74 | 47,696 tok/s
+step   4950/6103 | loss 2.0217 (ita 2.0217, eng nan) | lr x0.945 | grad 0.65 | 47,672 tok/s
+step   4960/6103 | loss 2.0591 (ita 2.0591, eng nan) | lr x0.937 | grad 0.61 | 47,597 tok/s
+step   4970/6103 | loss 2.0421 (ita 2.0421, eng nan) | lr x0.929 | grad 0.64 | 47,614 tok/s
+step   4980/6103 | loss 2.0474 (ita 2.0474, eng nan) | lr x0.920 | grad 0.66 | 47,613 tok/s
+step   4990/6103 | loss 2.0483 (ita 2.0483, eng nan) | lr x0.912 | grad 0.65 | 47,649 tok/s
+step   5000/6103 | loss 2.0212 (ita 2.0212, eng nan) | lr x0.904 | grad 0.42 | 47,589 tok/s
+  step 5000: dev Italian loss 2.0463 | val English loss 4.8387
+step   5010/6103 | loss 2.0622 (ita 2.0622, eng nan) | lr x0.896 | grad 0.56 | 38,867 tok/s
+step   5020/6103 | loss 2.0528 (ita 2.0528, eng nan) | lr x0.888 | grad 0.43 | 47,679 tok/s
+step   5030/6103 | loss 2.0684 (ita 2.0684, eng nan) | lr x0.880 | grad 0.48 | 47,691 tok/s
+step   5040/6103 | loss 2.0751 (ita 2.0751, eng nan) | lr x0.871 | grad 0.54 | 47,669 tok/s
+step   5050/6103 | loss 2.0225 (ita 2.0225, eng nan) | lr x0.863 | grad 0.64 | 47,706 tok/s
+step   5060/6103 | loss 2.0481 (ita 2.0481, eng nan) | lr x0.855 | grad 0.50 | 47,730 tok/s
+step   5070/6103 | loss 2.0525 (ita 2.0525, eng nan) | lr x0.847 | grad 0.57 | 47,614 tok/s
+step   5080/6103 | loss 2.0688 (ita 2.0688, eng nan) | lr x0.839 | grad 0.56 | 47,654 tok/s
+step   5090/6103 | loss 2.0822 (ita 2.0822, eng nan) | lr x0.830 | grad 0.50 | 47,652 tok/s
+step   5100/6103 | loss 2.0913 (ita 2.0913, eng nan) | lr x0.822 | grad 2.14 | 47,555 tok/s
+step   5110/6103 | loss 2.0432 (ita 2.0432, eng nan) | lr x0.814 | grad 0.49 | 47,617 tok/s
+step   5120/6103 | loss 2.0711 (ita 2.0711, eng nan) | lr x0.806 | grad 0.50 | 47,632 tok/s
+step   5130/6103 | loss 2.0883 (ita 2.0883, eng nan) | lr x0.798 | grad 0.54 | 47,544 tok/s
+step   5140/6103 | loss 2.0638 (ita 2.0638, eng nan) | lr x0.789 | grad 0.41 | 47,482 tok/s
+step   5150/6103 | loss 2.0797 (ita 2.0797, eng nan) | lr x0.781 | grad 0.38 | 47,663 tok/s
+step   5160/6103 | loss 2.0614 (ita 2.0614, eng nan) | lr x0.773 | grad 0.40 | 47,704 tok/s
+step   5170/6103 | loss 2.0558 (ita 2.0558, eng nan) | lr x0.765 | grad 0.44 | 47,679 tok/s
+step   5180/6103 | loss 2.0259 (ita 2.0259, eng nan) | lr x0.757 | grad 0.45 | 47,719 tok/s
+step   5190/6103 | loss 1.9303 (ita 1.9303, eng nan) | lr x0.748 | grad 0.47 | 47,785 tok/s
+step   5200/6103 | loss 1.9329 (ita 1.9329, eng nan) | lr x0.740 | grad 0.36 | 47,774 tok/s
+step   5210/6103 | loss 1.9359 (ita 1.9359, eng nan) | lr x0.732 | grad 0.53 | 47,816 tok/s
+step   5220/6103 | loss 1.9213 (ita 1.9213, eng nan) | lr x0.724 | grad 0.52 | 47,955 tok/s
+step   5230/6103 | loss 1.9121 (ita 1.9121, eng nan) | lr x0.716 | grad 0.33 | 48,073 tok/s
+step   5240/6103 | loss 1.9162 (ita 1.9162, eng nan) | lr x0.707 | grad 0.44 | 48,168 tok/s
+step   5250/6103 | loss 1.9951 (ita 1.9951, eng nan) | lr x0.699 | grad 0.57 | 48,067 tok/s
+  step 5250: dev Italian loss 2.0273 | val English loss 4.6088
+step   5260/6103 | loss 1.9861 (ita 1.9861, eng nan) | lr x0.691 | grad 0.40 | 40,535 tok/s
+step   5270/6103 | loss 2.0069 (ita 2.0069, eng nan) | lr x0.683 | grad 0.45 | 48,083 tok/s
+step   5280/6103 | loss 1.9767 (ita 1.9767, eng nan) | lr x0.675 | grad 0.39 | 47,950 tok/s
+step   5290/6103 | loss 1.9993 (ita 1.9993, eng nan) | lr x0.666 | grad 0.40 | 47,877 tok/s
+step   5300/6103 | loss 2.0023 (ita 2.0023, eng nan) | lr x0.658 | grad 0.49 | 47,895 tok/s
+step   5310/6103 | loss 2.0077 (ita 2.0077, eng nan) | lr x0.650 | grad 0.43 | 47,912 tok/s
+step   5320/6103 | loss 2.0304 (ita 2.0304, eng nan) | lr x0.642 | grad 0.45 | 47,884 tok/s
+step   5330/6103 | loss 2.0579 (ita 2.0579, eng nan) | lr x0.634 | grad 0.41 | 47,823 tok/s
+step   5340/6103 | loss 2.0028 (ita 2.0028, eng nan) | lr x0.625 | grad 0.37 | 47,714 tok/s
+step   5350/6103 | loss 2.0155 (ita 2.0155, eng nan) | lr x0.617 | grad 0.46 | 47,725 tok/s
+step   5360/6103 | loss 2.0515 (ita 2.0515, eng nan) | lr x0.609 | grad 0.34 | 47,764 tok/s
+step   5370/6103 | loss 2.0062 (ita 2.0062, eng nan) | lr x0.601 | grad 0.39 | 47,745 tok/s
+step   5380/6103 | loss 2.0186 (ita 2.0186, eng nan) | lr x0.593 | grad 0.45 | 47,644 tok/s
+step   5390/6103 | loss 2.0586 (ita 2.0586, eng nan) | lr x0.584 | grad 0.42 | 47,780 tok/s
+step   5400/6103 | loss 2.0090 (ita 2.0090, eng nan) | lr x0.576 | grad 0.43 | 47,732 tok/s
+step   5410/6103 | loss 2.0235 (ita 2.0235, eng nan) | lr x0.568 | grad 0.30 | 47,691 tok/s
+step   5420/6103 | loss 2.0273 (ita 2.0273, eng nan) | lr x0.560 | grad 0.37 | 47,860 tok/s
+step   5430/6103 | loss 1.9606 (ita 1.9606, eng nan) | lr x0.552 | grad 0.33 | 47,793 tok/s
+step   5440/6103 | loss 1.9653 (ita 1.9653, eng nan) | lr x0.543 | grad 0.37 | 47,795 tok/s
+step   5450/6103 | loss 1.9666 (ita 1.9666, eng nan) | lr x0.535 | grad 0.54 | 47,829 tok/s
+step   5460/6103 | loss 1.9695 (ita 1.9695, eng nan) | lr x0.527 | grad 0.44 | 47,700 tok/s
+step   5470/6103 | loss 1.9685 (ita 1.9685, eng nan) | lr x0.519 | grad 0.57 | 47,619 tok/s
+step   5480/6103 | loss 1.9067 (ita 1.9067, eng nan) | lr x0.511 | grad 0.43 | 47,555 tok/s
+step   5490/6103 | loss 1.9113 (ita 1.9113, eng nan) | lr x0.502 | grad 0.40 | 47,528 tok/s
+step   5500/6103 | loss 1.9317 (ita 1.9317, eng nan) | lr x0.494 | grad 0.35 | 47,596 tok/s
+  step 5500: dev Italian loss 1.9977 | val English loss 4.5688
+step   5510/6103 | loss 1.9871 (ita 1.9871, eng nan) | lr x0.486 | grad 0.36 | 39,072 tok/s
+step   5520/6103 | loss 1.9712 (ita 1.9712, eng nan) | lr x0.478 | grad 0.39 | 47,631 tok/s
+step   5530/6103 | loss 1.9608 (ita 1.9608, eng nan) | lr x0.470 | grad 0.35 | 47,656 tok/s
+step   5540/6103 | loss 1.9746 (ita 1.9746, eng nan) | lr x0.461 | grad 0.35 | 47,655 tok/s
+step   5550/6103 | loss 2.0161 (ita 2.0161, eng nan) | lr x0.453 | grad 0.41 | 47,535 tok/s
+step   5560/6103 | loss 1.9995 (ita 1.9995, eng nan) | lr x0.445 | grad 0.41 | 47,599 tok/s
+step   5570/6103 | loss 1.9971 (ita 1.9971, eng nan) | lr x0.437 | grad 0.44 | 47,631 tok/s
+step   5580/6103 | loss 1.9926 (ita 1.9926, eng nan) | lr x0.429 | grad 0.38 | 47,564 tok/s
+step   5590/6103 | loss 1.9872 (ita 1.9872, eng nan) | lr x0.420 | grad 0.37 | 47,539 tok/s
+step   5600/6103 | loss 1.9610 (ita 1.9610, eng nan) | lr x0.412 | grad 0.33 | 47,489 tok/s
+step   5610/6103 | loss 1.8928 (ita 1.8928, eng nan) | lr x0.404 | grad 0.43 | 47,532 tok/s
+step   5620/6103 | loss 1.8559 (ita 1.8559, eng nan) | lr x0.396 | grad 0.36 | 47,681 tok/s
+step   5630/6103 | loss 1.9177 (ita 1.9177, eng nan) | lr x0.388 | grad 0.36 | 47,849 tok/s
+step   5640/6103 | loss 1.9185 (ita 1.9185, eng nan) | lr x0.380 | grad 0.39 | 47,853 tok/s
+step   5650/6103 | loss 1.8773 (ita 1.8773, eng nan) | lr x0.371 | grad 0.36 | 47,826 tok/s
+step   5660/6103 | loss 1.9234 (ita 1.9234, eng nan) | lr x0.363 | grad 0.33 | 47,726 tok/s
+step   5670/6103 | loss 1.9669 (ita 1.9669, eng nan) | lr x0.355 | grad 0.30 | 47,767 tok/s
+step   5680/6103 | loss 1.9651 (ita 1.9651, eng nan) | lr x0.347 | grad 0.38 | 47,834 tok/s
+step   5690/6103 | loss 1.9416 (ita 1.9416, eng nan) | lr x0.339 | grad 0.37 | 47,720 tok/s
+step   5700/6103 | loss 1.9578 (ita 1.9578, eng nan) | lr x0.330 | grad 0.35 | 47,858 tok/s
+step   5710/6103 | loss 1.9589 (ita 1.9589, eng nan) | lr x0.322 | grad 0.33 | 47,742 tok/s
+step   5720/6103 | loss 2.0016 (ita 2.0016, eng nan) | lr x0.314 | grad 0.34 | 47,774 tok/s
+step   5730/6103 | loss 2.0358 (ita 2.0358, eng nan) | lr x0.306 | grad 0.32 | 47,765 tok/s
+step   5740/6103 | loss 1.9805 (ita 1.9805, eng nan) | lr x0.298 | grad 0.32 | 47,596 tok/s
+step   5750/6103 | loss 2.0269 (ita 2.0269, eng nan) | lr x0.289 | grad 0.31 | 47,665 tok/s
+  step 5750: dev Italian loss 1.9689 | val English loss 4.4866
+step   5760/6103 | loss 1.9760 (ita 1.9760, eng nan) | lr x0.281 | grad 0.35 | 40,198 tok/s
+step   5770/6103 | loss 1.9294 (ita 1.9294, eng nan) | lr x0.273 | grad 0.31 | 47,630 tok/s
+step   5780/6103 | loss 1.9109 (ita 1.9109, eng nan) | lr x0.265 | grad 0.29 | 47,642 tok/s
+step   5790/6103 | loss 1.9616 (ita 1.9616, eng nan) | lr x0.257 | grad 0.32 | 47,652 tok/s
+step   5800/6103 | loss 1.9079 (ita 1.9079, eng nan) | lr x0.248 | grad 0.32 | 47,782 tok/s
+step   5810/6103 | loss 1.9460 (ita 1.9460, eng nan) | lr x0.240 | grad 0.31 | 47,698 tok/s
+step   5820/6103 | loss 1.9651 (ita 1.9651, eng nan) | lr x0.232 | grad 0.34 | 47,708 tok/s
+step   5830/6103 | loss 1.9197 (ita 1.9197, eng nan) | lr x0.224 | grad 0.33 | 47,743 tok/s
+step   5840/6103 | loss 1.9199 (ita 1.9199, eng nan) | lr x0.216 | grad 0.30 | 47,717 tok/s
+step   5850/6103 | loss 1.9407 (ita 1.9407, eng nan) | lr x0.207 | grad 0.30 | 47,647 tok/s
+step   5860/6103 | loss 1.9278 (ita 1.9278, eng nan) | lr x0.199 | grad 0.44 | 47,696 tok/s
+step   5870/6103 | loss 1.9105 (ita 1.9105, eng nan) | lr x0.191 | grad 0.30 | 47,630 tok/s
+step   5880/6103 | loss 1.9609 (ita 1.9609, eng nan) | lr x0.183 | grad 0.35 | 47,724 tok/s
+step   5890/6103 | loss 1.9183 (ita 1.9183, eng nan) | lr x0.175 | grad 0.35 | 47,709 tok/s
+step   5900/6103 | loss 1.9177 (ita 1.9177, eng nan) | lr x0.166 | grad 0.28 | 47,677 tok/s
+step   5910/6103 | loss 1.9672 (ita 1.9672, eng nan) | lr x0.158 | grad 0.34 | 47,669 tok/s
+step   5920/6103 | loss 1.9168 (ita 1.9168, eng nan) | lr x0.150 | grad 0.30 | 47,718 tok/s
+step   5930/6103 | loss 1.9207 (ita 1.9207, eng nan) | lr x0.142 | grad 0.28 | 47,791 tok/s
+step   5940/6103 | loss 1.9171 (ita 1.9171, eng nan) | lr x0.134 | grad 0.26 | 47,807 tok/s
+step   5950/6103 | loss 1.9669 (ita 1.9669, eng nan) | lr x0.125 | grad 0.32 | 47,784 tok/s
+step   5960/6103 | loss 1.9265 (ita 1.9265, eng nan) | lr x0.117 | grad 0.43 | 47,668 tok/s
+step   5970/6103 | loss 1.9390 (ita 1.9390, eng nan) | lr x0.109 | grad 0.34 | 47,698 tok/s
+step   5980/6103 | loss 1.9662 (ita 1.9662, eng nan) | lr x0.101 | grad 0.30 | 47,721 tok/s
+step   5990/6103 | loss 1.9375 (ita 1.9375, eng nan) | lr x0.093 | grad 0.32 | 47,703 tok/s
+step   6000/6103 | loss 1.9908 (ita 1.9908, eng nan) | lr x0.084 | grad 0.28 | 47,843 tok/s
+  step 6000: dev Italian loss 1.9487 | val English loss 4.4477
+step   6010/6103 | loss 1.9140 (ita 1.9140, eng nan) | lr x0.076 | grad 0.29 | 39,400 tok/s
+step   6020/6103 | loss 1.9466 (ita 1.9466, eng nan) | lr x0.068 | grad 0.28 | 47,679 tok/s
+step   6030/6103 | loss 1.8976 (ita 1.8976, eng nan) | lr x0.060 | grad 0.30 | 47,899 tok/s
+step   6040/6103 | loss 1.8980 (ita 1.8980, eng nan) | lr x0.052 | grad 0.28 | 47,885 tok/s
+step   6050/6103 | loss 1.9160 (ita 1.9160, eng nan) | lr x0.043 | grad 0.30 | 47,880 tok/s
+step   6060/6103 | loss 1.8888 (ita 1.8888, eng nan) | lr x0.035 | grad 0.29 | 47,963 tok/s
+step   6070/6103 | loss 1.8928 (ita 1.8928, eng nan) | lr x0.027 | grad 0.29 | 48,040 tok/s
+step   6080/6103 | loss 1.9462 (ita 1.9462, eng nan) | lr x0.019 | grad 0.27 | 48,195 tok/s
+step   6090/6103 | loss 1.8932 (ita 1.8932, eng nan) | lr x0.011 | grad 0.27 | 48,305 tok/s
+step   6100/6103 | loss 1.9052 (ita 1.9052, eng nan) | lr x0.002 | grad 0.26 | 48,377 tok/s
+step   6103/6103 | loss 1.8750 (ita 1.8750, eng nan) | lr x0.000 | grad 0.24 | 48,585 tok/s
+  step 6103: dev Italian loss 1.9446 | val English loss 4.4356
+saved runs/r1/final.pt (sha256 efe65138ef54b45bd08f2324370c5074934201dcf10b17715cd144f8137ac0cb)

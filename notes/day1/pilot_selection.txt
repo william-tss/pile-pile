@@ -1,0 +1,6 @@
+run | status | steps | ita_tokens | eng_tokens | dev_ita_0 | val_eng_0 | eval_step | dev_ita | val_eng | max_grad_norm | median_tok_s
+pilot_q | complete | 915/915 | 149,913,600 | 0 | 4.1903 | 2.7996 | 915 | 2.2992 | 3.5593 | 1.8447 | 48,087
+pilot_h | complete | 915/915 | 149,913,600 | 0 | 4.1903 | 2.7996 | 915 | 2.2182 | 3.8536 | 2.3388 | 48,786
+pilot_f | complete | 915/915 | 149,913,600 | 0 | 4.1903 | 2.7996 | 915 | 2.1888 | 4.2676 | 3.4578 | 49,055
+
+Selection rule -> pilot_f (dev 2.1888, English 4.2676; 1 run(s) within 0.01 of the best dev loss)
