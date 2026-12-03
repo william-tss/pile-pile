@@ -2,9 +2,8 @@
 
 **DRAFT (2026-12-03).** Filled from `templates/REPORT.md`. Every number comes from a file named
 next to it, written by a command recorded in `notes/LEDGER.md`. Sections marked **TODO** wait for
-team work. Some sources are in pull requests not yet merged: #25 (XCOPA/ItaCoLA paired tests), #26
-(weight-change rows), #27 (`result.json`), #28 (representative errors), #29 (question 3), #31
-(ARC-Easy-ita audit), #32 (blind grading).
+team work (only the Day 2 billing check). The blind-grading sources (`notes/blind_grading/`) are in
+pull request #32, not yet merged; every other source is on `main`.
 
 Team: Matteo Panchetti, William Tossici, Caterina Vespa.
 
