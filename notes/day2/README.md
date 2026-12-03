@@ -135,10 +135,39 @@ runs/<run>/final.pt --out ...`; relative change ‖ΔW‖ / ‖W‖ per group):
 | PLE block / PLE context | 0.968 / 1.028 | 0.870 / 0.935 | 0 / 0 |
 
 T changes only the tables (every other group exactly 0, as designed) and moves them about twice as
-much as R1. In R1 and R2 the first layers change most (layer 1: 1.00 / 0.96) and the last ones least
-(layers 12–17: about 0.45–0.50). A relative change near 1 for the block matrices is large; it still needs
-a sanity check (for example against the weight decay and the Muon update size) before it is
-interpreted.
+much as R1. The per-layer rows of `analyze_weight_change.py` fall from about 0.9–1.0 in the first
+layers to about 0.47 in layers 12–17, but this is **not** a layer effect: see the check below.
+
+### Check of the large change of the block matrices (2026-12-03)
+
+Scripts and outputs in `weight_check/` (`check_weights.py`, `per_layer.py`, `norms_per_layer.py`, run
+with `.venv/bin/python` from the repository root; Mac CPU). Findings:
+
+1. **The measurement is right.** The RMS of the Muon-trained matrices computed from the checkpoints
+   (R0 0.03939, R1 0.05343) equals the `muon_weight_rms` logged by `train_adapt.py` during R1 (0.0394 at
+   step 1, 0.0534 at the end).
+2. **Its size is what the optimizer produces.** Muon moves every matrix element by about 0.18 × the
+   learning rate per step (`muon_update_rms` ≈ 0.18 in the log, whatever the gradient size), and R1
+   re-warms to the original peak rate (8e-4) for 6,103 steps. From the logged rates, independent steps
+   would give a relative change of 0.27, steps correlated by the momentum (0.95) about 1.66, fully
+   aligned steps 20; weight decay alone shrinks the weights by a factor 0.65. Measured: 1.04. The
+   change grows smoothly with training: 0.66, 0.87, 1.00, 1.04 at steps 1526, 3052, 4577, 6103.
+3. **Most of it is not "learning".** The change is mostly orthogonal to the weights (cosine(R0, R1)
+   0.65; RMS 0.039 → 0.053, +36%). pilot_f and noise (same rates and seed, different Italian slices,
+   nearly identical losses: dev 2.187 / 2.185) differ from each other by 0.46, almost as much as each
+   differs from R0 (0.50). R1 and R2 differ by 0.70. So a large part of the relative change is
+   data-specific drift of a fixed-size optimizer that does not change the measured behaviour; the
+   number cannot be read as "R1 rewrote its transformer".
+4. **The per-layer trend is an artifact of the norm weights.** Counting only the matrices, the change
+   is flat across layers (R1: 0.95–1.10 in every layer). The per-layer rows of
+   `analyze_weight_change.py` also include the RMSNorm weights and attention sinks, whose squared
+   norm grows from about 1,200 (layer 0) to about 35,000 (layer 15) against about 7,000–8,800 for the
+   matrices, and which barely change; they dilute the later layers. The group rows (attention, MLP,
+   tables) are not affected, because norms are a separate group.
+
+Reading for the report: compare weight changes only between runs with the same optimizer and
+schedule (R1 against R2, T's tables against R1's tables), with the pilot_f–noise difference as the
+noise reference, and use the matrices-only per-layer numbers.
 
 **Per-token loss on the Italian dev split** (`scripts/analyze_token_loss.py baselines/50b/final_l3_mix.pt
 runs/r1/final.pt runs/r2/final.pt runs/t/final.pt --labels R0 R1 R2 T --device mps --out ...`; all
