@@ -52,14 +52,19 @@ def main():
         schedule, points = load(run)
         if args.x == "ita_tokens" and not any(pt.get("ita_tokens") for pt in points):
             p.error(f"{run} saw no Italian tokens; leave it out of an --x ita_tokens plot")
+        if any(args.x not in pt for pt in points):
+            p.error(f"{run}: some validation events have no {args.x} field")
         tokens = [pt[args.x] / 1e6 for pt in points]
         line, = ita.plot(tokens, [pt["dev_ita_loss"] for pt in points], marker="o", markersize=3, label=label)
         eng.plot(tokens, [pt["val_eng_loss"] for pt in points], marker="o", markersize=3, color=line.get_color())
         share = 1.0 if args.x == "tokens" else schedule["ita_tokens"] / schedule["total_scheduled_tokens"]
         per_step = schedule["tokens_per_step"] * share / 1e6
-        for axis in (ita, eng):
-            axis.axvline(schedule["warmup_steps"] * per_step, color=line.get_color(), linestyle=":", linewidth=0.8)
-            axis.axvline(schedule["stage1_steps"] * per_step, color=line.get_color(), linestyle="--", linewidth=0.8)
+        last_step = points[-1]["step"]
+        for axis in (ita, eng):  # only the schedule points the run actually reached
+            if last_step >= schedule["warmup_steps"]:
+                axis.axvline(schedule["warmup_steps"] * per_step, color=line.get_color(), linestyle=":", linewidth=0.8)
+            if last_step >= schedule["stage1_steps"]:
+                axis.axvline(schedule["stage1_steps"] * per_step, color=line.get_color(), linestyle="--", linewidth=0.8)
         rows += [{"run": label, "step": pt["step"], "tokens": pt["tokens"], "ita_tokens": pt.get("ita_tokens"),
                   "eng_tokens": pt.get("eng_tokens"), "dev_ita_loss": pt["dev_ita_loss"],
                   "val_eng_loss": pt["val_eng_loss"]} for pt in points]
