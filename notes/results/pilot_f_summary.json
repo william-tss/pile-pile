@@ -1,0 +1,76 @@
+{
+  "label": "pilot_f",
+  "checkpoint": "runs/day2/pilot_f/final.pt",
+  "checkpoint_sha256": "4edcc61a0a2426501619a5c0f9234b327c2d06b3defa361e2de712287286cc26",
+  "git_commit": "bf47a735ecfea4caed1b54343560a11a22eb456e",
+  "device": "cpu",
+  "benchmark_limit": null,
+  "reportable": true,
+  "english_val_loss_course_protocol": 4.269011355936527,
+  "loss": {
+    "ita_dev": {
+      "loss": 2.1865797422148963,
+      "bits_per_byte": 1.1490322502861332,
+      "sequences": 1221
+    },
+    "ita_test": null,
+    "eng_val": {
+      "loss": 4.269011344760656,
+      "bits_per_byte": 1.3058732905628176,
+      "sequences": 128
+    }
+  },
+  "itaeval": {
+    "hellaswag_ita_mp": {
+      "metric": "acc_norm",
+      "value": 0.3058155745867357,
+      "stderr": 0.004598103566842017,
+      "items": 10042
+    },
+    "arc_easy_ita_mp": {
+      "metric": "acc",
+      "value": 0.31691919191919193,
+      "stderr": 0.009547254611446178,
+      "items": 2376
+    },
+    "xcopa_it": {
+      "metric": "acc",
+      "value": 0.52,
+      "stderr": 0.022365160424231326,
+      "items": 500
+    },
+    "itacola_mp": {
+      "metric": "mcc",
+      "value": 0.007628179312707704,
+      "stderr": 0.03225097510524688,
+      "items": 975
+    }
+  },
+  "english_benchmarks": {
+    "hellaswag": {
+      "metric": "acc_norm",
+      "value": 0.2940649273053177,
+      "stderr": 0.004546901132945512,
+      "items": 10042
+    },
+    "arc_easy": {
+      "metric": "acc",
+      "value": 0.3404882154882155,
+      "stderr": 0.009723676813825778,
+      "items": 2376
+    },
+    "piqa": {
+      "metric": "acc",
+      "value": 0.5729053318824809,
+      "stderr": 0.01154114583275346,
+      "items": 1838
+    },
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "value": 0.2235494880546075,
+      "stderr": 0.012174896631202666,
+      "items": 1172
+    }
+  },
+  "fixed_prompts": "runs/eval/pilot_f/fixed_prompts.md"
+}
