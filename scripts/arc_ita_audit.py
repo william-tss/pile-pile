@@ -5,13 +5,14 @@ in Italian, which lowers recovery for both K and U items in question 2. This scr
 items (seed 1234) and writes a sheet with the English original and the Italian translation side by
 side; a person tags each item, then `summarize` counts the tags.
 
-Tags (one per item, column `tag`):
+Tags (one per item, column `tag`; full rules and examples in notes/arc_ita_audit/README.md):
   answerable         the Italian question makes sense and the gold answer is still the only right one
-  translation_error  the translation changed the meaning, or made the gold answer wrong or unrecognisable
-  ambiguous          in Italian more than one choice looks right, or none does
-Column `cognate` (yes / no): the Italian gold answer is nearly the same word as the English one
-(e.g. gravity -> gravità), so a model could match it through English without understanding Italian.
-Column `note` is optional.
+  translation_error  not answerable in Italian, while the English original is fine (the translation
+                     caused the problem)
+  ambiguous          not answerable in Italian, and the English original has the same problem
+Column `cognate` (yes / no): the key words of the Italian gold answer are recognisably the same as
+the English ones (e.g. gravity -> gravità), so a model could match them through English without
+understanding Italian. Column `note` is optional.
 
 Model answers are deliberately left out of the sheet, so the person tagging is not influenced by
 whether R0 or R1 answered the item correctly.
