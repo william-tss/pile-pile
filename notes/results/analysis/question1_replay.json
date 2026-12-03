@@ -1,0 +1,407 @@
+{
+  "inputs": {
+    "r0": {
+      "directory": "runs/eval/r0",
+      "checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898"
+    },
+    "r1": {
+      "directory": "runs/eval/r1",
+      "checkpoint_sha256": "efe65138ef54b45bd08f2324370c5074934201dcf10b17715cd144f8137ac0cb"
+    },
+    "r2": {
+      "directory": "runs/eval/r2",
+      "checkpoint_sha256": "1d64f0661a62d318ea57974539e245658f884c289cb72adb75851385a01b9478"
+    },
+    "t": {
+      "directory": "runs/eval/t",
+      "checkpoint_sha256": "79006da98e4fd3517f12360a3310321256a17796756c80a91cb5bd70dd3c2940"
+    },
+    "pilot_f": {
+      "directory": "runs/eval/pilot_f",
+      "checkpoint_sha256": "4edcc61a0a2426501619a5c0f9234b327c2d06b3defa361e2de712287286cc26"
+    },
+    "noise": {
+      "directory": "runs/eval/noise",
+      "checkpoint_sha256": "5702ad39e517c738e0cc97693c21bbfeaf16f17cab89bb68978cb39691f4de92"
+    }
+  },
+  "interval_note": "evaluation noise only (which windows or items were scored), not training noise",
+  "italian_gain": {
+    "r1": {
+      "mean_difference": 2.2994052909287164,
+      "se": 0.010424355778322836,
+      "ci95": [
+        2.278893526908765,
+        2.319545234760943
+      ],
+      "windows": 2441,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "r2": {
+      "mean_difference": 2.284785651619783,
+      "se": 0.010152218715279916,
+      "ci95": [
+        2.264928409896957,
+        2.304411258628126
+      ],
+      "windows": 2441,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "t": {
+      "mean_difference": 1.6551527535998396,
+      "se": 0.006990557334049557,
+      "ci95": [
+        1.6413191052818337,
+        1.6687188476608916
+      ],
+      "windows": 2441,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    }
+  },
+  "english_forgetting": {
+    "r1": {
+      "mean_difference": 1.6373857967555523,
+      "se": 0.022313649184728248,
+      "ci95": [
+        1.5938020798864847,
+        1.6805858968416454
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "r2": {
+      "mean_difference": 0.4923261199146509,
+      "se": 0.004779859596646727,
+      "ci95": [
+        0.4822658354502458,
+        0.5011110488726543
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "t": {
+      "mean_difference": 1.6034512370824814,
+      "se": 0.01996151252826607,
+      "ci95": [
+        1.56312986828745,
+        1.6415355981216722
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    }
+  },
+  "noise_floors": {
+    "italian": {
+      "r1": 0.05,
+      "r2": 0.05,
+      "t": 0.05
+    },
+    "english": {
+      "r1": 0.05,
+      "r2": 0.05,
+      "t": 0.05
+    }
+  },
+  "precondition_adaptation_works": true,
+  "forgetting_measurable": {
+    "F_r1": 1.6373857967555523,
+    "three_n_e": 0.15000000000000002,
+    "holds": true
+  },
+  "f": {
+    "value": 0.30067814249408137,
+    "ci95": [
+      0.29232508632708804,
+      0.31014253643886214
+    ],
+    "smallest_bootstrap_denominator": 1.554897256997915
+  },
+  "g": {
+    "value": 0.9936419910980423,
+    "ci95": [
+      0.9932135646092233,
+      0.9940815880014597
+    ],
+    "smallest_bootstrap_denominator": 2.2611698990847384
+  },
+  "ratios_note": null,
+  "english_r2_minus_r1": {
+    "mean_difference": -1.1450596768409014,
+    "se": 0.02193052439360536,
+    "ci95": [
+      -1.1861757748575497,
+      -1.1014624356153684
+    ],
+    "windows": 128,
+    "block": 10,
+    "resamples": 10000,
+    "seed": 1234,
+    "note": "evaluation noise only (block bootstrap over windows)",
+    "forgetting_saved": 1.1450596768409014
+  },
+  "d_e": {
+    "noise_minus_pilot_f": -0.033143963664770126,
+    "pilots": [
+      "pilot_f",
+      "noise"
+    ]
+  },
+  "forgetting_saved_beats_d_e": true,
+  "ood_forgetting": {
+    "r1 - r0": {
+      "difference": 0.3891654506025394,
+      "se": 0.0013516704760949214,
+      "ci95": [
+        0.38650156929625695,
+        0.39180518899981315
+      ],
+      "unweighted_mean_of_item_differences": 0.38959786509182687,
+      "items": 10042,
+      "clusters": 8407,
+      "note": "bootstrap over source clusters (key before '|')"
+    },
+    "r2 - r0": {
+      "difference": 0.11376927995751955,
+      "se": 0.0005665029929166876,
+      "ci95": [
+        0.11265169307893577,
+        0.11488483428525506
+      ],
+      "unweighted_mean_of_item_differences": 0.11520320026515256,
+      "items": 10042,
+      "clusters": 8407,
+      "note": "bootstrap over source clusters (key before '|')"
+    },
+    "t - r0": {
+      "difference": 0.34712861568996306,
+      "se": 0.0012339098135942677,
+      "ci95": [
+        0.34471712281256595,
+        0.3495279124408716
+      ],
+      "unweighted_mean_of_item_differences": 0.36478900405695136,
+      "items": 10042,
+      "clusters": 8407,
+      "note": "bootstrap over source clusters (key before '|')"
+    }
+  },
+  "ood_r1_minus_r2": {
+    "difference": 0.2753961706450198,
+    "se": 0.0010899193940503093,
+    "ci95": [
+      0.2732649682312858,
+      0.27751568250731923
+    ],
+    "unweighted_mean_of_item_differences": 0.2743946648266743,
+    "items": 10042,
+    "clusters": 8407,
+    "note": "bootstrap over source clusters (key before '|')"
+  },
+  "ood_condition": true,
+  "benchmarks": {
+    "hellaswag": {
+      "metric": "acc_norm",
+      "items": 10042,
+      "accuracy": {
+        "r0": 0.3903604859589723,
+        "r1": 0.2819159529974109,
+        "r2": 0.3057159928301135,
+        "t": 0.3239394542919737
+      },
+      "mcnemar": {
+        "r1 vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 1747,
+          "reference_wrong_other_right": 658,
+          "accuracy_difference": -0.10844453296156144,
+          "p_value": 4.934575507099271e-113,
+          "significant": true
+        },
+        "r2 vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 1169,
+          "reference_wrong_other_right": 319,
+          "accuracy_difference": -0.0846444931288588,
+          "p_value": 5.707813216053429e-114,
+          "significant": true
+        },
+        "r2 vs r1": {
+          "exploratory": true,
+          "reference_right_other_wrong": 731,
+          "reference_wrong_other_right": 970,
+          "accuracy_difference": 0.02380003983270265,
+          "p_value": 7.47682990938959e-09,
+          "significant": true
+        },
+        "t vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 1446,
+          "reference_wrong_other_right": 779,
+          "accuracy_difference": -0.0664210316669986,
+          "p_value": 6.176618797934706e-46,
+          "significant": true
+        }
+      }
+    },
+    "arc_easy": {
+      "metric": "acc",
+      "items": 2376,
+      "accuracy": {
+        "r0": 0.5837542087542088,
+        "r1": 0.32575757575757575,
+        "r2": 0.4675925925925926,
+        "t": 0.359006734006734
+      },
+      "mcnemar": {
+        "r1 vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 777,
+          "reference_wrong_other_right": 164,
+          "accuracy_difference": -0.257996632996633,
+          "p_value": 5.315508191747511e-96,
+          "significant": true
+        },
+        "r2 vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 421,
+          "reference_wrong_other_right": 145,
+          "accuracy_difference": -0.11616161616161616,
+          "p_value": 3.605817010907565e-32,
+          "significant": true
+        },
+        "r2 vs r1": {
+          "exploratory": true,
+          "reference_right_other_wrong": 190,
+          "reference_wrong_other_right": 527,
+          "accuracy_difference": 0.14183501683501684,
+          "p_value": 1.7112368188014785e-37,
+          "significant": true
+        },
+        "t vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 700,
+          "reference_wrong_other_right": 166,
+          "accuracy_difference": -0.22474747474747475,
+          "p_value": 1.1139636728987094e-78,
+          "significant": true
+        }
+      }
+    },
+    "hellaswag_ita_mp": {
+      "metric": "acc_norm",
+      "items": 10042,
+      "accuracy": {
+        "r0": 0.2927703644692292,
+        "r1": 0.31985660227046403,
+        "r2": 0.32085241983668594,
+        "t": 0.29336785500896234
+      },
+      "mcnemar": {
+        "r1 vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 1355,
+          "reference_wrong_other_right": 1627,
+          "accuracy_difference": 0.027086237801234814,
+          "p_value": 6.836292429814947e-07,
+          "significant": true
+        },
+        "r2 vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 1307,
+          "reference_wrong_other_right": 1589,
+          "accuracy_difference": 0.02808205536745668,
+          "p_value": 1.7358998233376806e-07,
+          "significant": true
+        },
+        "r2 vs r1": {
+          "exploratory": true,
+          "reference_right_other_wrong": 364,
+          "reference_wrong_other_right": 374,
+          "accuracy_difference": 0.0009958175662218682,
+          "p_value": 0.7404471948935307,
+          "significant": false
+        },
+        "t vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 1239,
+          "reference_wrong_other_right": 1245,
+          "accuracy_difference": 0.0005974905397331209,
+          "p_value": 0.9200917004640726,
+          "significant": false
+        }
+      }
+    },
+    "arc_easy_ita_mp": {
+      "metric": "acc",
+      "items": 2376,
+      "accuracy": {
+        "r0": 0.2706228956228956,
+        "r1": 0.3413299663299663,
+        "r2": 0.367003367003367,
+        "t": 0.30134680134680136
+      },
+      "mcnemar": {
+        "r1 vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 262,
+          "reference_wrong_other_right": 430,
+          "accuracy_difference": 0.0707070707070707,
+          "p_value": 1.7814988040105018e-10,
+          "significant": true
+        },
+        "r2 vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 243,
+          "reference_wrong_other_right": 472,
+          "accuracy_difference": 0.09638047138047139,
+          "p_value": 7.921143987168222e-18,
+          "significant": true
+        },
+        "r2 vs r1": {
+          "exploratory": true,
+          "reference_right_other_wrong": 144,
+          "reference_wrong_other_right": 205,
+          "accuracy_difference": 0.025673400673400674,
+          "p_value": 0.0012866246516507155,
+          "significant": true
+        },
+        "t vs r0": {
+          "exploratory": true,
+          "reference_right_other_wrong": 258,
+          "reference_wrong_other_right": 331,
+          "accuracy_difference": 0.030723905723905723,
+          "p_value": 0.002977994855682882,
+          "significant": true
+        }
+      }
+    }
+  },
+  "verdict": "confirmed",
+  "italian_tokens_diagnostic": {
+    "r2_final_italian_tokens": 899932160,
+    "r2_final_dev_loss": 1.957205630838871,
+    "r1_dev_loss_at_same_italian_tokens": 1.9985514503121375,
+    "r1_final_italian_tokens": 999915520,
+    "r1_final_dev_loss": 1.9446424134075642,
+    "r2_minus_r1_at_same_italian_tokens": -0.04134581947326654,
+    "note": "GPU bf16 training-log validation (128 dev windows); schedules differ at equal Italian tokens"
+  }
+}
