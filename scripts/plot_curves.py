@@ -6,8 +6,13 @@ two panels sharing the x axis (training tokens). Dashed vertical lines mark the 
 the start of the decay of each run's schedule. The underlying numbers are written next to the
 figure as CSV, as the course asks for plots.
 
+With --x ita_tokens the x axis is the number of Italian tokens seen instead (the proposal asks for
+both: R2 sees 10% fewer Italian tokens than R1 at every step). The schedule lines are then placed at
+the Italian share of each run's schedule; a run that saw no Italian tokens is refused.
+
 Example:
   .venv/bin/python scripts/plot_curves.py runs/r1 runs/r2 runs/t --out runs/analysis/curves
+  .venv/bin/python scripts/plot_curves.py runs/r1 runs/r2 runs/t --x ita_tokens --out runs/analysis/curves_ita
 """
 from __future__ import annotations
 
@@ -34,6 +39,8 @@ def main():
     p.add_argument("runs", nargs="+", type=Path)
     p.add_argument("--labels", nargs="+")
     p.add_argument("--out", type=Path, required=True, help="Output path without extension (.png, .csv)")
+    p.add_argument("--x", choices=["tokens", "ita_tokens"], default="tokens",
+                   help="x axis: all training tokens (default) or Italian tokens seen")
     args = p.parse_args()
     labels = args.labels or [r.name for r in args.runs]
     if len(labels) != len(args.runs):
@@ -43,19 +50,27 @@ def main():
     rows = []
     for label, run in zip(labels, args.runs):
         schedule, points = load(run)
-        tokens = [pt["tokens"] / 1e6 for pt in points]
+        if args.x == "ita_tokens" and not any(pt.get("ita_tokens") for pt in points):
+            p.error(f"{run} saw no Italian tokens; leave it out of an --x ita_tokens plot")
+        if any(args.x not in pt for pt in points):
+            p.error(f"{run}: some validation events have no {args.x} field")
+        tokens = [pt[args.x] / 1e6 for pt in points]
         line, = ita.plot(tokens, [pt["dev_ita_loss"] for pt in points], marker="o", markersize=3, label=label)
         eng.plot(tokens, [pt["val_eng_loss"] for pt in points], marker="o", markersize=3, color=line.get_color())
-        per_step = schedule["tokens_per_step"] / 1e6
-        for axis in (ita, eng):
-            axis.axvline(schedule["warmup_steps"] * per_step, color=line.get_color(), linestyle=":", linewidth=0.8)
-            axis.axvline(schedule["stage1_steps"] * per_step, color=line.get_color(), linestyle="--", linewidth=0.8)
+        share = 1.0 if args.x == "tokens" else schedule["ita_tokens"] / schedule["total_scheduled_tokens"]
+        per_step = schedule["tokens_per_step"] * share / 1e6
+        last_step = points[-1]["step"]
+        for axis in (ita, eng):  # only the schedule points the run actually reached
+            if last_step >= schedule["warmup_steps"]:
+                axis.axvline(schedule["warmup_steps"] * per_step, color=line.get_color(), linestyle=":", linewidth=0.8)
+            if last_step >= schedule["stage1_steps"]:
+                axis.axvline(schedule["stage1_steps"] * per_step, color=line.get_color(), linestyle="--", linewidth=0.8)
         rows += [{"run": label, "step": pt["step"], "tokens": pt["tokens"], "ita_tokens": pt.get("ita_tokens"),
                   "eng_tokens": pt.get("eng_tokens"), "dev_ita_loss": pt["dev_ita_loss"],
                   "val_eng_loss": pt["val_eng_loss"]} for pt in points]
     ita.set_ylabel("Italian dev loss (nats/token)")
     eng.set_ylabel("English validation loss (nats/token)")
-    eng.set_xlabel("training tokens (millions)")
+    eng.set_xlabel("training tokens (millions)" if args.x == "tokens" else "Italian tokens seen (millions)")
     ita.set_title("Italian gain and English forgetting during adaptation\n"
                   "(dotted: end of warmup, dashed: start of decay)", fontsize=10)
     ita.legend()
