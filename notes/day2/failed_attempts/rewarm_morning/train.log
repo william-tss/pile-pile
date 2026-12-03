@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/pile-pile/train_adapt.py", line 566, in <module>
+    main()
+  File "/workspace/pile-pile/train_adapt.py", line 321, in main
+    run(args)
+  File "/workspace/pile-pile/train_adapt.py", line 357, in run
+    schedule = schedule_for(args, mixer, sources)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pile-pile/train_adapt.py", line 222, in schedule_for
+    raise ValueError(f"{lang} source has {max(available, 0):,} tokens from token {start[lang]:,} but the "
+ValueError: eng source has 250,000,001 tokens from token 0 but the schedule needs 999,915,521; data is never repeated, so reduce --total-tokens, move --ita-start-token or prepare more data
