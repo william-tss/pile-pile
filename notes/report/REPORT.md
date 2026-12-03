@@ -1,8 +1,8 @@
 # Adapting the MiniPLE 50B model to Italian: replay, unlocking, and where the gain lives
 
 **DRAFT (2026-12-03).** Filled from `templates/REPORT.md`. Every number comes from a file named
-next to it, written by a command recorded in `notes/LEDGER.md`. Sections marked **TODO** wait for
-team work (only the Day 2 billing check). The blind-grading sources (`notes/blind_grading/`) are in
+next to it, written by a command recorded in `notes/LEDGER.md`. No section is
+left as TODO. The blind-grading sources (`notes/blind_grading/`) are in
 pull request #32, not yet merged; every other source is on `main`.
 
 Team: Matteo Panchetti, William Tossici, Caterina Vespa.
@@ -343,8 +343,14 @@ often repeats itself or drifts off topic.
 - **GPU:** 22.70 GPU-hours of billed instance time out of a 30 h cap (session 0: 1.30; Day 1: 10.35;
   Day 2: 11.05), including setup, pilots, one refused start, idle and copy time. Training runs:
   pilots 0.94 + 0.88 + 0.87 + 0.87 (Day 1) and 0.65 + 0.58 (Day 2 repeats), R1 5.89, R2 3.78, T 2.92,
-  re-warm 0.16, T pilots 0.44 + 0.44. The Day 2 credit used (4.65 $) exceeds 11.05 h × 0.242 $/h;
-  **TODO** reconcile with the Vast.ai billing page.
+  re-warm 0.16, T pilots 0.44 + 0.44.
+- **Money (ledger row `cost-reconcile`):** 7.64 $ of the 10 $ cap (10 $ deposited in two 5 $ top-ups;
+  2.36 $ left on 2026-12-03). The per-session credit drops recorded at the time add up to 7.63 $
+  (session 0 0.30, Day 1 2.68, Day 2 4.65), plus 0.01 $ charged after Day 2. At the listed GPU prices
+  the instance time costs 5.46 $ (1.30 h × 0.217 + 21.40 h × 0.242); the other 2.18 $ (session 0
+  0.02, Day 1 0.18, Day 2 1.98) is charges outside the listed hourly price (storage, bandwidth or
+  other), not broken down because the Vast.ai billing page was not itemised here. The GPU-hours
+  above come from the recorded rent and destroy times, not from the bill.
 - **Mac:** data preparation (Italian 14.7 min, replay 3.5 min), B's fit (76 min on MPS) and every
   final evaluation (about 2 h per model on CPU).
 - **Inherited:** 49,999,872,000 tokens of 50B pretraining; adapted models are not comparable with
