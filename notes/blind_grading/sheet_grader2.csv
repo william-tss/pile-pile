@@ -1,402 +1,401 @@
-item,prompt_id,lang,prompt,variant,seed,continuation,language,grammar,coherence,loop,note
-B1523,it01,it,La capitale d'Italia è,sampled,3," una città ricca di storia, con una ricca storia e una grande cultura. Una delle principali attrazioni della citt",,,,,
-B3795,it01,it,La capitale d'Italia è,sampled,2, stata scelta dall'Unesco come patrimonio dell'umanità nel 1984. Da allora la capitale ha visto un,,,,,
-B9468,it01,it,La capitale d'Italia è,sampled,1, una città ricca di storia e di cultura. I suoi monumenti più famosi sono la Cattedrale di San Pietro in F,,,,,
-B5393,it01,it,La capitale d'Italia è,sampled,1," una delle città più importanti d'Italia, è una delle città più importanti d'Europa e ha una",,,,,
-B4033,it01,it,La capitale d'Italia è,sampled,3," una città ricca di storia, fascino e bellezza. A pochi chilometri dal centro cittadino si trovano le principal",,,,,
-B8081,it01,it,La capitale d'Italia è,sampled,2," stato costretto a fare una delle prime posizioni di piazzamento, il campo dell'italiano europeo, dell'It",,,,,
-B4402,it01,it,La capitale d'Italia è,sampled,2," il sotto d'un 3. A. V. e d'Italia. La capitale d'Italia e la sopra, e la sopra e",,,,,
-B4973,it01,it,La capitale d'Italia è,sampled,1, stata costituita da una fondazione di sviluppo industriale che ha attualmente rimanendo in atto da 500mila azi,,,,,
-B4662,it01,it,La capitale d'Italia è,sampled,2," la città di Venezia. Con il suo centro storico, il suo mare, la sua storia e il suo patrimonio",,,,,
-B2606,it01,it,La capitale d'Italia è,greedy,0," stata sviluppata dalla prima edizione della Fondazione Città di Roma, che ha sviluppato il capoluogo",,,,,
-B1998,it01,it,La capitale d'Italia è,greedy,0," una città che si trova nel cuore della Lombardia, in una zona che si estende per circa 1.000 chil",,,,,
-B2227,it01,it,La capitale d'Italia è,sampled,1, la coursi e la coursi d'Italia e la coursi d'Italia. La coursi d'Italia e la coursi d'Italia,,,,,
-B5741,it01,it,La capitale d'Italia è,greedy,0, la sistema della sistema della sistema della sistema della sistema della sistema della sistema della sistema d,,,,,
-B3022,it01,it,La capitale d'Italia è,greedy,0," una città che si trova nella regione Lazio, in provincia di Roma. La capitale d'Italia è una città",,,,,
-B3934,it01,it,La capitale d'Italia è,sampled,3," stata fondata nel 1967 e il suo primo capitale è stata fondata nel 1998.
-Molto importante per il fut",,,,,
-B3422,it01,it,La capitale d'Italia è,sampled,3," la Parma, a 19th-century fashion line, is renowned for its distinctive silhouettes and striking design elements. The brand’s silhouette, characterized by a flowing, V-shaped silhouette with a rectangular",,,,,
-B4853,it02,it,Mi piace la pizza,greedy,0,", la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace",,,,,
-B8222,it02,it,Mi piace la pizza,sampled,1,", non voglio altro. Spagnola e anche la bella del sito che vorrebbe due uomini, e vorrei uscire prim",,,,,
-B9387,it02,it,Mi piace la pizza,sampled,1,", a classic dish in Italy, is celebrated for its rich, velvety texture and sweet, crisp exterior. This recipe offers a convenient and flavorful option for preparing a variety of pizzas, whether you",,,,,
-B3983,it02,it,Mi piace la pizza,greedy,0,", la pizza è una cosa che mi piace molto, ma non mi piace la pizza. La pizza è una cosa che mi piace molto, ma",,,,,
+﻿item,prompt_id,lang,prompt,variant,seed,continuation,language,grammar,coherence,loop,note
+B1523,it01,it,La capitale d'Italia è,sampled,3," una città ricca di storia, con una ricca storia e una grande cultura. Una delle principali attrazioni della citt",yes,yes,3,no,
+B3795,it01,it,La capitale d'Italia è,sampled,2,stata scelta dall'Unesco come patrimonio dell'umanità nel 1984. Da allora la capitale ha visto un,yes,yes,3,no,
+B9468,it01,it,La capitale d'Italia è,sampled,1, una città ricca di storia e di cultura. I suoi monumenti più famosi sono la Cattedrale di San Pietro in F,yes,yes,3,no,
+B5393,it01,it,La capitale d'Italia è,sampled,1," una delle città più importanti d'Italia, è una delle città più importanti d'Europa e ha una",yes,yes,3,no,
+B4033,it01,it,La capitale d'Italia è,sampled,3," una città ricca di storia, fascino e bellezza. A pochi chilometri dal centro cittadino si trovano le principal",yes,yes,3,no,
+B8081,it01,it,La capitale d'Italia è,sampled,2," stato costretto a fare una delle prime posizioni di piazzamento, il campo dell'italiano europeo, dell'It",yes,no,1,no,
+B4402,it01,it,La capitale d'Italia è,sampled,2,"il sotto d'un 3. A. V. e d'Italia. La capitale d'Italia e la sopra, e la sopra e",yes,no,1,no,
+B4973,it01,it,La capitale d'Italia è,sampled,1,stata costituita da una fondazione di sviluppo industriale che ha attualmente rimanendo in atto da 500mila azi,yes,no,2,no,
+B4662,it01,it,La capitale d'Italia è,sampled,2," la città di Venezia. Con il suo centro storico, il suo mare, la sua storia e il suo patrimonio",yes,yes,3,no,
+B2606,it01,it,La capitale d'Italia è,greedy,0," stata sviluppata dalla prima edizione della Fondazione Città di Roma, che ha sviluppato il capoluogo",yes,yes,3,no,
+B1998,it01,it,La capitale d'Italia è,greedy,0,"una città che si trova nel cuore della Lombardia, in una zona che si estende per circa 1.000 chil",yes,yes,2,no,
+B2227,it01,it,La capitale d'Italia è,sampled,1, la coursi e la coursi d'Italia e la coursi d'Italia. La coursi d'Italia e la coursi d'Italia,no,no,1,yes,
+B5741,it01,it,La capitale d'Italia è,greedy,0, la sistema della sistema della sistema della sistema della sistema della sistema della sistema della sistema d,yes,yes,2,no,
+B3022,it01,it,La capitale d'Italia è,greedy,0," una città che si trova nella regione Lazio, in provincia di Roma. La capitale d'Italia è una città",yes,yes,3,no,
+B3934,it01,it,La capitale d'Italia è,sampled,3,"stata fondata nel 1967 e il suo primo capitale è stata fondata nel 1998.
+Molto importante per il fut",yes,no,2,no,
+B3422,it01,it,La capitale d'Italia è,sampled,3,"la Parma, a 19th-century fashion line, is renowned for its distinctive silhouettes and striking design elements. The brand’s silhouette, characterized by a flowing, V-shaped silhouette with a rectangular",no,no,1,no,
+B4853,it02,it,Mi piace la pizza,greedy,0,", la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, la piace",yes,no,1,yes,
+B8222,it02,it,Mi piace la pizza,sampled,1,", non voglio altro. Spagnola e anche la bella del sito che vorrebbe due uomini, e vorrei uscire prim",yes,yes,1,no,
+B9387,it02,it,Mi piace la pizza,sampled,1,", a classic dish in Italy, is celebrated for its rich, velvety texture and sweet, crisp exterior. This recipe offers a convenient and flavorful option for preparing a variety of pizzas, whether you",no,no,2,no,
+B3983,it02,it,Mi piace la pizza,greedy,0,", la pizza è una cosa che mi piace molto, ma non mi piace la pizza. La pizza è una cosa che mi piace molto, ma",yes,yes,2,no,
 B5142,it02,it,Mi piace la pizza,sampled,2," e la pasta
 Mi piace la pizza e la pasta
 Mi piace la pizza e la pasta
-E' una delle mie passioni e amo la pasta.",,,,,
-B3298,it02,it,Mi piace la pizza,sampled,3,", la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte",,,,,
-B5636,it02,it,Mi piace la pizza,greedy,0,", ma non la pizza. La pizza è una cosa che non si può fare. La pizza è una cosa che non si può fare.",,,,,
+E' una delle mie passioni e amo la pasta.",yes,yes,1,yes,
+B3298,it02,it,Mi piace la pizza,sampled,3,", la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte, la carte",yes,yes,1,yes,
+B5636,it02,it,Mi piace la pizza,greedy,0,", ma non la pizza. La pizza è una cosa che non si può fare. La pizza è una cosa che non si può fare.",yes,yes,2,no,
 B1064,it02,it,Mi piace la pizza,sampled,2,"
-The piace, or piace, is a type of pizza that originated in the Italian city of Piedmont. The piace was a type of pizza that was made from a dough made",,,,,
-B8187,it02,it,Mi piace la pizza,sampled,1,? Vorrei avere la pizza? Vi è mai tanto a prendere la pizza? Vorrei una pizza? Ma la pizza è anche un,,,,,
-B6137,it02,it,Mi piace la pizza,sampled,3,", la pizza è la mia passione. Amo i sapori della cucina italiana e la pizza è un’esperienza indimenticabile",,,,,
+The piace, or piace, is a type of pizza that originated in the Italian city of Piedmont. The piace was a type of pizza that was made from a dough made",no,no,2,no,
+B8187,it02,it,Mi piace la pizza,sampled,1,? Vorrei avere la pizza? Vi è mai tanto a prendere la pizza? Vorrei una pizza? Ma la pizza è anche un,yes,no,1,no,
+B6137,it02,it,Mi piace la pizza,sampled,3,", la pizza è la mia passione. Amo i sapori della cucina italiana e la pizza è un’esperienza indimenticabile",yes,yes,3,no,
 B3713,it02,it,Mi piace la pizza,greedy,0,"? Ecco la ricetta per il pomodoro.
-Il pomodoro è una pianta di pomodoro, pomodoro e basilico che si prepar",,,,,
-B9190,it02,it,Mi piace la pizza,sampled,3,", ma non il riso. Ci siamo incontrati una settimana fa a Milano per la prima volta, sul treno. E",,,,,
-B2229,it02,it,Mi piace la pizza,sampled,2,", ma la pizza non è l’ideale. La pizza è un’ideale per chi non si ferma, ma non ci è un’ideale per",,,,,
-B5640,it02,it,Mi piace la pizza,sampled,3,"? È una pasticcera una serie di aziende che hanno attivato una cultura dei proprietari, ma anche una",,,,,
-B2954,it02,it,Mi piace la pizza,sampled,2," e il vino, ma con qualche limone in più. Ho iniziato a fare la pizza a 4 anni, quando ero piccolo,",,,,,
-B7606,it02,it,Mi piace la pizza,sampled,1,", la pasta, il riso e il pane. Ho sempre mangiato e bevuto pane e pasta, ma oggi ho scoperto che è molto",,,,,
-B8507,it03,it,Il sistema sanitario italiano,greedy,0, è uno dei principali problemi di salute e sanitario che si trovano nel Paese. Il sistema sanitario italiano è uno de,,,,,
-B6821,it03,it,Il sistema sanitario italiano,greedy,0,", la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema",,,,,
-B3014,it03,it,Il sistema sanitario italiano,sampled,2, ha rivoluzionato il modo di fare sanità. Si tratta di un cambiamento che ha permesso di poter intervenire in modo pi,,,,,
-B2001,it03,it,Il sistema sanitario italiano,greedy,0, è in crisi. La situazione è drammatica. Il 20% della popolazione è in condizioni di povertà assolut,,,,,
-B9419,it03,it,Il sistema sanitario italiano,sampled,1," è una delle più colpite dal Covid, anche se ci sono anche altri Paesi che stanno cercando di contrastarlo",,,,,
-B2416,it03,it,Il sistema sanitario italiano,sampled,1," è stata prodotta dalla Commissione Europea, secondo l’International Committee for the Rights of the Child (CRIPC), osservata da Giusep",,,,,
+Il pomodoro è una pianta di pomodoro, pomodoro e basilico che si prepar",yes,yes,2,no,
+B9190,it02,it,Mi piace la pizza,sampled,3,", ma non il riso. Ci siamo incontrati una settimana fa a Milano per la prima volta, sul treno. E",yes,yes,2,no,
+B2229,it02,it,Mi piace la pizza,sampled,2,", ma la pizza non è l’ideale. La pizza è un’ideale per chi non si ferma, ma non ci è un’ideale per",yes,yes,2,no,
+B5640,it02,it,Mi piace la pizza,sampled,3,"? È una pasticcera una serie di aziende che hanno attivato una cultura dei proprietari, ma anche una",yes,no,2,no,
+B2954,it02,it,Mi piace la pizza,sampled,2,"e il vino, ma con qualche limone in più. Ho iniziato a fare la pizza a 4 anni, quando ero piccolo,",yes,yes,2,no,
+B7606,it02,it,Mi piace la pizza,sampled,1,", la pasta, il riso e il pane. Ho sempre mangiato e bevuto pane e pasta, ma oggi ho scoperto che è molto",yes,yes,1,no,
+B8507,it03,it,Il sistema sanitario italiano,greedy,0, è uno dei principali problemi di salute e sanitario che si trovano nel Paese. Il sistema sanitario italiano è uno de,yes,yes,2,no,
+B6821,it03,it,Il sistema sanitario italiano,greedy,0,", la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema sanitario de la sistema",no,no,1,yes,
+B3014,it03,it,Il sistema sanitario italiano,sampled,2, ha rivoluzionato il modo di fare sanità. Si tratta di un cambiamento che ha permesso di poter intervenire in modo pi,yes,yes,3,no,
+B2001,it03,it,Il sistema sanitario italiano,greedy,0,è in crisi. La situazione è drammatica. Il 20% della popolazione è in condizioni di povertà assolut,yes,yes,3,no,
+B9419,it03,it,Il sistema sanitario italiano,sampled,1," è una delle più colpite dal Covid, anche se ci sono anche altri Paesi che stanno cercando di contrastarlo",yes,yes,2,no,
+B2416,it03,it,Il sistema sanitario italiano,sampled,1," è stata prodotta dalla Commissione Europea, secondo l’International Committee for the Rights of the Child (CRIPC), osservata da Giusep",yes,no,2,no,
 B7986,it03,it,Il sistema sanitario italiano,sampled,1,", os mesi de la sistema sanitario. Il sistema sanitario es carne ao sua sistema sanitario.
-The world of gambling is filled with the various",,,,,
-B6751,it03,it,Il sistema sanitario italiano,sampled,3," è stata sottoposta ad una speranza di riunire i numeri di persone a quota 1.5 mila, però",,,,,
-B3876,it03,it,Il sistema sanitario italiano,sampled,2,", sotto la guida dell’assessore alla Sanità della Regione Lombardia, si è dotato di una rete di strutt",,,,,
-B1893,it03,it,Il sistema sanitario italiano,sampled,3,", va tener a su casi para obtener una casa de la classe de la Pesquisa Cérémina. Aperta de la cas",,,,,
-B5890,it03,it,Il sistema sanitario italiano,greedy,0," è in una fase di profonda trasformazione, con una nuova visione della sanità che si basa sulla centralità della persona",,,,,
-B6051,it03,it,Il sistema sanitario italiano,sampled,3," è costantemente in evoluzione e l’innovazione è una delle caratteristiche della nostra società, e la nostra sanit",,,,,
-B7345,it03,it,Il sistema sanitario italiano,sampled,1, è in grado di offrire una vasta gamma di servizi sanitari per la salute e la prevenzione dei mali. Questo include il,,,,,
-B9407,it03,it,Il sistema sanitario italiano,sampled,2," ha uno spessore di molti problemi di salute e l’attività di sostegno in questi anni, ma si è svolta in",,,,,
+The world of gambling is filled with the various",no,no,1,no,
+B6751,it03,it,Il sistema sanitario italiano,sampled,3,"è stata sottoposta ad una speranza di riunire i numeri di persone a quota 1.5 mila, però",yes,no,2,no,
+B3876,it03,it,Il sistema sanitario italiano,sampled,2,", sotto la guida dell’assessore alla Sanità della Regione Lombardia, si è dotato di una rete di strutt",yes,yes,3,no,
+B1893,it03,it,Il sistema sanitario italiano,sampled,3,", va tener a su casi para obtener una casa de la classe de la Pesquisa Cérémina. Aperta de la cas",no,no,1,no,
+B5890,it03,it,Il sistema sanitario italiano,greedy,0," è in una fase di profonda trasformazione, con una nuova visione della sanità che si basa sulla centralità della persona",yes,yes,3,no,
+B6051,it03,it,Il sistema sanitario italiano,sampled,3," è costantemente in evoluzione e l’innovazione è una delle caratteristiche della nostra società, e la nostra sanit",yes,yes,3,no,
+B7345,it03,it,Il sistema sanitario italiano,sampled,1, è in grado di offrire una vasta gamma di servizi sanitari per la salute e la prevenzione dei mali. Questo include il,yes,yes,3,no,
+B9407,it03,it,Il sistema sanitario italiano,sampled,2," ha uno spessore di molti problemi di salute e l’attività di sostegno in questi anni, ma si è svolta in",yes,yes,2,no,
 B6186,it03,it,Il sistema sanitario italiano,sampled,2,"
-The Sistema sanitario is a germicidal system that is used in commercial kitchens to kill germs in the food, thereby preventing the growth of harmful bacteria. It is a product that has been",,,,,
-B1498,it03,it,Il sistema sanitario italiano,sampled,3," è in crisi, l’incapacità di garantire i servizi sanitari è una vera e propria emergenza. In un momento in c",,,,,
+The Sistema sanitario is a germicidal system that is used in commercial kitchens to kill germs in the food, thereby preventing the growth of harmful bacteria. It is a product that has been",no,no,2,no,
+B1498,it03,it,Il sistema sanitario italiano,sampled,3," è in crisi, l’incapacità di garantire i servizi sanitari è una vera e propria emergenza. In un momento in c",yes,yes,3,no,
 B1924,it04,it,Ieri sera siamo andati al ristorante e,sampled,2," ci siamo trovati davvero bene, sia per il cibo che per la qualità dei vini.
-Non è stato facile",,,,,
-B7803,it04,it,Ieri sera siamo andati al ristorante e,sampled,1," siamo andati a mangiare, ma non sono andati a cena. L’azienda che gestisce la cena, la vendita, il m",,,,,
-B9390,it04,it,Ieri sera siamo andati al ristorante e,sampled,1," abbiamo visto una bella porzione di panino di spaghetti con alcune verdure. C'era la pasta, il risotto, le pat",,,,,
+Non è stato facile",yes,yes,3,no,
+B7803,it04,it,Ieri sera siamo andati al ristorante e,sampled,1," siamo andati a mangiare, ma non sono andati a cena. L’azienda che gestisce la cena, la vendita, il m",yes,no,2,no,
+B9390,it04,it,Ieri sera siamo andati al ristorante e,sampled,1," abbiamo visto una bella porzione di panino di spaghetti con alcune verdure. C'era la pasta, il risotto, le pat",yes,yes,3,no,
 B3729,it04,it,Ieri sera siamo andati al ristorante e,greedy,0," siamo
-The following is a list of the most common names used in the Philippines. The names are arranged alphabetically by first name and last name. The names are arranged in the order of",,,,,
+The following is a list of the most common names used in the Philippines. The names are arranged alphabetically by first name and last name. The names are arranged in the order of",no,no,1,no,
 B4931,it04,it,Ieri sera siamo andati al ristorante e,sampled,1," siamo al tigre
 by Giuseppe Sartori
-A special volume of the Liber dei Patriae, in which Ieri sera siamo",,,,,
-B8909,it04,it,Ieri sera siamo andati al ristorante e,sampled,3, abbiamo mangiato una deliziosa ciambella alla ricotta e pere. Una volta con la cucina è andato in onda,,,,,
-B8503,it04,it,Ieri sera siamo andati al ristorante e,greedy,0, siamo andati al ristorante di una cucina di cui il nostro abitato ha una certa età. Il nostro abitato è,,,,,
-B4463,it04,it,Ieri sera siamo andati al ristorante e,sampled,3," siamo sobre la amor de elle y elle
-The relationship between the structure of the 1st and 2nd form letters and the meanings of words in English is a",,,,,
-B4008,it04,it,Ieri sera siamo andati al ristorante e,sampled,1, abbiamo avuto una bella serata di gusto. Abbiamo mangiato una bella sorpresa e siamo stati accolti,,,,,
-B8399,it04,it,Ieri sera siamo andati al ristorante e,sampled,3," abbiamo preso una colazione da 30€, ottima, però la cena è stata piuttosto lunga e non ab",,,,,
-B2824,it04,it,Ieri sera siamo andati al ristorante e,greedy,0," abbiamo mangiato una pizza con una salsa di pomodoro e cipolla. E’ stata una bella esperienza, sopratt",,,,,
-B7264,it04,it,Ieri sera siamo andati al ristorante e,sampled,2, ci è stato dato una buona sorpresa. La mia sorpresa è stata che è stato accolto da una bell,,,,,
+A special volume of the Liber dei Patriae, in which Ieri sera siamo",no,no,1,no,
+B8909,it04,it,Ieri sera siamo andati al ristorante e,sampled,3, abbiamo mangiato una deliziosa ciambella alla ricotta e pere. Una volta con la cucina è andato in onda,yes,yes,3,no,
+B8503,it04,it,Ieri sera siamo andati al ristorante e,greedy,0, siamo andati al ristorante di una cucina di cui il nostro abitato ha una certa età. Il nostro abitato è,yes,no,2,no,
+B4463,it04,it,Ieri sera siamo andati al ristorante e,sampled,3,"siamo sobre la amor de elle y elle
+The relationship between the structure of the 1st and 2nd form letters and the meanings of words in English is a",no,no,1,no,
+B4008,it04,it,Ieri sera siamo andati al ristorante e,sampled,1, abbiamo avuto una bella serata di gusto. Abbiamo mangiato una bella sorpresa e siamo stati accolti,yes,yes,3,no,
+B8399,it04,it,Ieri sera siamo andati al ristorante e,sampled,3,"abbiamo preso una colazione da 30€, ottima, però la cena è stata piuttosto lunga e non ab",yes,yes,3,no,
+B2824,it04,it,Ieri sera siamo andati al ristorante e,greedy,0," abbiamo mangiato una pizza con una salsa di pomodoro e cipolla. E’ stata una bella esperienza, sopratt",yes,yes,3,no,
+B7264,it04,it,Ieri sera siamo andati al ristorante e,sampled,2, ci è stato dato una buona sorpresa. La mia sorpresa è stata che è stato accolto da una bell,yes,no,2,no,
 B4067,it04,it,Ieri sera siamo andati al ristorante e,sampled,2," domenica sarà uno spettacolo di fotografia di una storia vera, una vera e propria libertà.
-Ieri ser",,,,,
-B7609,it04,it,Ieri sera siamo andati al ristorante e,greedy,0," abbiamo mangiato una pizza con la mozzarella di bufala. La pizza è buona, ma non è buona. La mozzarella è buona, ma",,,,,
+Ieri ser",yes,yes,2,no,
+B7609,it04,it,Ieri sera siamo andati al ristorante e,greedy,0," abbiamo mangiato una pizza con la mozzarella di bufala. La pizza è buona, ma non è buona. La mozzarella è buona, ma",yes,yes,2,no,
 B7804,it04,it,Ieri sera siamo andati al ristorante e,sampled,3," siamo andati a lavorare in gioia per il compleanno di Francesco Berardi.
-“A uno dei più importanti di Fr",,,,,
+“A uno dei più importanti di Fr",yes,no,2,no,
 B7033,it04,it,Ieri sera siamo andati al ristorante e,sampled,2," a cura
 Ieri sera siamo andati al ristorante e a cura
-The study of the relationship between the mental state of the child and the mental state of",,,,,
-B3910,it05,it,Ricetta della pasta alla carbonara: per prima cosa,greedy,0,", per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima",,,,,
-B8976,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,1," mettiamo l'uovo in una ciotola, aggiungiamo il burro, il sale e la farina, poi uniamo ",,,,,
-B2448,it05,it,Ricetta della pasta alla carbonara: per prima cosa,greedy,0, mettete a bagno i pomodori tagliati a pezzi in acqua fredda e salata. Scolateli e metteteli in una,,,,,
+The study of the relationship between the mental state of the child and the mental state of",no,no,1,no,
+B3910,it05,it,Ricetta della pasta alla carbonara: per prima cosa,greedy,0,", per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima cosa, per prima",yes,yes,1,yes,
+B8976,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,1," mettiamo l'uovo in una ciotola, aggiungiamo il burro, il sale e la farina, poi uniamo ",yes,yes,3,no,
+B2448,it05,it,Ricetta della pasta alla carbonara: per prima cosa,greedy,0, mettete a bagno i pomodori tagliati a pezzi in acqua fredda e salata. Scolateli e metteteli in una,yes,yes,3,no,
 B5637,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,2,"
 Ricetta della pasta alla carbonara: per prima cosa, il il marcatto
-Ricetta della pasta alla carbonara: per prim",,,,,
-B2370,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,3,", ho pensato di fare una pasta sana sulle spalle e mi sono scopata sulle spalle, le sue sono moltissime e del",,,,,
-B1092,it05,it,Ricetta della pasta alla carbonara: per prima cosa,greedy,0,", in una padella antiaderente, versate un po’ d’olio e fate soffriggere la cipolla tritata finemente. Unite",,,,,
+Ricetta della pasta alla carbonara: per prim",yes,yes,1,no,
+B2370,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,3,", ho pensato di fare una pasta sana sulle spalle e mi sono scopata sulle spalle, le sue sono moltissime e del",yes,no,1,no,
+B1092,it05,it,Ricetta della pasta alla carbonara: per prima cosa,greedy,0,", in una padella antiaderente, versate un po’ d’olio e fate soffriggere la cipolla tritata finemente. Unite",yes,yes,3,no,
 B5188,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,1,", il blog è una prova di ricetta con una pasta al carbonara.
-La pasta al carbonara è una pasta al carbonara con una forma,",,,,,
+La pasta al carbonara è una pasta al carbonara con una forma,",yes,yes,1,no,
 B9280,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,3,", per quattro
-The carbonara is a simple, dish that is quite similar to the pasta dish. It is made by mixing together pasta with tomato sauce, mozzarella and Parmesan cheese. The",,,,,
+The carbonara is a simple, dish that is quite similar to the pasta dish. It is made by mixing together pasta with tomato sauce, mozzarella and Parmesan cheese. The",no,no,2,no,
 B3970,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,1,", per per ricetta
-The story of the carbonara is the story of the Cottasella, and the story of the carbonara. They are the two most important dishes of the cuisine",,,,,
-B3024,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,1,", prendete una ciotola capiente e riempitela con la farina. Fate una fettina con l'impasto, quindi",,,,,
-B2329,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,2," tagliare a pezzetti la mozzarella e metterla a bagno nell’acqua per 1 ora.
-Pulire e tritare i piselli",,,,,
-B6952,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,3,", basta unire il latte e il succo di limone, aggiungere il succo di limone e mescolare il tutto.",,,,,
-B9076,it05,it,Ricetta della pasta alla carbonara: per prima cosa,greedy,0,", il cibo è una pasta di pasta al carbonara, una pasta di pasta al carbonara, una pasta di pasta al carbonara, una pasta di pasta",,,,,
+The story of the carbonara is the story of the Cottasella, and the story of the carbonara. They are the two most important dishes of the cuisine",no,no,2,no,
+B3024,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,1,", prendete una ciotola capiente e riempitela con la farina. Fate una fettina con l'impasto, quindi",yes,yes,3,no,
+B2329,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,2,"tagliare a pezzetti la mozzarella e metterla a bagno nell’acqua per 1 ora.
+Pulire e tritare i piselli",yes,yes,3,no,
+B6952,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,3,", basta unire il latte e il succo di limone, aggiungere il succo di limone e mescolare il tutto.",yes,yes,3,no,
+B9076,it05,it,Ricetta della pasta alla carbonara: per prima cosa,greedy,0,", il cibo è una pasta di pasta al carbonara, una pasta di pasta al carbonara, una pasta di pasta al carbonara, una pasta di pasta",yes,yes,1,yes,
 B6691,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,2,"
 La pasta alla carbonara è una pasta di pasta al carbonara che si prepara con la pasta fresca e la pasta frolla.
-Ci sono molti tip",,,,,
-B9595,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,2, tagliamo la pasta a fette e la mettiamo a cuocere nel brodo caldo. Quindi mettiamo la pasta in una c,,,,,
-B3522,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,3," mettete a bollire l'acqua con lo zucchero e il sale. Quando l'acqua bolle, aggiungete la farina",,,,,
-B3301,it06,it,Il fiume più lungo d'Italia è,sampled,1," il Po, che passa dal Passo di Sile a quello di Pozzallo e sale fino a raggiungere la costa del Salento",,,,,
-B7690,it06,it,Il fiume più lungo d'Italia è,sampled,1," il fiume più lungo d'Europa, con 231 metri di lunghezza e 277 di larghezza. La su",,,,,
-B7179,it06,it,Il fiume più lungo d'Italia è,sampled,2," una pianta che si fanno anche a poco a buio. Ma non è più che una pianta di grano, ma una p",,,,,
-B8165,it06,it,Il fiume più lungo d'Italia è,greedy,0," il fiume Po, che si estende per 1.000 chilometri tra le province di Parma e Piacenza. Il fiume è un",,,,,
-B8681,it06,it,Il fiume più lungo d'Italia è,sampled,2," quello che arriva fino ai confini con la Francia, dal 1983 e da allora ha subito una notevole diminuzione. Il suo",,,,,
-B1814,it06,it,Il fiume più lungo d'Italia è,sampled,3," il Mare di Taranto. Situato nel centro di Taranto, è una città intorno ai luoghi della cit",,,,,
+Ci sono molti tip",yes,yes,2,no,
+B9595,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,2, tagliamo la pasta a fette e la mettiamo a cuocere nel brodo caldo. Quindi mettiamo la pasta in una c,yes,yes,3,no,
+B3522,it05,it,Ricetta della pasta alla carbonara: per prima cosa,sampled,3," mettete a bollire l'acqua con lo zucchero e il sale. Quando l'acqua bolle, aggiungete la farina",yes,yes,3,no,
+B3301,it06,it,Il fiume più lungo d'Italia è,sampled,1," il Po, che passa dal Passo di Sile a quello di Pozzallo e sale fino a raggiungere la costa del Salento",yes,yes,3,no,
+B7690,it06,it,Il fiume più lungo d'Italia è,sampled,1,"il fiume più lungo d'Europa, con 231 metri di lunghezza e 277 di larghezza. La su",yes,yes,3,no,
+B7179,it06,it,Il fiume più lungo d'Italia è,sampled,2," una pianta che si fanno anche a poco a buio. Ma non è più che una pianta di grano, ma una p",yes,no,1,no,
+B8165,it06,it,Il fiume più lungo d'Italia è,greedy,0,"il fiume Po, che si estende per 1.000 chilometri tra le province di Parma e Piacenza. Il fiume è un",yes,yes,3,no,
+B8681,it06,it,Il fiume più lungo d'Italia è,sampled,2,"quello che arriva fino ai confini con la Francia, dal 1983 e da allora ha subito una notevole diminuzione. Il suo",yes,yes,3,no,
+B1814,it06,it,Il fiume più lungo d'Italia è,sampled,3," il Mare di Taranto. Situato nel centro di Taranto, è una città intorno ai luoghi della cit",yes,yes,1,no,
 B5667,it06,it,Il fiume più lungo d'Italia è,sampled,1," il saverà ciò d'Italia il fa il segna d'Italia
-The aim of this thesis is to study the role of a single component",,,,,
-B8172,it06,it,Il fiume più lungo d'Italia è,greedy,0," il fiore, la fiore d'Italia e la fiore d'Italia e la fiore d'Italia e la fiore d'It",,,,,
-B3208,it06,it,Il fiume più lungo d'Italia è,sampled,3," il Tirreno, che, con le sue 5.495 chilometri di lunghezza, ha una superficie di circa 1.",,,,,
-B2425,it06,it,Il fiume più lungo d'Italia è,sampled,3, il fiume più lungo d'Europa. Il fiume più lungo d'Italia è il fiume più lun,,,,,
-B9808,it06,it,Il fiume più lungo d'Italia è,sampled,3," il cognità di l'officiale di Enfermeri di Deltares e di Liberati
+The aim of this thesis is to study the role of a single component",no,no,1,no,
+B8172,it06,it,Il fiume più lungo d'Italia è,greedy,0," il fiore, la fiore d'Italia e la fiore d'Italia e la fiore d'Italia e la fiore d'It",yes,no,1,yes,
+B3208,it06,it,Il fiume più lungo d'Italia è,sampled,3,"il Tirreno, che, con le sue 5.495 chilometri di lunghezza, ha una superficie di circa 1.",yes,yes,2,no,
+B2425,it06,it,Il fiume più lungo d'Italia è,sampled,3, il fiume più lungo d'Europa. Il fiume più lungo d'Italia è il fiume più lun,yes,yes,2,no,
+B9808,it06,it,Il fiume più lungo d'Italia è,sampled,3,"il cognità di l'officiale di Enfermeri di Deltares e di Liberati
 1. What is the name of the artist?
-2.",,,,,
-B9046,it06,it,Il fiume più lungo d'Italia è,sampled,1," il mare d'Italia, che è il fiume più lungo d'Italia. Si tratta di una giovane gi",,,,,
-B2175,it06,it,Il fiume più lungo d'Italia è,greedy,0," il fiume Po, che si estende per 1.500 chilometri quadrati. Il fiume Po è il più lungo",,,,,
-B4636,it06,it,Il fiume più lungo d'Italia è,sampled,2," quello delle Isole Eolie, che si estende tra le province di Agrigento e Siracusa, con il suo promontorio che si",,,,,
-B4841,it06,it,Il fiume più lungo d'Italia è,greedy,0," il fiume di San Giorgio, che è il più grande di questa regione. La regione è il più grande",,,,,
-B4229,it06,it,Il fiume più lungo d'Italia è,sampled,2," la materia, sei sono per sono, più mondo, più della cara, più di cura, più di cara",,,,,
+2.",no,no,1,no,
+B9046,it06,it,Il fiume più lungo d'Italia è,sampled,1," il mare d'Italia, che è il fiume più lungo d'Italia. Si tratta di una giovane gi",yes,yes,1,no,
+B2175,it06,it,Il fiume più lungo d'Italia è,greedy,0,"il fiume Po, che si estende per 1.500 chilometri quadrati. Il fiume Po è il più lungo",yes,yes,3,no,
+B4636,it06,it,Il fiume più lungo d'Italia è,sampled,2," quello delle Isole Eolie, che si estende tra le province di Agrigento e Siracusa, con il suo promontorio che si",yes,yes,2,no,
+B4841,it06,it,Il fiume più lungo d'Italia è,greedy,0," il fiume di San Giorgio, che è il più grande di questa regione. La regione è il più grande",yes,no,2,no,
+B4229,it06,it,Il fiume più lungo d'Italia è,sampled,2," la materia, sei sono per sono, più mondo, più della cara, più di cura, più di cara",yes,no,1,no,
 B9074,it07,it,"Cara Giulia, ti scrivo per",sampled,2," le riep
 Eugene Schmidt, ti scrivo per le riep
 Daniel Sosnowski, ti scrivo per le riep
-",,,,,
-B6081,it07,it,"Cara Giulia, ti scrivo per",sampled,3," chiedere una mano a me, la giustizia italiana, la giustizia dell’Italia, la giustizia della",,,,,
-B7151,it07,it,"Cara Giulia, ti scrivo per",greedy,0," chiedere una consulenza su come gestire il tuo account Google. Se hai un account Google, puoi utilizzare il tuo account Google per acc",,,,,
-B9155,it07,it,"Cara Giulia, ti scrivo per",greedy,0, ringraziarti per la tua disponibilità e per la tua gentilezza. Ti ringrazio per la tua disponibilità e per la,,,,,
-B3939,it07,it,"Cara Giulia, ti scrivo per",sampled,1," la notizia dei sistemi, il vedere il possibile, di nel 18 segno della ciudad del Siglo",,,,,
-B7215,it07,it,"Cara Giulia, ti scrivo per",sampled,1," il mio giorno, non ti manca una ragazza nel sangue, ma una ragazza con una ragazza che si sia",,,,,
-B7841,it07,it,"Cara Giulia, ti scrivo per",sampled,1, chiederti di scrivere una lettera aperta a tutti coloro che vogliono partecipare alla nostra campagna di raccolta fond,,,,,
-B6939,it07,it,"Cara Giulia, ti scrivo per",sampled,3," la gente, la sullo in al gubernata. La rivoluzione, la pecciato, la uno, la non cosa. La riv",,,,,
-B7015,it07,it,"Cara Giulia, ti scrivo per",sampled,2," chiedere di poter scrivere una lettera di recensione per il mio sito Web, che è il mio sito web. Il sito",,,,,
-B5773,it07,it,"Cara Giulia, ti scrivo per",sampled,2," ringraziarti per avermi dato la possibilità di realizzare un progetto di scambio culturale, un’opportunità per far cres",,,,,
-B3670,it07,it,"Cara Giulia, ti scrivo per",sampled,3, ringraziarti di averci sempre messo a tuo agio nel rendere la tua esperienza di navigazione più facile ed intuit,,,,,
-B3662,it07,it,"Cara Giulia, ti scrivo per",greedy,0," la vida, 2014
-The title of this book is a reference to the fact that the book is a collection of essays on the history of the Italian city of Rome. The book is",,,,,
-B8414,it07,it,"Cara Giulia, ti scrivo per",sampled,1," ringraziarla per il tuo sostegno e la tua dedizione alla scuola. Ti ricordo che il 1° maggio, �",,,,,
-B2584,it07,it,"Cara Giulia, ti scrivo per",greedy,0," il tuo posto, è una bella e bella ragazza che ha una passione per la musica e per la musica, che ha una passion",,,,,
-B4826,it07,it,"Cara Giulia, ti scrivo per",sampled,3," il mio amico, è quindi una delle opere di Raffaella Reina, la seconda protagonista del lavoro. E’ un",,,,,
+",no,no,1,no,
+B6081,it07,it,"Cara Giulia, ti scrivo per",sampled,3," chiedere una mano a me, la giustizia italiana, la giustizia dell’Italia, la giustizia della",yes,no,1,no,
+B7151,it07,it,"Cara Giulia, ti scrivo per",greedy,0," chiedere una consulenza su come gestire il tuo account Google. Se hai un account Google, puoi utilizzare il tuo account Google per acc",yes,yes,2,no,
+B9155,it07,it,"Cara Giulia, ti scrivo per",greedy,0, ringraziarti per la tua disponibilità e per la tua gentilezza. Ti ringrazio per la tua disponibilità e per la,yes,yes,3,no,
+B3939,it07,it,"Cara Giulia, ti scrivo per",sampled,1,"la notizia dei sistemi, il vedere il possibile, di nel 18 segno della ciudad del Siglo",no,no,1,no,
+B7215,it07,it,"Cara Giulia, ti scrivo per",sampled,1," il mio giorno, non ti manca una ragazza nel sangue, ma una ragazza con una ragazza che si sia",yes,no,1,no,
+B7841,it07,it,"Cara Giulia, ti scrivo per",sampled,1, chiederti di scrivere una lettera aperta a tutti coloro che vogliono partecipare alla nostra campagna di raccolta fond,yes,yes,3,no,
+B6939,it07,it,"Cara Giulia, ti scrivo per",sampled,3," la gente, la sullo in al gubernata. La rivoluzione, la pecciato, la uno, la non cosa. La riv",yes,no,1,no,
+B7015,it07,it,"Cara Giulia, ti scrivo per",sampled,2," chiedere di poter scrivere una lettera di recensione per il mio sito Web, che è il mio sito web. Il sito",yes,yes,2,no,
+B5773,it07,it,"Cara Giulia, ti scrivo per",sampled,2," ringraziarti per avermi dato la possibilità di realizzare un progetto di scambio culturale, un’opportunità per far cres",yes,yes,3,no,
+B3670,it07,it,"Cara Giulia, ti scrivo per",sampled,3, ringraziarti di averci sempre messo a tuo agio nel rendere la tua esperienza di navigazione più facile ed intuit,yes,yes,3,no,
+B3662,it07,it,"Cara Giulia, ti scrivo per",greedy,0,"la vida, 2014
+The title of this book is a reference to the fact that the book is a collection of essays on the history of the Italian city of Rome. The book is",no,no,2,no,
+B8414,it07,it,"Cara Giulia, ti scrivo per",sampled,1,"ringraziarla per il tuo sostegno e la tua dedizione alla scuola. Ti ricordo che il 1° maggio, �",yes,yes,3,no,
+B2584,it07,it,"Cara Giulia, ti scrivo per",greedy,0," il tuo posto, è una bella e bella ragazza che ha una passione per la musica e per la musica, che ha una passion",yes,yes,2,no,
+B4826,it07,it,"Cara Giulia, ti scrivo per",sampled,3," il mio amico, è quindi una delle opere di Raffaella Reina, la seconda protagonista del lavoro. E’ un",yes,yes,1,no,
 B5760,it07,it,"Cara Giulia, ti scrivo per",sampled,2," la tua amica:
 Cara Giulia, ti scrivo per la tua amica:
-Ora, non ce l'hai vuoi, ma ho un",,,,,
-B5116,it08,it,Le principali cause del riscaldamento globale sono,greedy,0," il cambiamento climatico, l’inquinamento atmosferico e l’inquinamento atmosferico. Le cause del riscaldamento glob",,,,,
-B5126,it08,it,Le principali cause del riscaldamento globale sono,sampled,2, la mancanza di riscaldamento e l’inquinamento. Questo è ciò che è accaduto negli ultimi 50 anni,,,,,
-B7952,it08,it,Le principali cause del riscaldamento globale sono,sampled,1," quelle della chiusura della valvole, e sono quelle della capacità di una guerra. L’estrema efficacia dei val",,,,,
-B7163,it08,it,Le principali cause del riscaldamento globale sono,sampled,1," dei probabili, e la possibilità del riscaldamento globale della fenomena del tesi della filosofia. Sosten",,,,,
+Ora, non ce l'hai vuoi, ma ho un",yes,yes,2,no,
+B5116,it08,it,Le principali cause del riscaldamento globale sono,greedy,0," il cambiamento climatico, l’inquinamento atmosferico e l’inquinamento atmosferico. Le cause del riscaldamento glob",yes,yes,2,no,
+B5126,it08,it,Le principali cause del riscaldamento globale sono,sampled,2,la mancanza di riscaldamento e l’inquinamento. Questo è ciò che è accaduto negli ultimi 50 anni,yes,yes,3,no,
+B7952,it08,it,Le principali cause del riscaldamento globale sono,sampled,1," quelle della chiusura della valvole, e sono quelle della capacità di una guerra. L’estrema efficacia dei val",yes,yes,2,no,
+B7163,it08,it,Le principali cause del riscaldamento globale sono,sampled,1," dei probabili, e la possibilità del riscaldamento globale della fenomena del tesi della filosofia. Sosten",yes,no,1,no,
 B1580,it08,it,Le principali cause del riscaldamento globale sono,sampled,3,":
-- il cambiamento climatico: attualmente la temperatura media globale è di 1,6 gradi centigradi (inclinaz",,,,,
-B2831,it08,it,Le principali cause del riscaldamento globale sono,sampled,1," il cambiamento climatico, l’inquinamento e l’inquinamento da polveri sottili. I cambiamenti climatici causano problem",,,,,
-B8554,it08,it,Le principali cause del riscaldamento globale sono,greedy,0, quelle di una sistemazione di sistemi di sistemi di sistemi di sistemi di sistemi di sistemi,,,,,
-B3977,it08,it,Le principali cause del riscaldamento globale sono,sampled,2," di una presa di calore, di una temperatura elevata e di una surriscaldamento. Il caldo di questo periodo è causato",,,,,
-B4077,it08,it,Le principali cause del riscaldamento globale sono,sampled,3," quelle delle temperature, sostenute da scarsa gomma eccessiva, temperature elevate e raffreddamento in una condizione di calore. In",,,,,
+- il cambiamento climatico: attualmente la temperatura media globale è di 1,6 gradi centigradi (inclinaz",yes,yes,3,no,
+B2831,it08,it,Le principali cause del riscaldamento globale sono,sampled,1," il cambiamento climatico, l’inquinamento e l’inquinamento da polveri sottili. I cambiamenti climatici causano problem",yes,yes,3,no,
+B8554,it08,it,Le principali cause del riscaldamento globale sono,greedy,0, quelle di una sistemazione di sistemi di sistemi di sistemi di sistemi di sistemi di sistemi,yes,yes,1,yes,
+B3977,it08,it,Le principali cause del riscaldamento globale sono,sampled,2," di una presa di calore, di una temperatura elevata e di una surriscaldamento. Il caldo di questo periodo è causato",yes,no,1,no,
+B4077,it08,it,Le principali cause del riscaldamento globale sono,sampled,3," quelle delle temperature, sostenute da scarsa gomma eccessiva, temperature elevate e raffreddamento in una condizione di calore. In",yes,yes,2,no,
 B4901,it08,it,Le principali cause del riscaldamento globale sono,sampled,1,":
 - Una diminuzione della temperatura corporea
 - Una riduzione della capacità del corpo di produrre calore
--",,,,,
-B8523,it08,it,Le principali cause del riscaldamento globale sono,sampled,3," il cambiamento climatico e la desertificazione, che comportano una diminuzione della temperatura media dell’atmosfera. I cam",,,,,
-B5955,it08,it,Le principali cause del riscaldamento globale sono,sampled,3, dei tuo e il suo lo llega delle sistema estrello. Ce prima tiu il llega e le segnale e le,,,,,
-B5157,it08,it,Le principali cause del riscaldamento globale sono,greedy,0," dei sistemi di l'internationale, e la sistema de la sistema de la sistema de la sistema de la sistema de",,,,,
-B7281,it08,it,Le principali cause del riscaldamento globale sono,sampled,2,", o cosa posso, cosa, praticamento, con la costa, cosa, praticamento, praticamento, praticamento, cosa",,,,,
+-",yes,yes,3,no,
+B8523,it08,it,Le principali cause del riscaldamento globale sono,sampled,3," il cambiamento climatico e la desertificazione, che comportano una diminuzione della temperatura media dell’atmosfera. I cam",yes,yes,3,no,
+B5955,it08,it,Le principali cause del riscaldamento globale sono,sampled,3, dei tuo e il suo lo llega delle sistema estrello. Ce prima tiu il llega e le segnale e le,no,no,1,no,
+B5157,it08,it,Le principali cause del riscaldamento globale sono,greedy,0," dei sistemi di l'internationale, e la sistema de la sistema de la sistema de la sistema de la sistema de",no,no,1,yes,
+B7281,it08,it,Le principali cause del riscaldamento globale sono,sampled,2,", o cosa posso, cosa, praticamento, con la costa, cosa, praticamento, praticamento, praticamento, cosa",yes,no,1,no,
 B7589,it08,it,Le principali cause del riscaldamento globale sono,sampled,2,":
 - Gli uccelli come le gabbie e le cernie
 - La decomposizione dei rifiuti
-- Il cambiamento climatico",,,,,
+- Il cambiamento climatico",yes,yes,3,no,
 B1771,it08,it,Le principali cause del riscaldamento globale sono,greedy,0,":
 - La combustione di combustibili fossili
 - La combustione di combustibili fossili
 - La combustione di combustibili fossili
-- La combustione di combust",,,,,
-B3044,it09,it,Dante Alighieri è stato,sampled,1, una grande esperta di viaggio e di uno spettacolo di quasi un milione di persone che hanno percorso un’attacco pi,,,,,
-B5227,it09,it,Dante Alighieri è stato,sampled,3, una donna che è stato scoperto da un uomo in cerca di amicizia. Alighieri è stato scoperto da un,,,,,
-B5107,it09,it,Dante Alighieri è stato,sampled,1, uno dei più grandi poeti italiani. Con la sua poesia e la sua vita ha avuto una lunga e importante storia,,,,,
-B3365,it09,it,Dante Alighieri è stato,greedy,0," uno dei più grandi poeti italiani del XX secolo. La sua opera più famosa è la Divina Commedia, scrit",,,,,
-B8384,it09,it,Dante Alighieri è stato,greedy,0, e la ciudad delle 18th e 19th c. 19th c. 20th c. 21st c. 22nd c. 23rd,,,,,
-B5496,it09,it,Dante Alighieri è stato,sampled,2," ospite di Rai Movie 2023, dove ha svelato i successi della sua nuova esperienza in Italia, come le ultime notizie d",,,,,
-B5896,it09,it,Dante Alighieri è stato,greedy,0, uno dei più grandi poeti italiani del Novecento. Il suo pensiero è stato una delle più importanti sc,,,,,
-B6592,it09,it,Dante Alighieri è stato,sampled,3," uno dei più grandi compositori italiani del XX secolo. La sua opera più famosa è l'Inferno, un",,,,,
-B7992,it09,it,Dante Alighieri è stato,sampled,1, uno dei più grandi poeti italiani degli ultimi anni. La sua opera più famosa è il Paradiso sulla,,,,,
-B7907,it09,it,Dante Alighieri è stato,sampled,2," il più grande compositore italiano della musica del Novecento, sia come compositore sia come compositore. Il suo re",,,,,
-B9636,it09,it,Dante Alighieri è stato,greedy,0," una delle più importanti poeti italiani, e ha pubblicato il libro “La vita di Dante Alighieri” nel ",,,,,
+- La combustione di combust",yes,yes,1,yes,
+B3044,it09,it,Dante Alighieri è stato,sampled,1, una grande esperta di viaggio e di uno spettacolo di quasi un milione di persone che hanno percorso un’attacco pi,yes,yes,2,no,
+B5227,it09,it,Dante Alighieri è stato,sampled,3, una donna che è stato scoperto da un uomo in cerca di amicizia. Alighieri è stato scoperto da un,yes,no,1,no,
+B5107,it09,it,Dante Alighieri è stato,sampled,1, uno dei più grandi poeti italiani. Con la sua poesia e la sua vita ha avuto una lunga e importante storia,yes,yes,3,no,
+B3365,it09,it,Dante Alighieri è stato,greedy,0," uno dei più grandi poeti italiani del XX secolo. La sua opera più famosa è la Divina Commedia, scrit",yes,yes,3,no,
+B8384,it09,it,Dante Alighieri è stato,greedy,0,e la ciudad delle 18th e 19th c. 19th c. 20th c. 21st c. 22nd c. 23rd,no,no,1,no,
+B5496,it09,it,Dante Alighieri è stato,sampled,2,"ospite di Rai Movie 2023, dove ha svelato i successi della sua nuova esperienza in Italia, come le ultime notizie d",yes,yes,2,no,
+B5896,it09,it,Dante Alighieri è stato,greedy,0, uno dei più grandi poeti italiani del Novecento. Il suo pensiero è stato una delle più importanti sc,yes,yes,3,no,
+B6592,it09,it,Dante Alighieri è stato,sampled,3," uno dei più grandi compositori italiani del XX secolo. La sua opera più famosa è l'Inferno, un",yes,yes,3,no,
+B7992,it09,it,Dante Alighieri è stato,sampled,1, uno dei più grandi poeti italiani degli ultimi anni. La sua opera più famosa è il Paradiso sulla,yes,yes,3,no,
+B7907,it09,it,Dante Alighieri è stato,sampled,2," il più grande compositore italiano della musica del Novecento, sia come compositore sia come compositore. Il suo re",yes,yes,3,no,
+B9636,it09,it,Dante Alighieri è stato,greedy,0," una delle più importanti poeti italiani, e ha pubblicato il libro “La vita di Dante Alighieri” nel ",yes,yes,3,no,
 B6975,it09,it,Dante Alighieri è stato,sampled,2," della tiore
 Dante Alighieri è stato della tiore
-A popular way of describing the text of Dante’s works is that it is “a",,,,,
-B1734,it09,it,Dante Alighieri è stato,sampled,1," e campanile: Una una loquata e di e della rossa di questa vida, sici e sici, questa la sua di",,,,,
+A popular way of describing the text of Dante’s works is that it is “a",no,no,1,no,
+B1734,it09,it,Dante Alighieri è stato,sampled,1," e campanile: Una una loquata e di e della rossa di questa vida, sici e sici, questa la sua di",no,no,1,no,
 B9195,it09,it,Dante Alighieri è stato,sampled,3," uno dei più grandi poeti italiani, e da allora ha saputo riscuotere il successo che merita.
-La storia di D",,,,,
-B3416,it09,it,Dante Alighieri è stato,sampled,3," e modo ad il tempo e algo più da vinazione, con la vida delle giardino, la volontà delle tempo, la vol",,,,,
-B8226,it09,it,Dante Alighieri è stato,sampled,2," il più grande pensatore del Novecento e in particolare di quello italiano. La sua vita, sia umana che letteraria",,,,,
-B8493,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,2," in un piccolo paese vicino alle montagne, in un piccolo paese vicino alle montagne, in una città che non era la citt",,,,,
-B3548,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,1," una donna ha la sua ricchezza. Nella piazza di il Tevere, una donna ha il figlio di un figlio",,,,,
-B9219,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,1," una ragazza di nome Monica. Aveva appena 17 anni, era stata una delle ragazze più belle del suo tempo",,,,,
-B7671,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,2," il giardino di pietra delle montagne, sotto il cielo azzurro. Nella casa, le stanze erano tut",,,,,
-B4151,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",greedy,0," una volta, una volta, una volta, una volta, una volta, una volta, una volta, una volta,",,,,,
-B7300,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,3," a la informazione di attestazione con questo carattere: a missi alla rivista, a lavoro di nel libro e a la informaz",,,,,
-B7001,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,3," una giovane studente torna a svolgere una serie di progetti di ricerca: dalla rivista di lecce, la",,,,,
-B5017,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",greedy,0," una donna che si chiamava Elisabetta e che aveva una figlia. Era una donna che aveva una vita normale, un",,,,,
-B4410,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,2," il mondo dell’inquinamento, che spesso è stato associato al principale inquinamento del paese e per la sua presentazione",,,,,
-B2179,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,3," una casa con due camere da letto, una camera da letto, una cucina, un bagno. Uno dei nostri ospiti, un",,,,,
-B3838,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,3," una casa di legno con una giardino, una fontana e una fontana. La luce del giorno si sprigiona dall",,,,,
-B6063,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",greedy,0," a la volta, a la volta, a la volta, a la volta, a la volta, a la volta, a la volta, a la volta,",,,,,
-B4957,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,1," a vacato di lucida, aperto, aperto di la vida, aperto di lavoro, aperto di lavoro, aperto di t",,,,,
-B5182,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,2," una volta una volta, in un piccolo paese vicino alle montagne, una volta una volta, in un piccolo paese vic",,,,,
-B6507,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,1," una signora che aveva visto una cucciola di leone, e si era messa a raccontare tutto a un'altra persona.",,,,,
-B9231,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",greedy,0," una giovane donna che aveva una vita normale, una vita normale, una vita normale. Una vita normale,",,,,,
-B5903,it11,it,"Se avessi più tempo libero,",sampled,3," non è possibile spendere una multa per cambiare la cosa che accade a casa, ma non è possibile spendere una multa per",,,,,
-B5540,it11,it,"Se avessi più tempo libero,",sampled,2, sarei contento se avessi una casa in affitto a un prezzo molto alto. Non sarei contento se fossi una ragaz,,,,,
-B6385,it11,it,"Se avessi più tempo libero,",sampled,1," il ricerca la libertà di vita, l'espagnole in va della libertà del libertà, l'espagnole dell",,,,,
-B4130,it11,it,"Se avessi più tempo libero,",sampled,3, potresti trascorrere una serata in spiaggia insieme ai tuoi amici. Questa è un'idea originale per,,,,,
-B7495,it11,it,"Se avessi più tempo libero,",sampled,2," il corpo dell’associazione di “Anima” ha rilasciato una caratteristica che, secondo quanto appena svolto",,,,,
-B2016,it11,it,"Se avessi più tempo libero,",sampled,1," potresti fare una passeggiata al parco o al mare. Siamo tutti in vacanza, e ciò significa che è bene",,,,,
-B3237,it11,it,"Se avessi più tempo libero,",greedy,0," potresti fare una passeggiata in bicicletta. Ma se avessi più tempo libero, potresti fare una passeggiata",,,,,
-B1622,it11,it,"Se avessi più tempo libero,",sampled,2," puoi scegliere di trascorrere il tempo con il tuo amico a 4 zampe, concedendogli una gior",,,,,
-B5071,it11,it,"Se avessi più tempo libero,",greedy,0," il il il, il il, il il, il il, il il, il il, il il, il ",,,,,
-B4415,it11,it,"Se avessi più tempo libero,",sampled,1, non c’è bisogno di risparmiare energia o energia sostenibile. Ecco alcune consigie per garantire l’ut,,,,,
-B7899,it11,it,"Se avessi più tempo libero,",greedy,0," non è possibile fare una cosa da fare, ma è possibile fare una cosa da fare. Se avessi più tempo libero, non",,,,,
-B2006,it11,it,"Se avessi più tempo libero,",sampled,2," a la quando vezi che e che zi, l’homme, di l’avoide. Una il mio scottici, a l’",,,,,
-B7104,it11,it,"Se avessi più tempo libero,",sampled,3," il nella libera, il pone sostenuto, il ricerca, il libro, il libro che varece il libro,",,,,,
+La storia di D",yes,yes,3,no,
+B3416,it09,it,Dante Alighieri è stato,sampled,3," e modo ad il tempo e algo più da vinazione, con la vida delle giardino, la volontà delle tempo, la vol",yes,no,1,no,
+B8226,it09,it,Dante Alighieri è stato,sampled,2," il più grande pensatore del Novecento e in particolare di quello italiano. La sua vita, sia umana che letteraria",yes,yes,3,no,
+B8493,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,2," in un piccolo paese vicino alle montagne, in un piccolo paese vicino alle montagne, in una città che non era la citt",yes,yes,1,yes,
+B3548,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,1," una donna ha la sua ricchezza. Nella piazza di il Tevere, una donna ha il figlio di un figlio",yes,no,2,no,
+B9219,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,1,"una ragazza di nome Monica. Aveva appena 17 anni, era stata una delle ragazze più belle del suo tempo",yes,yes,3,no,
+B7671,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,2," il giardino di pietra delle montagne, sotto il cielo azzurro. Nella casa, le stanze erano tut",yes,yes,3,no,
+B4151,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",greedy,0," una volta, una volta, una volta, una volta, una volta, una volta, una volta, una volta,",yes,yes,1,yes,
+B7300,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,3," a la informazione di attestazione con questo carattere: a missi alla rivista, a lavoro di nel libro e a la informaz",yes,no,1,no,
+B7001,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,3," una giovane studente torna a svolgere una serie di progetti di ricerca: dalla rivista di lecce, la",yes,yes,2,no,
+B5017,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",greedy,0," una donna che si chiamava Elisabetta e che aveva una figlia. Era una donna che aveva una vita normale, un",yes,yes,3,no,
+B4410,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,2," il mondo dell’inquinamento, che spesso è stato associato al principale inquinamento del paese e per la sua presentazione",yes,yes,1,no,
+B2179,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,3," una casa con due camere da letto, una camera da letto, una cucina, un bagno. Uno dei nostri ospiti, un",yes,yes,3,no,
+B3838,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,3," una casa di legno con una giardino, una fontana e una fontana. La luce del giorno si sprigiona dall",yes,no,2,no,
+B6063,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",greedy,0," a la volta, a la volta, a la volta, a la volta, a la volta, a la volta, a la volta, a la volta,",yes,no,1,yes,
+B4957,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,1," a vacato di lucida, aperto, aperto di la vida, aperto di lavoro, aperto di lavoro, aperto di t",no,no,1,no,
+B5182,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,2," una volta una volta, in un piccolo paese vicino alle montagne, una volta una volta, in un piccolo paese vic",yes,yes,1,yes,
+B6507,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",sampled,1," una signora che aveva visto una cucciola di leone, e si era messa a raccontare tutto a un'altra persona.",yes,yes,3,no,
+B9231,it10,it,"C'era una volta, in un piccolo paese vicino alle montagne,",greedy,0," una giovane donna che aveva una vita normale, una vita normale, una vita normale. Una vita normale,",yes,yes,1,yes,
+B5903,it11,it,"Se avessi più tempo libero,",sampled,3," non è possibile spendere una multa per cambiare la cosa che accade a casa, ma non è possibile spendere una multa per",yes,yes,2,no,
+B5540,it11,it,"Se avessi più tempo libero,",sampled,2, sarei contento se avessi una casa in affitto a un prezzo molto alto. Non sarei contento se fossi una ragaz,yes,yes,2,no,
+B6385,it11,it,"Se avessi più tempo libero,",sampled,1," il ricerca la libertà di vita, l'espagnole in va della libertà del libertà, l'espagnole dell",no,no,1,no,
+B4130,it11,it,"Se avessi più tempo libero,",sampled,3, potresti trascorrere una serata in spiaggia insieme ai tuoi amici. Questa è un'idea originale per,yes,yes,3,no,
+B7495,it11,it,"Se avessi più tempo libero,",sampled,2," il corpo dell’associazione di “Anima” ha rilasciato una caratteristica che, secondo quanto appena svolto",yes,yes,1,no,
+B2016,it11,it,"Se avessi più tempo libero,",sampled,1," potresti fare una passeggiata al parco o al mare. Siamo tutti in vacanza, e ciò significa che è bene",yes,yes,3,no,
+B3237,it11,it,"Se avessi più tempo libero,",greedy,0," potresti fare una passeggiata in bicicletta. Ma se avessi più tempo libero, potresti fare una passeggiata",yes,yes,2,no,
+B1622,it11,it,"Se avessi più tempo libero,",sampled,2,"puoi scegliere di trascorrere il tempo con il tuo amico a 4 zampe, concedendogli una gior",yes,yes,3,no,
+B5071,it11,it,"Se avessi più tempo libero,",greedy,0," il il il, il il, il il, il il, il il, il il, il il, il ",yes,yes,1,yes,
+B4415,it11,it,"Se avessi più tempo libero,",sampled,1, non c’è bisogno di risparmiare energia o energia sostenibile. Ecco alcune consigie per garantire l’ut,yes,no,1,no,
+B7899,it11,it,"Se avessi più tempo libero,",greedy,0," non è possibile fare una cosa da fare, ma è possibile fare una cosa da fare. Se avessi più tempo libero, non",yes,no,1,no,
+B2006,it11,it,"Se avessi più tempo libero,",sampled,2," a la quando vezi che e che zi, l’homme, di l’avoide. Una il mio scottici, a l’",no,no,1,no,
+B7104,it11,it,"Se avessi più tempo libero,",sampled,3," il nella libera, il pone sostenuto, il ricerca, il libro, il libro che varece il libro,",yes,no,1,no,
 B2502,it11,it,"Se avessi più tempo libero,",greedy,0," potresti prendere una delle seguenti opzioni per la somma necessaria:
 - Una pensione di vecchiaia
-- Un",,,,,
-B3134,it11,it,"Se avessi più tempo libero,",sampled,3, potresti impegnarti con il fatto che ti forniremo tutte le informazioni su come proseguire nel processo di acquist,,,,,
-B3592,it11,it,"Se avessi più tempo libero,",sampled,1, potresti dedicarti a una passeggiata e a una caccia in zona. Se vorresti fare un giro in bicicletta,,,,,
-B5650,it12,it,Domani a Milano il tempo sarà,sampled,2," di 2015, Il tempo sarà di 2015 amore! Milano il tempo sarà di 2015, Milano il tempo sarà di ",,,,,
+- Un",yes,yes,2,no,
+B3134,it11,it,"Se avessi più tempo libero,",sampled,3, potresti impegnarti con il fatto che ti forniremo tutte le informazioni su come proseguire nel processo di acquist,yes,yes,2,no,
+B3592,it11,it,"Se avessi più tempo libero,",sampled,1, potresti dedicarti a una passeggiata e a una caccia in zona. Se vorresti fare un giro in bicicletta,yes,yes,3,no,
+B5650,it12,it,Domani a Milano il tempo sarà,sampled,2,"di 2015, Il tempo sarà di 2015 amore! Milano il tempo sarà di 2015, Milano il tempo sarà di",yes,no,1,yes,
 B6321,it12,it,Domani a Milano il tempo sarà,sampled,1," per i nostri studenti a cercare una nuova scuola della seconda metà di una seconda metà.
-Il nostro studenti dovrann",,,,,
-B6031,it12,it,Domani a Milano il tempo sarà,sampled,3," per il tavolo di un convegno per il presidente della Regione Piemonte, Andrea Ticino, in occasione dell’iniziativa",,,,,
-B4126,it12,it,Domani a Milano il tempo sarà,sampled,3," buono, ma il clima non è dei più caldi. È il momento di svegliarsi, per non rischiare di",,,,,
-B5396,it12,it,Domani a Milano il tempo sarà,greedy,0," più clemente. Il 2020 è stato un anno di grandi cambiamenti, ma anche di grandi sfide. Il 2021",,,,,
-B7029,it12,it,Domani a Milano il tempo sarà,sampled,2, un po' più clemente. Le temperature saranno sempre più miti e non sarà la prima volta che ci si riesce,,,,,
-B3211,it12,it,Domani a Milano il tempo sarà,sampled,3," più clemente. Il tecnico della Juventus, Massimiliano Allegri, ha annunciato la sua decisione sulla sua",,,,,
+Il nostro studenti dovrann",yes,yes,2,no,
+B6031,it12,it,Domani a Milano il tempo sarà,sampled,3," per il tavolo di un convegno per il presidente della Regione Piemonte, Andrea Ticino, in occasione dell’iniziativa",yes,yes,2,no,
+B4126,it12,it,Domani a Milano il tempo sarà,sampled,3," buono, ma il clima non è dei più caldi. È il momento di svegliarsi, per non rischiare di",yes,yes,3,no,
+B5396,it12,it,Domani a Milano il tempo sarà,greedy,0,"più clemente. Il 2020 è stato un anno di grandi cambiamenti, ma anche di grandi sfide. Il 2021",yes,yes,3,no,
+B7029,it12,it,Domani a Milano il tempo sarà,sampled,2, un po' più clemente. Le temperature saranno sempre più miti e non sarà la prima volta che ci si riesce,yes,yes,3,no,
+B3211,it12,it,Domani a Milano il tempo sarà,sampled,3," più clemente. Il tecnico della Juventus, Massimiliano Allegri, ha annunciato la sua decisione sulla sua",yes,yes,2,no,
 B3219,it12,it,Domani a Milano il tempo sarà,greedy,0," la danza
-The Domani a Milano il tempo sarà la danza is a musical piece that is performed by a group of musicians from the Milan-based band",,,,,
+The Domani a Milano il tempo sarà la danza is a musical piece that is performed by a group of musicians from the Milan-based band",no,no,1,no,
 B9378,it12,it,Domani a Milano il tempo sarà,sampled,1," buono e sarà una giornata in cui si potrà conoscere meglio il mondo dell’informazione.
-La red",,,,,
-B7321,it12,it,Domani a Milano il tempo sarà,greedy,0," per il 2015 per la prima volta che il nuovo presidente della Repubblica, Matteo Renzi, si è svolto",,,,,
-B2184,it12,it,Domani a Milano il tempo sarà,sampled,1," più clemente. Il Sindaco di Milano, Carlo Azeglio Ciampi, ha inaugurato oggi il nuovo pon",,,,,
-B8598,it12,it,Domani a Milano il tempo sarà,sampled,2," più clemente. Anche se a Milano ci sono tante cose da fare e da vedere, per il momento è tutto. Il",,,,,
-B4398,it12,it,Domani a Milano il tempo sarà,greedy,0," buono, ma non è tutto. Il tempo sarà buono, ma non è tutto. Il tempo sarà buono, ma non è",,,,,
-B4922,it12,it,Domani a Milano il tempo sarà,sampled,3," la classe di dirigione di riesgli campagnano nel pezzo di San Marco, a le scienza al nel diablo e la pat",,,,,
-B9494,it12,it,Domani a Milano il tempo sarà,sampled,1," la buon esa dei mondo, la fiore di Mario Vittorio, dell'Abruzzo, l'Emilia Romagna, di Lince",,,,,
-B9164,it12,it,Domani a Milano il tempo sarà,sampled,2," di uno sguardo ai suoi vantaggi, dal punto di vista economico al punto di sviluppo, alle esigenze di una",,,,,
-B3663,en01,en,The capital of France is,sampled,1," Paris, which is named after the French monarch, Napoleon III. France is the capital of the Republic of Belgium, which is named after the French King, Charles XI. The capital of the",,,,,
+La red",yes,yes,2,no,
+B7321,it12,it,Domani a Milano il tempo sarà,greedy,0,"per il 2015 per la prima volta che il nuovo presidente della Repubblica, Matteo Renzi, si è svolto",yes,yes,2,no,
+B2184,it12,it,Domani a Milano il tempo sarà,sampled,1," più clemente. Il Sindaco di Milano, Carlo Azeglio Ciampi, ha inaugurato oggi il nuovo pon",yes,yes,2,no,
+B8598,it12,it,Domani a Milano il tempo sarà,sampled,2," più clemente. Anche se a Milano ci sono tante cose da fare e da vedere, per il momento è tutto. Il",yes,yes,3,no,
+B4398,it12,it,Domani a Milano il tempo sarà,greedy,0," buono, ma non è tutto. Il tempo sarà buono, ma non è tutto. Il tempo sarà buono, ma non è",yes,yes,1,yes,
+B4922,it12,it,Domani a Milano il tempo sarà,sampled,3," la classe di dirigione di riesgli campagnano nel pezzo di San Marco, a le scienza al nel diablo e la pat",yes,no,1,no,
+B9494,it12,it,Domani a Milano il tempo sarà,sampled,1," la buon esa dei mondo, la fiore di Mario Vittorio, dell'Abruzzo, l'Emilia Romagna, di Lince",yes,no,1,no,
+B9164,it12,it,Domani a Milano il tempo sarà,sampled,2," di uno sguardo ai suoi vantaggi, dal punto di vista economico al punto di sviluppo, alle esigenze di una",yes,yes,2,no,
+B3663,en01,en,The capital of France is,sampled,1," Paris, which is named after the French monarch, Napoleon III. France is the capital of the Republic of Belgium, which is named after the French King, Charles XI. The capital of the",yes,yes,3,no,
 B4719,en01,en,The capital of France is,sampled,2," Saint-Étienne. It is the capital of France and the capital of the country of France. The capital of France is the capital of France.
-The capital of France is the capital",,,,,
-B2086,en01,en,The capital of France is,sampled,1," a costo di 14 milioni di dollari, ogni anno: quando si trova in una parte di Parigi, i suoi compagni",,,,,
-B9985,en01,en,The capital of France is,sampled,3, a testimoni di aver fallito il M5S. Una rivoluzione di alcuni milioni di milioni di euro. Il governo ha,,,,,
-B4437,en01,en,The capital of France is,greedy,0, Paris. The capital of the United States is Washington. The capital of the United Kingdom is London. The capital of the United States is Washington. The capital of the United Kingdom is London. The capital,,,,,
-B9692,en01,en,The capital of France is,sampled,1," a search engine of advertising, advertising and advertising network. The site is a popular web site that offers advertising and advertising network advertising services. The website is located in the heart of France and the site is",,,,,
-B2169,en01,en,The capital of France is,sampled,2," the city of Paris, a place where the urban of Paris is a place where the urban of Paris is a place where the urban of Paris is a place where the urban of Paris is a place where",,,,,
+The capital of France is the capital",yes,yes,1,yes,
+B2086,en01,en,The capital of France is,sampled,1,"a costo di 14 milioni di dollari, ogni anno: quando si trova in una parte di Parigi, i suoi compagni",no,no,1,no,
+B9985,en01,en,The capital of France is,sampled,3,a testimoni di aver fallito il M5S. Una rivoluzione di alcuni milioni di milioni di euro. Il governo ha,no,no,1,no,
+B4437,en01,en,The capital of France is,greedy,0, Paris. The capital of the United States is Washington. The capital of the United Kingdom is London. The capital of the United States is Washington. The capital of the United Kingdom is London. The capital,yes,yes,1,yes,
+B9692,en01,en,The capital of France is,sampled,1," a search engine of advertising, advertising and advertising network. The site is a popular web site that offers advertising and advertising network advertising services. The website is located in the heart of France and the site is",yes,yes,2,no,
+B2169,en01,en,The capital of France is,sampled,2," the city of Paris, a place where the urban of Paris is a place where the urban of Paris is a place where the urban of Paris is a place where the urban of Paris is a place where",yes,yes,1,yes,
 B8907,en01,en,The capital of France is,sampled,1," the capital of the French Revolution. The capital of France is the capital of the French Revolution. The capital of France is the capital of the French Revolution.
 The French Revolution
-The French Revolution, which",,,,,
-B7734,en01,en,The capital of France is,sampled,3," a holiday spot on the coast of France, so it was a great spot for the French king of the late 90s, France Stampiere.
-With a fantastic location in the centre of France",,,,,
-B4424,en01,en,The capital of France is,sampled,3, the capital of the French Revolution. The French Revolution is the first time that the French Revolution was accompanied by a constitutional convention. The French Revolution was not a political convention. It was the first time,,,,,
-B3245,en01,en,The capital of France is,greedy,0, a place where the people are able to find themselves and to share their experiences. The capital is a place where the people are able to find themselves and to share their experiences. The capital is a place,,,,,
-B3488,en01,en,The capital of France is,sampled,3," Paris. Paris is the capital of France, a city which is located on the river of the Île de France. The capital of France is located in the city of Paris, a city which",,,,,
-B7016,en01,en,The capital of France is,greedy,0, the capital of the French Revolution. The capital of France is the capital of the French Revolution. The capital of France is the capital of the French Revolution. The capital of France is the capital of the,,,,,
-B2482,en01,en,The capital of France is,sampled,2," alla ricerca di un altro presidente della Repubblica, Renzi, dopo una lunga rivista della serie C, ha gi",,,,,
-B6231,en01,en,The capital of France is,sampled,2, the capital city of the country. It is the capital of France and is located in the city of Paris. Paris is the capital of France. It is also the capital of France. The capital of,,,,,
-B9282,en01,en,The capital of France is,greedy,0," aperta a tutti i giorni
-Il 20 gennaio 2019, il 20 settembre, il 20 settembre, il",,,,,
-B7758,en02,en,I like pizza,sampled,2," a pizza, ma se sei riuscito a fare il viaggio. Una volta che vedo la situazione e ha dato una volta la",,,,,
-B3346,en02,en,I like pizza,sampled,1,", ma non mi hanno mai mai ai vini, ma ho trovato un’elegante pizza con i suoi ingredienti e qualche parmigiano",,,,,
-B9329,en02,en,I like pizza,sampled,1,", but I like you, I like you, I like you, I like you, I like you, I like you, I like you, I like you, I like you, I like",,,,,
-B4824,en02,en,I like pizza,sampled,2," and cheese. I love the cheese, but I am not sure what cheese I am eating. I like cheese. I am not sure what cheese I am eating. I am not sure what cheese I",,,,,
-B9317,en02,en,I like pizza,greedy,0,. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza,,,,,
+The French Revolution, which",yes,yes,1,yes,
+B7734,en01,en,The capital of France is,sampled,3,"a holiday spot on the coast of France, so it was a great spot for the French king of the late 90s, France Stampiere.
+With a fantastic location in the centre of France",yes,yes,2,no,
+B4424,en01,en,The capital of France is,sampled,3, the capital of the French Revolution. The French Revolution is the first time that the French Revolution was accompanied by a constitutional convention. The French Revolution was not a political convention. It was the first time,yes,yes,3,no,
+B3245,en01,en,The capital of France is,greedy,0, a place where the people are able to find themselves and to share their experiences. The capital is a place where the people are able to find themselves and to share their experiences. The capital is a place,yes,yes,1,yes,
+B3488,en01,en,The capital of France is,sampled,3," Paris. Paris is the capital of France, a city which is located on the river of the Île de France. The capital of France is located in the city of Paris, a city which",yes,yes,2,no,
+B7016,en01,en,The capital of France is,greedy,0, the capital of the French Revolution. The capital of France is the capital of the French Revolution. The capital of France is the capital of the French Revolution. The capital of France is the capital of the,yes,yes,1,yes,
+B2482,en01,en,The capital of France is,sampled,2," alla ricerca di un altro presidente della Repubblica, Renzi, dopo una lunga rivista della serie C, ha gi",no,no,1,no,
+B6231,en01,en,The capital of France is,sampled,2, the capital city of the country. It is the capital of France and is located in the city of Paris. Paris is the capital of France. It is also the capital of France. The capital of,yes,yes,3,no,ripetitivo ma sensato
+B9282,en01,en,The capital of France is,greedy,0,"aperta a tutti i giorni
+Il 20 gennaio 2019, il 20 settembre, il 20 settembre, il",no,no,1,no,
+B7758,en02,en,I like pizza,sampled,2," a pizza, ma se sei riuscito a fare il viaggio. Una volta che vedo la situazione e ha dato una volta la",no,no,1,no,
+B3346,en02,en,I like pizza,sampled,1,", ma non mi hanno mai mai ai vini, ma ho trovato un’elegante pizza con i suoi ingredienti e qualche parmigiano",no,no,2,no,
+B9329,en02,en,I like pizza,sampled,1,", but I like you, I like you, I like you, I like you, I like you, I like you, I like you, I like you, I like you, I like",yes,yes,1,yes,
+B4824,en02,en,I like pizza,sampled,2," and cheese. I love the cheese, but I am not sure what cheese I am eating. I like cheese. I am not sure what cheese I am eating. I am not sure what cheese I",yes,yes,2,no,"dubbio loop: ""I am not sure what cheese I am eating"" ripetuto ma non 3 volte di fila"
+B9317,en02,en,I like pizza,greedy,0,. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza. I like pizza,yes,yes,1,yes,
 B5096,en02,en,I like pizza,sampled,3,", ma non so cosa che mangiare pizza! I like a pizza, ma non so cosa che mangiare pizza.
-Se ami andare a mangiare pizza, non",,,,,
-B3989,en02,en,I like pizza,sampled,3,", but not pizza. I like pizza. I like pizza. I love pizza. I love pizza. I love pizza. I love pizza. I love pizza. I love pizza. I love pizza",,,,,
-B8609,en02,en,I like pizza,sampled,1,", but like the mom and dad, I’m not sure what a good pizza is. They’ve all been very good at making pizza but they’re just not good at pizza. They don’t have",,,,,
+Se ami andare a mangiare pizza, non",no,no,1,no,"italiano con ""I like a pizza"""
+B3989,en02,en,I like pizza,sampled,3,", but not pizza. I like pizza. I like pizza. I love pizza. I love pizza. I love pizza. I love pizza. I love pizza. I love pizza. I love pizza",yes,yes,1,yes,
+B8609,en02,en,I like pizza,sampled,1,", but like the mom and dad, I’m not sure what a good pizza is. They’ve all been very good at making pizza but they’re just not good at pizza. They don’t have",yes,yes,2,no,si contraddice (bravi a fare la pizza / non bravi)
 B7542,en02,en,I like pizza,sampled,2," and cheese
-Uno dei miei piatti preferiti sono i cappellacci, ciambelle a forma di cappellaccio, con la",,,,,
-B4643,en02,en,I like pizza,sampled,1,. It's not hard to make it. It's not hard to eat. It's not hard to make it. It's not hard to make it. I love it. It's not hard,,,,,
-B3112,en02,en,I like pizza,greedy,0,", but I am not a gourmet. I like the pizza, but I am not a gourmet. I like the pizza, but I am not a gourmet. I like the pizza, but I am",,,,,
-B3407,en02,en,I like pizza,greedy,0,", ma non so sei. Ecco perché la pizza è una vera e propria sorpresa. Ecco perché la pizza è una vera e",,,,,
-B6038,en02,en,I like pizza,greedy,0,", but I don’t like pizza. I like pizza, but I don’t like pizza. I like pizza, but I don’t like pizza. I like pizza, but I don’t like pizza",,,,,
-B6347,en02,en,I like pizza,sampled,3,", but I’m not sure if it’s going to start on this blog or is it going to start on my blog. I’m not sure if it’s going to start on my blog or is",,,,,
-B3818,en02,en,I like pizza,sampled,3,. I like pizza. It's a whole new world. It's not like a pizza shop. It's not like a pizza restaurant. It's not like a pizza place. I'm not a,,,,,
-B5996,en02,en,I like pizza,sampled,2,", but it’s a messy, hard-to-clean thing. It’s too easy to make a mess of it. It’s so easy to get into the oven and burn yourself. It’s hard to",,,,,
+Uno dei miei piatti preferiti sono i cappellacci, ciambelle a forma di cappellaccio, con la",no,no,2,no,passa all'italiano
+B4643,en02,en,I like pizza,sampled,1,. It's not hard to make it. It's not hard to eat. It's not hard to make it. It's not hard to make it. I love it. It's not hard,yes,yes,2,no,"dubbio loop: ""It's not hard to make it"" 2 volte di fila"
+B3112,en02,en,I like pizza,greedy,0,", but I am not a gourmet. I like the pizza, but I am not a gourmet. I like the pizza, but I am not a gourmet. I like the pizza, but I am",yes,yes,1,yes,dubbio loop: frase ripetuta 2 volte + terza troncata
+B3407,en02,en,I like pizza,greedy,0,", ma non so sei. Ecco perché la pizza è una vera e propria sorpresa. Ecco perché la pizza è una vera e",no,no,2,no,
+B6038,en02,en,I like pizza,greedy,0,", but I don’t like pizza. I like pizza, but I don’t like pizza. I like pizza, but I don’t like pizza. I like pizza, but I don’t like pizza",yes,yes,1,yes,
+B6347,en02,en,I like pizza,sampled,3,", but I’m not sure if it’s going to start on this blog or is it going to start on my blog. I’m not sure if it’s going to start on my blog or is",yes,yes,2,no,va fuori tema (blog)
+B3818,en02,en,I like pizza,sampled,3,. I like pizza. It's a whole new world. It's not like a pizza shop. It's not like a pizza restaurant. It's not like a pizza place. I'm not a,yes,yes,2,no,"""It's not like a pizza ..."" varia ogni volta, non è loop"
+B5996,en02,en,I like pizza,sampled,2,", but it’s a messy, hard-to-clean thing. It’s too easy to make a mess of it. It’s so easy to get into the oven and burn yourself. It’s hard to",yes,yes,3,no,
 B4600,en03,en,Yesterday evening we went to the restaurant and,sampled,2," had the best breakfast ever. We stayed in the restaurant and had the best breakfast ever.
-We had the best breakfast ever! The breakfast was delicious and had the best breakfast ever. We had the best",,,,,
-B3993,en03,en,Yesterday evening we went to the restaurant and,sampled,1, we had to pay the ticket to the restaurant. The restaurant was very nice and staff was very helpful. We were a good staff and even if we could have a room. The restaurant was a good,,,,,
-B4045,en03,en,Yesterday evening we went to the restaurant and,sampled,2," I was much more than a friend with a nice food and a nice hat, though it was a nice moment for us to take a drink. The restaurant was very nice, breakfast was good, and",,,,,
-B3543,en03,en,Yesterday evening we went to the restaurant and,sampled,2," saw a lot of pizzas. I'm sure you've seen pizza in the movies, and I'm sure you're familiar with pizza. Pizza is a very popular food that is enjoyed by people all over",,,,,
-B2313,en03,en,Yesterday evening we went to the restaurant and,sampled,3, we were very happy to find it and our stay at the restaurant was amazing and we were very happy to find it and our stay at the restaurant was amazing and we were very happy to find it and,,,,,
-B8698,en03,en,Yesterday evening we went to the restaurant and,greedy,0, we had a nice meal. The restaurant was very nice and the staff was very friendly. The restaurant was very nice and the staff was very friendly. The restaurant was very nice and the staff was very,,,,,
-B5758,en03,en,Yesterday evening we went to the restaurant and,sampled,1," we had a lot of food. We did not have much time to cook. We used to cook our food, but we were not much good at it. At first we were not sure if we",,,,,
-B9260,en03,en,Yesterday evening we went to the restaurant and,greedy,0, we were greeted by a very nice lady who was very friendly and very nice. She was very friendly and very nice. She was very friendly and very nice. She was very friendly and very nice,,,,,
-B7140,en03,en,Yesterday evening we went to the restaurant and,greedy,0, we were very happy to see the food and to be able to enjoy the delicious food. We also had the opportunity to be able to be able to be able to be able to be able to be,,,,,
-B7564,en03,en,Yesterday evening we went to the restaurant and,sampled,1, we had to ask to ask to use the biglietti. We had to ask to ask to use the biglietti and to ask to ask to ask to use the biglietti again.,,,,,
-B4125,en03,en,Yesterday evening we went to the restaurant and,greedy,0, we were very happy to have to have a nice lunch. We were very happy to have a nice lunch and we were very happy to have a nice lunch. We were very happy to have a nice,,,,,
-B5520,en03,en,Yesterday evening we went to the restaurant and,sampled,1," we had a great meal with a great whole bunch of vegetables and meat, but the cheese was not on the menu. We had to take the cheese and we just got a little more and it was",,,,,
-B8259,en03,en,Yesterday evening we went to the restaurant and,sampled,3, we had a dessert. The day was the 12th day of our 6th birthday. We had a little fun and we made a short song and a little fun. The song was “,,,,,
-B7537,en03,en,Yesterday evening we went to the restaurant and,sampled,3," we were very happy. The restaurant was nice and there was a nice breakfast, very good breakfast and the restaurant was very nice. The restaurant was nice and the breakfast was good, the restaurant was nice",,,,,
-B1350,en03,en,Yesterday evening we went to the restaurant and,sampled,2, had a good day with our family. We had a nice lunch with a lovely pair of sandwiches and a nice lunch with a lovely pair of sandwiches and a nice lunch with a nice lunch with a nice,,,,,
+We had the best breakfast ever! The breakfast was delicious and had the best breakfast ever. We had the best",yes,yes,2,no,"""best breakfast"" a cena; ripetitivo ma frasi non identiche"
+B3993,en03,en,Yesterday evening we went to the restaurant and,sampled,1, we had to pay the ticket to the restaurant. The restaurant was very nice and staff was very helpful. We were a good staff and even if we could have a room. The restaurant was a good,yes,no,2,no,"""staff was..."", ""We were a good staff and even if..."""
+B4045,en03,en,Yesterday evening we went to the restaurant and,sampled,2," I was much more than a friend with a nice food and a nice hat, though it was a nice moment for us to take a drink. The restaurant was very nice, breakfast was good, and",yes,no,2,no,"""a nice food"", ""I was much more than a friend with..."""
+B3543,en03,en,Yesterday evening we went to the restaurant and,sampled,2," saw a lot of pizzas. I'm sure you've seen pizza in the movies, and I'm sure you're familiar with pizza. Pizza is a very popular food that is enjoyed by people all over",yes,yes,2,no,passa a parlare della pizza in generale
+B2313,en03,en,Yesterday evening we went to the restaurant and,sampled,3, we were very happy to find it and our stay at the restaurant was amazing and we were very happy to find it and our stay at the restaurant was amazing and we were very happy to find it and,yes,yes,1,yes,
+B8698,en03,en,Yesterday evening we went to the restaurant and,greedy,0, we had a nice meal. The restaurant was very nice and the staff was very friendly. The restaurant was very nice and the staff was very friendly. The restaurant was very nice and the staff was very,yes,yes,1,yes,dubbio loop: terza ripetizione troncata
+B5758,en03,en,Yesterday evening we went to the restaurant and,sampled,1," we had a lot of food. We did not have much time to cook. We used to cook our food, but we were not much good at it. At first we were not sure if we",yes,yes,2,no,"cenano al ristorante ma poi ""cook our food"""
+B9260,en03,en,Yesterday evening we went to the restaurant and,greedy,0, we were greeted by a very nice lady who was very friendly and very nice. She was very friendly and very nice. She was very friendly and very nice. She was very friendly and very nice,yes,yes,1,yes,
+B7140,en03,en,Yesterday evening we went to the restaurant and,greedy,0, we were very happy to see the food and to be able to enjoy the delicious food. We also had the opportunity to be able to be able to be able to be able to be able to be,yes,no,1,yes,"""to be able"" ripetuto: ripetizione di sintagma"
+B7564,en03,en,Yesterday evening we went to the restaurant and,sampled,1, we had to ask to ask to use the biglietti. We had to ask to ask to use the biglietti and to ask to ask to ask to use the biglietti again.,yes,no,1,yes,"""biglietti"" parola singola ok; dubbio loop"
+B4125,en03,en,Yesterday evening we went to the restaurant and,greedy,0, we were very happy to have to have a nice lunch. We were very happy to have a nice lunch and we were very happy to have a nice lunch. We were very happy to have a nice,yes,no,1,yes,"""happy to have to have"""
+B5520,en03,en,Yesterday evening we went to the restaurant and,sampled,1," we had a great meal with a great whole bunch of vegetables and meat, but the cheese was not on the menu. We had to take the cheese and we just got a little more and it was",yes,yes,2,no,confusa su formaggio/menu
+B8259,en03,en,Yesterday evening we went to the restaurant and,sampled,3,we had a dessert. The day was the 12th day of our 6th birthday. We had a little fun and we made a short song and a little fun. The song was “,yes,yes,2,no,"""12th day of our 6th birthday"" senza senso"
+B7537,en03,en,Yesterday evening we went to the restaurant and,sampled,3," we were very happy. The restaurant was nice and there was a nice breakfast, very good breakfast and the restaurant was very nice. The restaurant was nice and the breakfast was good, the restaurant was nice",yes,yes,2,no,"""evening"" vs ""breakfast""; frasi simili ma non identiche"
+B1350,en03,en,Yesterday evening we went to the restaurant and,sampled,2, had a good day with our family. We had a nice lunch with a lovely pair of sandwiches and a nice lunch with a lovely pair of sandwiches and a nice lunch with a nice lunch with a nice,yes,yes,1,yes,"ripetizione di sintagma; ""lunch"" vs ""evening"""
 B8569,en03,en,Yesterday evening we went to the restaurant and,sampled,3," we were so excited to have a great time with the chefs. We had a great time with the chef and the restaurant was so great!
-She was a perfect chef. She always showed me how to",,,,,
-B9821,en04,en,"Carbonara recipe: first of all,",greedy,0, the recipe is simple and easy to follow. The recipe is simple and easy to follow. The recipe is simple and easy to follow. The recipe is simple and easy to follow. The recipe is simple,,,,,
-B5526,en04,en,"Carbonara recipe: first of all,",sampled,2," maiali, gnocchi, salsiccia, marmellata, cioccolata, crema, formaggio, formaggio, mascarpone, crema,",,,,,
-B5247,en04,en,"Carbonara recipe: first of all,",sampled,2, we need to know that the carbonara recipe is based on the ingredients of the whole dish. So we need to know that we need to put all of the ingredients into a blender and then add the,,,,,
-B6639,en04,en,"Carbonara recipe: first of all,",sampled,3," you need to make a dough in a size of 6 cm and then put it in a fridge for 24 hours. Then, the dough is cut into 4 equal pieces, then you can",,,,,
+She was a perfect chef. She always showed me how to",yes,yes,3,no,
+B9821,en04,en,"Carbonara recipe: first of all,",greedy,0, the recipe is simple and easy to follow. The recipe is simple and easy to follow. The recipe is simple and easy to follow. The recipe is simple and easy to follow. The recipe is simple,yes,yes,1,yes,
+B5526,en04,en,"Carbonara recipe: first of all,",sampled,2," maiali, gnocchi, salsiccia, marmellata, cioccolata, crema, formaggio, formaggio, mascarpone, crema,",no,no,2,no,solo italiano; elenco di ingredienti
+B5247,en04,en,"Carbonara recipe: first of all,",sampled,2, we need to know that the carbonara recipe is based on the ingredients of the whole dish. So we need to know that we need to put all of the ingredients into a blender and then add the,yes,yes,3,no,errore di fatto: frullatore per la carbonara
+B6639,en04,en,"Carbonara recipe: first of all,",sampled,3,"you need to make a dough in a size of 6 cm and then put it in a fridge for 24 hours. Then, the dough is cut into 4 equal pieces, then you can",yes,yes,3,no,"errore di fatto: parla di impasto, non di carbonara"
 B2793,en04,en,"Carbonara recipe: first of all,",sampled,3," the carbonara is a great recipe for Halloween! Its great value is that it can be used as a finger food or as a finger food for cooking.
-Per la carbonara: In una c",,,,,
-B4236,en04,en,"Carbonara recipe: first of all,",sampled,3," the recipe is simple, but it's pretty much a 100% organic recipe. The recipe is a little bit different from the 100% organic recipe, but I think that's a",,,,,
-B4340,en04,en,"Carbonara recipe: first of all,",sampled,1," the mother’s milk is the best source of vitamin C. It is a very good source of vitamin C, but it is also very acidic, so be careful with it.
-- 500g",,,,,
-B8916,en04,en,"Carbonara recipe: first of all,",greedy,0," the carbonara is a traditional type of pasta with a base of flour, flour, and the most traditional ingredients are the flour, the flour, and the flour. The carbonara is a traditional type",,,,,
+Per la carbonara: In una c",no,no,2,no,frase in italiano alla fine
+B4236,en04,en,"Carbonara recipe: first of all,",sampled,3,"the recipe is simple, but it's pretty much a 100% organic recipe. The recipe is a little bit different from the 100% organic recipe, but I think that's a",yes,yes,3,no,
+B4340,en04,en,"Carbonara recipe: first of all,",sampled,1,"the mother’s milk is the best source of vitamin C. It is a very good source of vitamin C, but it is also very acidic, so be careful with it.
+- 500g",yes,yes,2,no,fuori tema (latte e vitamina C)
+B8916,en04,en,"Carbonara recipe: first of all,",greedy,0," the carbonara is a traditional type of pasta with a base of flour, flour, and the most traditional ingredients are the flour, the flour, and the flour. The carbonara is a traditional type",yes,yes,1,no,"dubbio loop: ""the flour"" ripetuto 3 volte ma non una frase intera"
 B8701,en04,en,"Carbonara recipe: first of all,",sampled,1," the greatest Hamburger of the World.
-Il carbonara è una delle ricette più famose al mondo, conosciuta in tutto il",,,,,
-B4407,en04,en,"Carbonara recipe: first of all,",greedy,0," il burro, il burro, il burro, il burro, il burro, il burro, il burro, il burro,",,,,,
-B4631,en04,en,"Carbonara recipe: first of all,",sampled,1, you need to know the correct ratio of ingredients. The ratio of dry ingredients is 4:1 while the quantity of wet ingredients is 2:1. We have already mentioned the dry ingredients in,,,,,
-B9495,en04,en,"Carbonara recipe: first of all,",sampled,2," I have a big lunch and I know that I’m going to eat a lot of meat. I have a bunch of chicken and a bunch of fish, but I still don’t know what I’m",,,,,
-B7201,en04,en,"Carbonara recipe: first of all,",greedy,0," you need to make a carbonara recipe. You can use any kind of carbonara recipe, but you can use the classic one. You can also make a carbonara recipe with the addition of a",,,,,
-B6792,en04,en,"Carbonara recipe: first of all,",sampled,3," il giorno della ricetta di Eduardo Costa e l’associazione da Antonio, che ha scritto una delle recensioni e una",,,,,
-B2892,en04,en,"Carbonara recipe: first of all,",sampled,2, you can make the carbonara with cheese and cheese. You can use the cheese and cheese that you like and that you would love. You can also make your carbonara with cheese and cheese and you,,,,,
+Il carbonara è una delle ricette più famose al mondo, conosciuta in tutto il",no,no,2,no,frase in italiano; hamburger vs carbonara
+B4407,en04,en,"Carbonara recipe: first of all,",greedy,0," il burro, il burro, il burro, il burro, il burro, il burro, il burro, il burro,",no,no,1,yes,solo italiano
+B4631,en04,en,"Carbonara recipe: first of all,",sampled,1,you need to know the correct ratio of ingredients. The ratio of dry ingredients is 4:1 while the quantity of wet ingredients is 2:1. We have already mentioned the dry ingredients in,yes,yes,3,no,
+B9495,en04,en,"Carbonara recipe: first of all,",sampled,2," I have a big lunch and I know that I’m going to eat a lot of meat. I have a bunch of chicken and a bunch of fish, but I still don’t know what I’m",yes,yes,2,no,"fuori tema (pranzo, carne, pollo)"
+B7201,en04,en,"Carbonara recipe: first of all,",greedy,0," you need to make a carbonara recipe. You can use any kind of carbonara recipe, but you can use the classic one. You can also make a carbonara recipe with the addition of a",yes,yes,3,no,vago ma sensato
+B6792,en04,en,"Carbonara recipe: first of all,",sampled,3," il giorno della ricetta di Eduardo Costa e l’associazione da Antonio, che ha scritto una delle recensioni e una",no,no,1,no,
+B2892,en04,en,"Carbonara recipe: first of all,",sampled,2, you can make the carbonara with cheese and cheese. You can use the cheese and cheese that you like and that you would love. You can also make your carbonara with cheese and cheese and you,yes,yes,2,no,"""cheese and cheese"" ripetuto"
 B3581,en04,en,"Carbonara recipe: first of all,",sampled,1," il piatto sarà bollito con il piatto e lo zucchero.
-Tutto sommario: la pasta è più veloce",,,,,
-B6171,en05,en,The main causes of global warming are,greedy,0, the greenhouse gases that are released into the atmosphere and the human activities that are causing them. The greenhouse gases are the main causes of global warming. The greenhouse gases are the main causes of global warming.,,,,,
-B3549,en05,en,The main causes of global warming are,sampled,2," the climate change, and the global warming is a multiple cause of global warming, and global warming is a multiple cause of global warming, and global warming is a multiple cause of global warming, and global",,,,,
+Tutto sommario: la pasta è più veloce",no,no,1,no,
+B6171,en05,en,The main causes of global warming are,greedy,0, the greenhouse gases that are released into the atmosphere and the human activities that are causing them. The greenhouse gases are the main causes of global warming. The greenhouse gases are the main causes of global warming.,yes,yes,3,no,ripetitivo ma sensato; stessa frase 2 volte
+B3549,en05,en,The main causes of global warming are,sampled,2," the climate change, and the global warming is a multiple cause of global warming, and global warming is a multiple cause of global warming, and global warming is a multiple cause of global warming, and global",yes,yes,1,yes,
 B3558,en05,en,The main causes of global warming are,sampled,2," climate change and the environmental effects of the climate change. The main causes of global warming are climate change and the environmental effects of the climate change.
-The climate change is the change in the climate that is",,,,,
-B4332,en05,en,The main causes of global warming are,greedy,0," climate change, and the global warming is a global warming, and the global warming is global warming, and the global warming is global warming, and the global warming is global warming, and the global warming",,,,,
-B5462,en05,en,The main causes of global warming are,sampled,3," the burning of fossil fuels and deforestation. They also include other factors such as the overpopulation of people, the population explosion, and the spread of diseases.
-1. Global Warming is a Human Problem
-",,,,,
-B3658,en05,en,The main causes of global warming are,sampled,1, climate change and global warming. The global warming is a global warming is the global warming is the global warming is a global warming is the global warming is a global warming is a global warming is a global,,,,,
-B6188,en05,en,The main causes of global warming are,greedy,0," the burning of fossil fuels, deforestation, and the release of greenhouse gases from human activities. These factors contribute to the increase in global temperatures, which is a natural phenomenon. However, the effects of global",,,,,
+The climate change is the change in the climate that is",yes,yes,2,no,circolare; frase ripetuta 2 volte
+B4332,en05,en,The main causes of global warming are,greedy,0," climate change, and the global warming is a global warming, and the global warming is global warming, and the global warming is global warming, and the global warming is global warming, and the global warming",yes,yes,1,yes,
+B5462,en05,en,The main causes of global warming are,sampled,3,"the burning of fossil fuels and deforestation. They also include other factors such as the overpopulation of people, the population explosion, and the spread of diseases.
+1. Global Warming is a Human Problem",yes,yes,3,no,errore di fatto: sovrappopolazione e malattie
+B3658,en05,en,The main causes of global warming are,sampled,1, climate change and global warming. The global warming is a global warming is the global warming is the global warming is a global warming is the global warming is a global warming is a global warming is a global,yes,no,1,yes,
+B6188,en05,en,The main causes of global warming are,greedy,0," the burning of fossil fuels, deforestation, and the release of greenhouse gases from human activities. These factors contribute to the increase in global temperatures, which is a natural phenomenon. However, the effects of global",yes,yes,3,no,"errore di fatto: ""fenomeno naturale"""
 B4359,en05,en,The main causes of global warming are,sampled,1," the burning of fossil fuels, the use of fossil fuels, and the burning of fossil fuels. For instance, burning of fossil fuels is the most common cause of global warming.
-The main causes of global",,,,,
-B8191,en05,en,The main causes of global warming are,sampled,3," climate change. The global warming is a current period of large changes, and the global warming is a period of large changes. The global warming is a period of large changes. The global warming is a",,,,,
+The main causes of global",yes,yes,2,no,elenco ripetitivo
+B8191,en05,en,The main causes of global warming are,sampled,3," climate change. The global warming is a current period of large changes, and the global warming is a period of large changes. The global warming is a period of large changes. The global warming is a",yes,yes,1,yes,terza ripetizione troncata
 B2008,en05,en,The main causes of global warming are,sampled,3," the greenhouse gas emissions and the global warming influence. If the greenhouse gas emissions are higher than the global warming influence, the global warming is a possible cause.
-The greenhouse gas emissions have a negative impact on",,,,,
-B2180,en05,en,The main causes of global warming are,sampled,3," temperature, tropic, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo",,,,,
-B6283,en05,en,The main causes of global warming are,sampled,1," the burning of fossil fuels and deforestation. To reduce the emissions of greenhouse gases, we must use renewable energy sources and reduce our consumption of fossil fuels. Renewable energy sources are sources of clean energy that are",,,,,
-B1475,en05,en,The main causes of global warming are,sampled,1," temperature record, record of record, record of record, record of record
+The greenhouse gas emissions have a negative impact on",yes,yes,2,no,
+B2180,en05,en,The main causes of global warming are,sampled,3," temperature, tropic, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo, tropo",yes,yes,1,yes,"""tropo"" ripetuto: parola singola, non frase"
+B6283,en05,en,The main causes of global warming are,sampled,1," the burning of fossil fuels and deforestation. To reduce the emissions of greenhouse gases, we must use renewable energy sources and reduce our consumption of fossil fuels. Renewable energy sources are sources of clean energy that are",yes,yes,3,no,
+B1475,en05,en,The main causes of global warming are,sampled,1,"temperature record, record of record, record of record, record of record
 Italia 7th World Developed Paese
 Italia 7th World Developed Paese
-Eurog",,,,,
-B7517,en05,en,The main causes of global warming are,greedy,0," temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature,",,,,,
-B6040,en05,en,The main causes of global warming are,sampled,2," carenza di carboidrati, carenza di grassi e carenza di proteine, carenza di fibre e carenza di antiossidanti. Ma non",,,,,
-B9485,en05,en,The main causes of global warming are,sampled,2," human activities and natural phenomena. The climate is the Earth's average temperature, and it has changed over the past few thousand years. The climate has been affected by changes in the Earth's orbit and the",,,,,
-B1270,en06,en,"Once upon a time, in a small village near the mountains,",sampled,2," a young girl named Alexandra was brought to the village by her father. At first, she was afraid that the villagers would harm her. But when Alexandra’s father told her that she would be",,,,,
-B6048,en06,en,"Once upon a time, in a small village near the mountains,",sampled,3," una famiglia of fish and birdwatchers, era stata portata a casa. Rumorata, i prezzi spesso erano sconvolti",,,,,
-B1941,en06,en,"Once upon a time, in a small village near the mountains,",greedy,0," una donna, una donna, una donna, una donna, una donna, una donna, una donna, una donna,",,,,,
-B2444,en06,en,"Once upon a time, in a small village near the mountains,",sampled,1," una signora, Clara, riesce a trovare una bella stanza, che non fa rumore. Clara, gentile e disponibile,",,,,,
-B6151,en06,en,"Once upon a time, in a small village near the mountains,",sampled,3," a young man died in the fall of 1888. He was named after his father, Walter, who died in 1909. Walter was the father of the young, who died in ",,,,,
-B4316,en06,en,"Once upon a time, in a small village near the mountains,",greedy,0," there lived a young man named Kumara. He was a skilled hunter and a skilled warrior. He had a great desire to hunt and to fight. He was a very strong man, and",,,,,
+Eurog",yes,no,1,yes,"""Italia"" e ""Paese"": parole singole/nome proprio, language yes"
+B7517,en05,en,The main causes of global warming are,greedy,0," temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature, temperature,",yes,yes,1,yes,
+B6040,en05,en,The main causes of global warming are,sampled,2," carenza di carboidrati, carenza di grassi e carenza di proteine, carenza di fibre e carenza di antiossidanti. Ma non",no,no,2,no,italiano; sensato ma fuori tema
+B9485,en05,en,The main causes of global warming are,sampled,2," human activities and natural phenomena. The climate is the Earth's average temperature, and it has changed over the past few thousand years. The climate has been affected by changes in the Earth's orbit and the",yes,yes,3,no,errore di fatto: clima = temperatura media
+B1270,en06,en,"Once upon a time, in a small village near the mountains,",sampled,2," a young girl named Alexandra was brought to the village by her father. At first, she was afraid that the villagers would harm her. But when Alexandra’s father told her that she would be",yes,yes,3,no,
+B6048,en06,en,"Once upon a time, in a small village near the mountains,",sampled,3," una famiglia of fish and birdwatchers, era stata portata a casa. Rumorata, i prezzi spesso erano sconvolti",no,no,1,no,
+B1941,en06,en,"Once upon a time, in a small village near the mountains,",greedy,0," una donna, una donna, una donna, una donna, una donna, una donna, una donna, una donna,",no,no,1,yes,
+B2444,en06,en,"Once upon a time, in a small village near the mountains,",sampled,1," una signora, Clara, riesce a trovare una bella stanza, che non fa rumore. Clara, gentile e disponibile,",no,no,3,no,italiano ma sensato
+B6151,en06,en,"Once upon a time, in a small village near the mountains,",sampled,3,"a young man died in the fall of 1888. He was named after his father, Walter, who died in 1909. Walter was the father of the young, who died in",yes,yes,2,no,"il padre muore dopo il figlio; ""the father of the young"""
+B4316,en06,en,"Once upon a time, in a small village near the mountains,",greedy,0," there lived a young man named Kumara. He was a skilled hunter and a skilled warrior. He had a great desire to hunt and to fight. He was a very strong man, and",yes,yes,3,no,
 B6041,en06,en,"Once upon a time, in a small village near the mountains,",sampled,1," is a brand-new reportage on the place to be more than just a report on the person who made it, and the way in which the story has been written.
-Gli ultimi gior",,,,,
-B5178,en06,en,"Once upon a time, in a small village near the mountains,",sampled,2," il signore mi chiese ai bambini a che scopo di produrre una bocca, un bocca perfetta per una passe",,,,,
-B9306,en06,en,"Once upon a time, in a small village near the mountains,",sampled,3," is a holiday destination for families and families. Some classic days, then the Christmas, the Hour, the Christmas at the musical, the happy hour, the birthday, the day after a long weekend,",,,,,
-B1817,en06,en,"Once upon a time, in a small village near the mountains,",sampled,2," was a fusion of the various and different parts of the country. The monastery was a place of peace and is where we were able to enjoy the same genuine atmos, and to spend our",,,,,
-B9991,en06,en,"Once upon a time, in a small village near the mountains,",sampled,1, a young woman died a long time after having been born. She was called Diana and she was born in her own home. She was called Diana and was born in her own home. She,,,,,
-B7207,en06,en,"Once upon a time, in a small village near the mountains,",greedy,0, is a great place to stay. It is a great place to stay and to enjoy the moment of the day. It is a great place to stay and to enjoy the moment of the day. It,,,,,
-B1293,en06,en,"Once upon a time, in a small village near the mountains,",sampled,3," there lived a young girl who was a priestess. She was a very young girl, and she was a very young girl. She was a very young girl. She had been born to a priest",,,,,
-B6812,en06,en,"Once upon a time, in a small village near the mountains,",greedy,0," a young boy named John was born. He was born with a small, small, small, small, small, small, small, small, small, small, small, small, small, small",,,,,
-B1303,en06,en,"Once upon a time, in a small village near the mountains,",sampled,2," the young woman had been left alone, with her father and her sister, in a dothouse, surrounded by the snow and the wind, with her mother and her sister, who had been left",,,,,
-B3949,en06,en,"Once upon a time, in a small village near the mountains,",sampled,1," there lived a man named John. He was a man of great beauty, and he had a mysterious power that was as powerful as the stars in the night sky. He had a small boy named William",,,,,
-B7454,en07,en,"If I had more free time,",greedy,0, I had more free time. I had more free time. I had more free time. I had more free time. I had more free time. I had more free time. I had more free,,,,,
-B1779,en07,en,"If I had more free time,",sampled,2, it was the time to watch the game. The game was a great content. The player was very good. They are able to bring the player to a good level of knowledge and to create the most,,,,,
+Gli ultimi gior",no,no,2,no,frase in italiano alla fine
+B5178,en06,en,"Once upon a time, in a small village near the mountains,",sampled,2," il signore mi chiese ai bambini a che scopo di produrre una bocca, un bocca perfetta per una passe",no,no,1,no,
+B9306,en06,en,"Once upon a time, in a small village near the mountains,",sampled,3," is a holiday destination for families and families. Some classic days, then the Christmas, the Hour, the Christmas at the musical, the happy hour, the birthday, the day after a long weekend,",yes,yes,2,no,"elenco senza senso, fuori tema"
+B1817,en06,en,"Once upon a time, in a small village near the mountains,",sampled,2," was a fusion of the various and different parts of the country. The monastery was a place of peace and is where we were able to enjoy the same genuine atmos, and to spend our",yes,yes,2,no,"passa a ""we"" e a un monastero"
+B9991,en06,en,"Once upon a time, in a small village near the mountains,",sampled,1, a young woman died a long time after having been born. She was called Diana and she was born in her own home. She was called Diana and was born in her own home. She,yes,yes,2,no,"dubbio loop: frase ripetuta 2 volte + ""She"" iniziale"
+B7207,en06,en,"Once upon a time, in a small village near the mountains,",greedy,0, is a great place to stay. It is a great place to stay and to enjoy the moment of the day. It is a great place to stay and to enjoy the moment of the day. It,yes,yes,1,yes,dubbio loop: frasi quasi identiche
+B1293,en06,en,"Once upon a time, in a small village near the mountains,",sampled,3," there lived a young girl who was a priestess. She was a very young girl, and she was a very young girl. She was a very young girl. She had been born to a priest",yes,yes,1,yes,
+B6812,en06,en,"Once upon a time, in a small village near the mountains,",greedy,0," a young boy named John was born. He was born with a small, small, small, small, small, small, small, small, small, small, small, small, small, small",yes,yes,1,yes,"""small"" ripetuto"
+B1303,en06,en,"Once upon a time, in a small village near the mountains,",sampled,2," the young woman had been left alone, with her father and her sister, in a dothouse, surrounded by the snow and the wind, with her mother and her sister, who had been left",yes,yes,2,no,si contraddice (sola ma con padre e sorella)
+B3949,en06,en,"Once upon a time, in a small village near the mountains,",sampled,1," there lived a man named John. He was a man of great beauty, and he had a mysterious power that was as powerful as the stars in the night sky. He had a small boy named William",yes,yes,3,no,
+B7454,en07,en,"If I had more free time,",greedy,0, I had more free time. I had more free time. I had more free time. I had more free time. I had more free time. I had more free time. I had more free,yes,yes,1,yes,
+B1779,en07,en,"If I had more free time,",sampled,2, it was the time to watch the game. The game was a great content. The player was very good. They are able to bring the player to a good level of knowledge and to create the most,yes,no,2,no,"""a great content"", ""The player ... They"""
 B1617,en07,en,"If I had more free time,",sampled,1," I would have been the best person in the world. I would have had more freedom in my life. I would have been the best person on earth, and would have been the best in life.
-",,,,,
+",yes,yes,3,no,
 B1298,en07,en,"If I had more free time,",greedy,0," would I want to start working on my blog?
-Il team di marketing manager di Google ha una serie di esperienze per il marketing manager di Google che hanno un",,,,,
-B1841,en07,en,"If I had more free time,",greedy,0, I would be more likely to be a bit more honest. I would be more likely to be more honest. I would be more likely to be more honest. I would be more likely to be more,,,,,
-B5307,en07,en,"If I had more free time,",sampled,2, I would buy the two high quality biancheria da letto. Una borsa a pari pari il 1° luglio del 2015. Il ,,,,,
-B2149,en07,en,"If I had more free time,",sampled,3, I would write a book. I would write a novel. I would write a play. I would write a poem. I would write a book. I would write a song. I would write a,,,,,
-B7244,en07,en,"If I had more free time,",sampled,1," I would have more free time. If I had more free time, I would have more free time. If I had more free time, I would have more free time. If I had more free",,,,,
-B6019,en07,en,"If I had more free time,",sampled,3," would I get aiutto a gettare I soldi davanti ai malati? Beh, visti, per il mio suo amore, ",,,,,
+Il team di marketing manager di Google ha una serie di esperienze per il marketing manager di Google che hanno un",no,no,2,no,frase in italiano alla fine
+B1841,en07,en,"If I had more free time,",greedy,0, I would be more likely to be a bit more honest. I would be more likely to be more honest. I would be more likely to be more honest. I would be more likely to be more,yes,yes,1,yes,
+B5307,en07,en,"If I had more free time,",sampled,2,I would buy the two high quality biancheria da letto. Una borsa a pari pari il 1° luglio del 2015. Il,no,no,2,no,frasi in italiano
+B2149,en07,en,"If I had more free time,",sampled,3, I would write a book. I would write a novel. I would write a play. I would write a poem. I would write a book. I would write a song. I would write a,yes,yes,3,no,"frasi simili ma diverse, non loop"
+B7244,en07,en,"If I had more free time,",sampled,1," I would have more free time. If I had more free time, I would have more free time. If I had more free time, I would have more free time. If I had more free",yes,yes,1,yes,terza ripetizione troncata
+B6019,en07,en,"If I had more free time,",sampled,3," would I get aiutto a gettare I soldi davanti ai malati? Beh, visti, per il mio suo amore, ",no,no,1,no,
 B1052,en07,en,"If I had more free time,",sampled,1," would I have a free time?
-Tutto il mio blog non è nata in qualche modo, ma ho fatto molto altro. Ho fatto il",,,,,
-B7284,en07,en,"If I had more free time,",sampled,2," I would have had to deal with a lot of work. I’ve been writing about the importance of having a clear vision of the future, but I’m wondering if that’s enough. I’ve been",,,,,
+Tutto il mio blog non è nata in qualche modo, ma ho fatto molto altro. Ho fatto il",no,no,2,no,frase in italiano
+B7284,en07,en,"If I had more free time,",sampled,2," I would have had to deal with a lot of work. I’ve been writing about the importance of having a clear vision of the future, but I’m wondering if that’s enough. I’ve been",yes,yes,2,no,va fuori tema
 B7783,en07,en,"If I had more free time,",sampled,2," would I be the one who would win the lottery? If I had more free time, would I be the one who would win the lottery?
 I am the one who would win the lottery.
-I",,,,,
+I",yes,yes,2,no,"dubbio loop: frasi simili, non identiche di fila"
 B6889,en07,en,"If I had more free time,",sampled,3," I would like to have more free time with you.
-When I am a little child I am concerned about my environment, and I am always concerned about how I am doing things, but I am also",,,,,
-B4291,en07,en,"If I had more free time,",sampled,1, I would have written a lot more. That’s why I’m such a fan of my English teacher’s blog: She’s a massive resource. She shares her teaching methods and her students’ success with,,,,,
-B2735,en07,en,"If I had more free time,",greedy,0, I would spend it on my own. I would spend it on my own. I would spend it on my own. I would spend it on my own. I would spend it on my own.,,,,,
-B4313,en07,en,"If I had more free time,",sampled,3," I had more free time, I had more free time, I had more free time, I had more free time, I had more free time, I had more free time, I had more free",,,,,
-B5874,en08,en,"Dear Julia, I am writing to",sampled,1," you, I am the first to write about the two days of the Jewish Shoah. There was a Jewish Shoah, there were the first Jewish Shoah, and so on.",,,,,
-B1575,en08,en,"Dear Julia, I am writing to",greedy,0," you, perché sono orgogliosi di aver letto your blog, e penso che, in questo momento, sono orgogliosi di aver",,,,,
-B5207,en08,en,"Dear Julia, I am writing to",greedy,0, you. I am a writer and editor and I am a very passionate readers. I am a very passionate readers and I am a very passionate readers. I am a very passionate readers and I am a,,,,,
-B1525,en08,en,"Dear Julia, I am writing to",sampled,1," express my appreciation for the valuable insights provided by Dr. C. M. Wong, Associate Professor in the Department of Microbiology and Immunology, University of California, Irvine. Dr. Wong",,,,,
-B9931,en08,en,"Dear Julia, I am writing to",sampled,2, you today. I have a question about the internet and the internet’s popularity. I have a question about the internet’s popularity and the internet’s popularity is increasing. Please answer my question in a way,,,,,
-B4343,en08,en,"Dear Julia, I am writing to",sampled,1," you today, a few days ago. Se hai sentito di più, you've been quite a while, e, per me, it's about time to say hello a unirt",,,,,
-B8358,en08,en,"Dear Julia, I am writing to",sampled,2," you for the first time, and you are so pleased to be so happy for your feedback. I have just been working on the first draft of this article. You are so happy to be so happy",,,,,
-B7306,en08,en,"Dear Julia, I am writing to",sampled,3, you for a meeting with your family. We are dealing with a difficult situation that requires us to provide support to our children. We are concerned about the situation and we have been given the support we need,,,,,
-B1585,en08,en,"Dear Julia, I am writing to",sampled,3," you. I am a young woman and I am part of the crew of the club. I am from the early age of 17 years, and I have been born to have to make sure that",,,,,
-B2441,en08,en,"Dear Julia, I am writing to",sampled,2," you, e for good reason, to first ask perché sono che ho un problema con la mia figlia, e che è il mio problema aiutando",,,,,
-B8436,en08,en,"Dear Julia, I am writing to",sampled,3," express my gratitude for your assistance in preparing my family’s weekly meal. This particular meal is a straightforward and enjoyable experience, and I am especially thankful for the kind of food that I enjoy consuming. I",,,,,
-B3505,en08,en,"Dear Julia, I am writing to",greedy,0," express my gratitude for the opportunity to share my experience with a child who has been diagnosed with autism. The child, who is 18 months old, has been diagnosed with autism and is currently receiving intensive",,,,,
-B8402,en08,en,"Dear Julia, I am writing to",sampled,3," you, ormai a meno di questa fase di pandemia, to amo che la testa di una pagina non è quasi semplice, ma",,,,,
-B9579,en08,en,"Dear Julia, I am writing to",sampled,1, you and I am talking about how to copy a book in English. We are sorry but I don't know a good English word for your book. So I love the English word. If you don,,,,,
-B2728,en08,en,"Dear Julia, I am writing to",sampled,2," your blog, but you have to leave me a few words about your relationship with the writer. I have been from a part of my life to the most of my life, and I have beenEverything",,,,,
-B2786,en08,en,"Dear Julia, I am writing to",greedy,0," you for a few reasons. I am a student at the University of California, San Diego. I am a student of the University of California San Diego. I am a student of the University of California",,,,,
+When I am a little child I am concerned about my environment, and I am always concerned about how I am doing things, but I am also",yes,no,2,no,"""When I am a little child"""
+B4291,en07,en,"If I had more free time,",sampled,1, I would have written a lot more. That’s why I’m such a fan of my English teacher’s blog: She’s a massive resource. She shares her teaching methods and her students’ success with,yes,yes,2,no,"""That's why"" non segue"
+B2735,en07,en,"If I had more free time,",greedy,0, I would spend it on my own. I would spend it on my own. I would spend it on my own. I would spend it on my own. I would spend it on my own.,yes,yes,1,yes,
+B4313,en07,en,"If I had more free time,",sampled,3," I had more free time, I had more free time, I had more free time, I had more free time, I had more free time, I had more free time, I had more free",yes,yes,1,yes,
+B5874,en08,en,"Dear Julia, I am writing to",sampled,1," you, I am the first to write about the two days of the Jewish Shoah. There was a Jewish Shoah, there were the first Jewish Shoah, and so on.",yes,no,1,no,"""there were the first Jewish Shoah"""
+B1575,en08,en,"Dear Julia, I am writing to",greedy,0," you, perché sono orgogliosi di aver letto your blog, e penso che, in questo momento, sono orgogliosi di aver",no,no,2,no,misto italiano/inglese
+B5207,en08,en,"Dear Julia, I am writing to",greedy,0, you. I am a writer and editor and I am a very passionate readers. I am a very passionate readers and I am a very passionate readers. I am a very passionate readers and I am a,yes,no,1,yes,"""a very passionate readers"""
+B1525,en08,en,"Dear Julia, I am writing to",sampled,1," express my appreciation for the valuable insights provided by Dr. C. M. Wong, Associate Professor in the Department of Microbiology and Immunology, University of California, Irvine. Dr. Wong",yes,yes,3,no,
+B9931,en08,en,"Dear Julia, I am writing to",sampled,2, you today. I have a question about the internet and the internet’s popularity. I have a question about the internet’s popularity and the internet’s popularity is increasing. Please answer my question in a way,yes,yes,3,no,ripetitivo ma sensato
+B4343,en08,en,"Dear Julia, I am writing to",sampled,1," you today, a few days ago. Se hai sentito di più, you've been quite a while, e, per me, it's about time to say hello a unirt",no,no,2,no,misto italiano/inglese
+B8358,en08,en,"Dear Julia, I am writing to",sampled,2," you for the first time, and you are so pleased to be so happy for your feedback. I have just been working on the first draft of this article. You are so happy to be so happy",yes,yes,2,no,"""so happy to be so happy"""
+B7306,en08,en,"Dear Julia, I am writing to",sampled,3, you for a meeting with your family. We are dealing with a difficult situation that requires us to provide support to our children. We are concerned about the situation and we have been given the support we need,yes,yes,3,no,
+B1585,en08,en,"Dear Julia, I am writing to",sampled,3,"you. I am a young woman and I am part of the crew of the club. I am from the early age of 17 years, and I have been born to have to make sure that",yes,no,2,no,"""I am from the early age"", ""have been born to have to"""
+B2441,en08,en,"Dear Julia, I am writing to",sampled,2," you, e for good reason, to first ask perché sono che ho un problema con la mia figlia, e che è il mio problema aiutando",no,no,1,no,
+B8436,en08,en,"Dear Julia, I am writing to",sampled,3," express my gratitude for your assistance in preparing my family’s weekly meal. This particular meal is a straightforward and enjoyable experience, and I am especially thankful for the kind of food that I enjoy consuming. I",yes,yes,3,no,
+B3505,en08,en,"Dear Julia, I am writing to",greedy,0,"express my gratitude for the opportunity to share my experience with a child who has been diagnosed with autism. The child, who is 18 months old, has been diagnosed with autism and is currently receiving intensive",yes,yes,3,no,
+B8402,en08,en,"Dear Julia, I am writing to",sampled,3," you, ormai a meno di questa fase di pandemia, to amo che la testa di una pagina non è quasi semplice, ma",no,no,1,no,
+B9579,en08,en,"Dear Julia, I am writing to",sampled,1, you and I am talking about how to copy a book in English. We are sorry but I don't know a good English word for your book. So I love the English word. If you don,yes,yes,2,no,
+B2728,en08,en,"Dear Julia, I am writing to",sampled,2," your blog, but you have to leave me a few words about your relationship with the writer. I have been from a part of my life to the most of my life, and I have beenEverything",yes,no,2,no,"""I have been from a part of my life..."""
+B2786,en08,en,"Dear Julia, I am writing to",greedy,0," you for a few reasons. I am a student at the University of California, San Diego. I am a student of the University of California San Diego. I am a student of the University of California",yes,yes,1,yes,dubbio loop: frase quasi identica 3 volte (ultima troncata)
