@@ -83,6 +83,32 @@ class WeightChangeTests(unittest.TestCase):
             if key not in ("group:tables", "all"):
                 self.assertEqual(row["relative_change"], 0.0, key)
 
+    def test_layer_matrices_exclude_norm_weights(self):
+        with tempfile.TemporaryDirectory() as directory:
+            model = tiny_model(0)
+            with torch.no_grad():
+                for name, parameter in model.named_parameters():
+                    if name.startswith("blocks.0.") and parameter.dim() == 1:
+                        parameter.mul_(100.0)  # large, unchanged vector weights, as in the later layers of the 50B
+            before, after = Path(directory) / "a.pt", Path(directory) / "b.pt"
+            torch.save({"model": model.state_dict(), "model_config": asdict(model.cfg)}, before)
+            matrices = {n: p for n, p in model.named_parameters() if n.startswith("blocks.0.") and p.dim() >= 2}
+            with torch.no_grad():
+                for parameter in matrices.values():
+                    parameter.add_(0.01)
+            torch.save({"model": model.state_dict(), "model_config": asdict(model.cfg)}, after)
+            out = Path(directory) / "report.json"
+            subprocess.run([sys.executable, str(ROOT / "scripts/analyze_weight_change.py"), str(before), str(after),
+                            "--out", str(out)], check=True, capture_output=True)
+            summary = json.loads(out.read_text())["summary"]
+            original = torch.load(before, weights_only=False)["model"]
+        delta = sum(0.01 ** 2 * p.numel() for p in matrices.values())
+        norm = sum(float(original[n].double().square().sum()) for n in matrices)
+        self.assertAlmostEqual(summary["layer_matrices:00"]["relative_change"], (delta / norm) ** 0.5, places=6)
+        self.assertEqual(summary["layer_matrices:00"]["parameters"], sum(p.numel() for p in matrices.values()))
+        self.assertLess(summary["layer:00"]["relative_change"], 0.5 * summary["layer_matrices:00"]["relative_change"])
+        self.assertEqual(summary["layer_matrices:01"]["relative_change"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
