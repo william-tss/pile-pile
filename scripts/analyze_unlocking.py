@@ -28,6 +28,10 @@ Definitions (from the proposal):
   --noise the share of items on which the two noise pilots choose different Italian answers and the
   delta of each pilot.
 
+Safety checks: every directory must be a full evaluation (items_summary.json with limit null), every
+file of a task must hold the same items, and files of the same language must agree on each item's
+correct answer and number of choices; otherwise the script stops.
+
 Choices the proposal does not spell out, fixed here before running on real results:
 1. Tertiles: items sorted by margin (ties broken by item key), then cut into three contiguous parts of
    equal size (sizes differ by at most one; numpy.array_split). The strata are fixed from BEFORE and
@@ -68,6 +72,29 @@ RESAMPLES, SEED = 10_000, 1234
 def load(directory: Path, task: str) -> dict[str, dict]:
     path = directory / f"items_{task}.jsonl"
     return {row["key"]: row for row in map(json.loads, path.read_text().splitlines())}
+
+
+def check_full_run(directory: Path) -> None:
+    """Refuse partial evaluations: items_summary.json must exist and say limit null (no --limit)."""
+    summary = json.loads((directory / "items_summary.json").read_text())
+    if summary.get("limit") is not None:
+        raise ValueError(f"{directory}: evaluated with --limit {summary['limit']}; the analysis needs every item")
+
+
+def check_same_items(files: dict[str, dict], pairs: list[tuple[str, str]]) -> None:
+    """Every file must hold the same items; files of the same language must agree on each item's
+    correct answer and number of choices (so a key means the same question in both)."""
+    names = list(files)
+    reference = set(files[names[0]])
+    for name in names[1:]:
+        if set(files[name]) != reference:
+            raise ValueError(f"{name} and {names[0]} hold different items "
+                             f"({len(set(files[name]) - reference)} extra, {len(reference - set(files[name]))} missing)")
+    for a, b in pairs:
+        for key in reference:
+            x, y = files[a][key], files[b][key]
+            if x["gold"] != y["gold"] or len(x["lls"]) != len(y["lls"]):
+                raise ValueError(f"item {key}: {a} and {b} disagree on the correct answer or number of choices")
 
 
 def choice(row: dict, metric: str) -> int:
@@ -114,10 +141,15 @@ def stratified(strata: list[list[str]], known: set[str], unknown: set[str], reco
 
 def analyze_task(en_before: dict, it_before: dict, it_after: dict, en_after: dict | None, metric: str,
                  resamples: int = RESAMPLES, seed: int = SEED) -> dict:
-    files = [en_before, it_before, it_after] + ([en_after] if en_after is not None else [])
-    keys = sorted(set.intersection(*(set(f) for f in files)))
+    files = {"English BEFORE": en_before, "Italian BEFORE": it_before, "Italian AFTER": it_after}
+    pairs = [("Italian BEFORE", "Italian AFTER")]
+    if en_after is not None:
+        files["English AFTER"] = en_after
+        pairs.append(("English BEFORE", "English AFTER"))
+    check_same_items(files, pairs)
+    keys = sorted(en_before)
     if not keys:
-        raise ValueError("No item is present in every file")
+        raise ValueError("No items")
     en0 = {k: bool(en_before[k]["correct"]) for k in keys}
     it0 = {k: bool(it_before[k]["correct"]) for k in keys}
     it1 = {k: bool(it_after[k]["correct"]) for k in keys}
@@ -159,6 +191,12 @@ def analyze_task(en_before: dict, it_before: dict, it_after: dict, en_after: dic
         report["recovered_known"] = len(recovered)
         report["recovered_known_still_right_in_english"] = (
             sum(bool(en_after[k]["correct"]) for k in recovered) / len(recovered) if recovered else None)
+        not_recovered = [k for k in known if not it1[k]]
+        # Baselines for the share above: all K items, and the K items not recovered in Italian.
+        report["known_still_right_in_english"] = sum(bool(en_after[k]["correct"]) for k in known) / len(known)
+        report["not_recovered_known_still_right_in_english"] = (
+            sum(bool(en_after[k]["correct"]) for k in not_recovered) / len(not_recovered) if not_recovered else None)
+    report["gold_differs_between_languages"] = sum(en_before[k]["gold"] != it_before[k]["gold"] for k in keys)
     return report
 
 
@@ -180,14 +218,20 @@ def disagreement(first: dict, second: dict, keys: list[str], metric: str) -> flo
 
 def analyze(before: Path, after: Path, noise: list[Path] | None = None,
             resamples: int = RESAMPLES, seed: int = SEED) -> dict:
-    report = {"before": str(before), "after": str(after), "resamples": resamples, "seed": seed, "tasks": {}}
+    report = {"before": str(before), "after": str(after), "resamples": resamples, "seed": seed,
+              "interval_note": "bootstrap over items within fixed strata and groups: evaluation noise only, "
+                               "not training noise or uncertainty in the R0 groups", "tasks": {}}
+    for directory in [before, after] + list(noise or []):
+        check_full_run(directory)
     for name, (english, italian, metric) in PAIRS.items():
         en0, it0 = load(before, english), load(before, italian)
         report["tasks"][name] = analyze_task(en0, it0, load(after, italian), load(after, english), metric,
                                              resamples, seed)
         if noise:
             pilots = [load(d, italian) for d in noise]
-            keys = sorted(set(en0) & set(it0) & set(pilots[0]) & set(pilots[1]))
+            check_same_items({"Italian BEFORE": it0, "pilot A Italian": pilots[0], "pilot B Italian": pilots[1]},
+                             [("Italian BEFORE", "pilot A Italian"), ("Italian BEFORE", "pilot B Italian")])
+            keys = sorted(it0)
             pool = [k for k in keys if not it0[k]["correct"]]
             report["tasks"][name]["noise"] = {
                 "pilots": [str(d) for d in noise],
@@ -195,6 +239,8 @@ def analyze(before: Path, after: Path, noise: list[Path] | None = None,
                 "italian_choice_disagreement_k_and_u": disagreement(*pilots, pool, metric),
                 "delta_of_each_pilot": [analyze_task(en0, it0, p, None, metric, resamples, seed)["delta"]
                                         for p in pilots]}
+            deltas = report["tasks"][name]["noise"]["delta_of_each_pilot"]
+            report["tasks"][name]["noise"]["delta_difference"] = abs(deltas[0] - deltas[1])
     report["verdict"] = verdict(report["tasks"])
     return report
 

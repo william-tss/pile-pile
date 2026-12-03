@@ -11,8 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import analyze_unlocking as au  # noqa: E402
 
 
-def row(correct: bool, margin: float = 0.0, lls=(0.0, -1.0), chars=(1, 1)) -> dict:
-    return {"correct": bool(correct), "margin": float(margin), "lls": list(lls), "choice_chars": list(chars)}
+def row(correct: bool, margin: float = 0.0, lls=(0.0, -1.0), chars=(1, 1), gold: int = 0) -> dict:
+    return {"correct": bool(correct), "margin": float(margin), "lls": list(lls), "choice_chars": list(chars),
+            "gold": gold}
 
 
 def table(rows: dict) -> dict:
@@ -57,6 +58,26 @@ class StratifiedTests(unittest.TestCase):
         self.assertEqual(a["ci95"], b["ci95"])
         self.assertTrue(a["ci95"][0] > 0.2 and a["ci95"][1] < 0.4)
         self.assertTrue(a["ci95"][0] <= a["ci90"][0] <= a["delta"] <= a["ci90"][1] <= a["ci95"][1])
+
+    def test_bootstrap_resamples_within_strata(self):
+        # Recovery is 10% in one stratum and 90% in the other for both groups, with K and U shares that
+        # differ between strata. Resampling within strata only sees the within-stratum spread, so the
+        # interval width must match the stratified analytic standard error (a pooled resample would not).
+        known, unknown, rec, strata = set(), set(), {}, []
+        for s, (p, n_k, n_u) in enumerate([(0.1, 300, 900), (0.9, 900, 300)]):
+            members = []
+            for group, n in (("k", n_k), ("u", n_u)):
+                for j in range(n):
+                    key = f"{s}{group}{j}"
+                    members.append(key)
+                    (known if group == "k" else unknown).add(key)
+                    rec[key] = j < round(p * n)
+            strata.append(members)
+        r = au.stratified(strata, known, unknown, rec, np.random.default_rng(7), 20_000)
+        se = (sum(0.5 ** 2 * (p * (1 - p) / nk + p * (1 - p) / nu)
+                  for p, nk, nu in [(0.1, 300, 900), (0.9, 900, 300)])) ** 0.5
+        self.assertAlmostEqual(r["delta"], 0.0, places=12)
+        self.assertAlmostEqual((r["ci95"][1] - r["ci95"][0]) / (2 * 1.96 * se), 1.0, delta=0.05)
 
 
 def task_files(n_strata_items: int = 300):
@@ -118,11 +139,40 @@ class AnalyzeTaskTests(unittest.TestCase):
         self.assertEqual([d["known"] for d in dose], [30, 30, 30])
         self.assertLessEqual(dose[0]["english_margin_range"][1], dose[1]["english_margin_range"][0])
 
-    def test_only_items_present_in_every_file_are_used(self):
+    def test_missing_or_mismatched_items_are_refused(self):
         it1 = dict(self.it1)
         del it1["2-000"]
-        r = au.analyze_task(self.en0, self.it0, it1, self.en1, "acc", resamples=10, seed=1)
-        self.assertEqual(r["items"], self.r["items"] - 1)
+        with self.assertRaisesRegex(ValueError, "different items"):
+            au.analyze_task(self.en0, self.it0, it1, self.en1, "acc", resamples=10, seed=1)
+        it1 = dict(self.it1, **{"2-000": dict(self.it1["2-000"], gold=1)})
+        with self.assertRaisesRegex(ValueError, "correct answer or number of choices"):
+            au.analyze_task(self.en0, self.it0, it1, self.en1, "acc", resamples=10, seed=1)
+
+    def test_transfer_baselines(self):
+        known = [k for k in self.en0 if self.en0[k]["correct"] and not self.it0[k]["correct"]]
+        self.assertAlmostEqual(self.r["known_still_right_in_english"],
+                               sum(self.en1[k]["correct"] for k in known) / len(known))
+        rest = [k for k in known if not self.it1[k]["correct"]]
+        self.assertAlmostEqual(self.r["not_recovered_known_still_right_in_english"],
+                               sum(self.en1[k]["correct"] for k in rest) / len(rest))
+
+    def test_dose_response_places_each_k_third_with_all_u_in_the_main_strata(self):
+        known = {k for k in self.en0 if self.en0[k]["correct"] and not self.it0[k]["correct"]}
+        unknown = {k for k in self.en0 if not self.en0[k]["correct"] and not self.it0[k]["correct"]}
+        pool = sorted(known | unknown)
+        ordered = sorted(pool, key=lambda k: (self.it0[k]["margin"], k))
+        strata = [ordered[:100], ordered[100:200], ordered[200:]]
+        k_sorted = sorted(known, key=lambda k: (self.en0[k]["margin"], k))
+        for index, third in enumerate([k_sorted[:30], k_sorted[30:60], k_sorted[60:]]):
+            total, weighted = 0, 0.0
+            for s in strata:
+                ks = [x for x in s if x in third]
+                us = [x for x in s if x in unknown]
+                if ks and us:
+                    diff = sum(self.it1[x]["correct"] for x in ks) / len(ks) - sum(self.it1[x]["correct"] for x in us) / len(us)
+                    weighted += (len(ks) + len(us)) * diff
+                    total += len(ks) + len(us)
+            self.assertAlmostEqual(self.r["dose_response"][index]["delta"], weighted / total, places=12)
 
 
 class VerdictTests(unittest.TestCase):
@@ -140,6 +190,11 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(au.verdict(self.tasks((0.0, -0.03, 0.03))), "refuted")
         self.assertEqual(au.verdict(self.tasks((-0.10, -0.15, -0.05))), "refuted, reversed")
         self.assertEqual(au.verdict(self.tasks((-0.02, -0.04, -0.005))), "refuted, reversed")  # beats "refuted"
+        edge = {"hellaswag": {"delta": 0.0, "ci95": [-0.06, 0.06], "ci90": [-0.05, 0.05]},
+                "arc_easy": {"delta": 0.0, "ci95": [-0.1, 0.1], "ci90": [-0.08, 0.08]}}
+        self.assertEqual(au.verdict(edge), "refuted")  # 90% interval exactly at +-5 points
+        edge["hellaswag"]["ci90"] = [-0.05, 0.0501]
+        self.assertEqual(au.verdict(edge), "inconclusive")
 
 
 class ChoiceAndEndToEndTests(unittest.TestCase):
@@ -148,30 +203,41 @@ class ChoiceAndEndToEndTests(unittest.TestCase):
         self.assertEqual(au.choice(r, "acc"), 1)
         self.assertEqual(au.choice(r, "acc_norm"), 0)  # scores per character: -1.0, -3.0, -2.0
 
-    def test_end_to_end_with_noise_pilots(self):
+    def write_dirs(self, root: Path, limit=None):
         en0, it0, it1, en1 = task_files()
+        # pilot B differs from pilot A on the 100 items of the top third: under acc_norm (HellaSwag) it
+        # chooses answer 1, under acc (ARC-Easy) still answer 0, so a swapped metric would show.
+        pb = {k: dict(v, lls=[-1.0, -1.5], choice_chars=[1, 10]) if k.startswith("2-") else v for k, v in it1.items()}
+        dirs = {name: root / name for name in ("r0", "r1", "pa", "pb")}
+        content = {"r0": (en0, it0), "r1": (en1, it1), "pa": (en1, it1), "pb": (en1, pb)}
+        for name, path in dirs.items():
+            path.mkdir()
+            (path / "items_summary.json").write_text(json.dumps({"limit": limit if name == "r1" else None}))
+            en, it = content[name]
+            for task, rows in (("hellaswag", en), ("arc_easy", en), ("hellaswag_ita_mp", it), ("arc_easy_ita_mp", it)):
+                (path / f"items_{task}.jsonl").write_text("\n".join(json.dumps(v) for v in rows.values()) + "\n")
+        return dirs
+
+    def test_end_to_end_with_noise_pilots(self):
         with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            dirs = {name: root / name for name in ("r0", "r1", "pa", "pb")}
-            for path in dirs.values():
-                path.mkdir()
-            write = lambda path, task, rows: (path / f"items_{task}.jsonl").write_text(
-                "\n".join(json.dumps(v) for v in rows.values()) + "\n")
-            pb = {k: dict(v, lls=[-1.0, 0.0]) if k.startswith("2-") else v for k, v in it1.items()}
-            for task in ("hellaswag", "arc_easy"):
-                write(dirs["r0"], task, en0), write(dirs["r1"], task, en1)
-                write(dirs["pa"], task, en1), write(dirs["pb"], task, en1)
-            for task in ("hellaswag_ita_mp", "arc_easy_ita_mp"):
-                write(dirs["r0"], task, it0), write(dirs["r1"], task, it1)
-                write(dirs["pa"], task, it1), write(dirs["pb"], task, pb)
+            dirs = self.write_dirs(Path(d))
             report = au.analyze(dirs["r0"], dirs["r1"], [dirs["pa"], dirs["pb"]], resamples=200, seed=3)
-        hs = report["tasks"]["hellaswag"]
-        self.assertEqual(hs["metric"], "acc_norm")
+        hs, arc = report["tasks"]["hellaswag"], report["tasks"]["arc_easy"]
+        self.assertEqual((hs["metric"], arc["metric"]), ("acc_norm", "acc"))
         self.assertAlmostEqual(hs["noise"]["italian_choice_disagreement_all_items"], 100 / 302)
         self.assertAlmostEqual(hs["noise"]["italian_choice_disagreement_k_and_u"], 100 / 300)
-        self.assertEqual(len(hs["noise"]["delta_of_each_pilot"]), 2)
-        self.assertIn(report["verdict"], {"confirmed", "refuted", "refuted, reversed", "inconclusive"})
+        self.assertEqual(arc["noise"]["italian_choice_disagreement_all_items"], 0.0)
+        # both pilots have R1's Italian correctness, so each pilot's delta is R1's (0 here)
+        self.assertEqual(hs["noise"]["delta_of_each_pilot"], [hs["delta"], hs["delta"]])
+        self.assertEqual(hs["noise"]["delta_difference"], 0.0)
+        self.assertEqual(report["verdict"], au.verdict(report["tasks"]))
+        self.assertIn("evaluation noise only", report["interval_note"])
 
+    def test_partial_evaluation_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            dirs = self.write_dirs(Path(d), limit=20)
+            with self.assertRaisesRegex(ValueError, "--limit 20"):
+                au.analyze(dirs["r0"], dirs["r1"], resamples=10, seed=3)
 
 if __name__ == "__main__":
     unittest.main()

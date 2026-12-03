@@ -32,7 +32,8 @@ LIMIT=20 bash scripts/evaluate_all.sh CHECKPOINT OUT_DIR LABEL     # quick check
 It writes one JSON per step and `summary.json` (with the checkpoint sha256, git commit, device,
 dtype, and a `reportable` flag that is false when `LIMIT` is set). Step 7 writes `items_<task>.jsonl`
 for the twin tasks; the analysis of research question 2 is pre-registered in
-`scripts/analyze_unlocking.py` (groups, standard error, verdict rule, gap closure).
+`scripts/analyze_unlocking.py` (proposal v3: groups, strata by R0's Italian margin, stratified delta with
+bootstrap intervals, verdict rule, dose-response, transitions, gap closure, noise references).
 
 ## Metrics
 
@@ -145,7 +146,8 @@ Run on the Mac after the final checkpoints are downloaded; none needs the GPU.
 .venv/bin/python scripts/analyze_weight_change.py baselines/50b/final_l3_mix.pt runs/r1/final.pt \
     --out runs/analysis/weight_change_r1.json   # and the same for r2, t
 # question 2 (from the final evaluation directories)
-.venv/bin/python scripts/analyze_unlocking.py runs/eval/r0 runs/eval/r1 --out runs/eval/r1/unlocking.json
+.venv/bin/python scripts/analyze_unlocking.py runs/eval/r0 runs/eval/r1 --noise runs/eval/pilot_f runs/eval/noise \
+    --out runs/eval/r1/unlocking.json
 ```
 
 - `analyze_token_loss.py`: per-token full-vocabulary loss on the dev windows (its overall mean
