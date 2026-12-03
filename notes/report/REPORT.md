@@ -2,9 +2,9 @@
 
 **DRAFT (2026-12-03).** Filled from `templates/REPORT.md`. Every number comes from a file named
 next to it, written by a command recorded in `notes/LEDGER.md`. Sections marked **TODO** wait for
-team work (blind grading of the frozen prompts, the ARC-Easy-ita audit). Some sources are in pull
-requests not yet merged: #25 (XCOPA/ItaCoLA paired tests), #26 (weight-change rows), #27
-(`result.json`), #28 (representative errors), #29 (question 3).
+team work (blind grading of the frozen prompts). Some sources are in pull requests not yet merged:
+#25 (XCOPA/ItaCoLA paired tests), #26 (weight-change rows), #27 (`result.json`), #28
+(representative errors), #29 (question 3), #31 (ARC-Easy-ita audit).
 
 Team: Matteo Panchetti, William Tossici, Caterina Vespa.
 
@@ -226,8 +226,19 @@ unlocking story (items R0 already answers in Italian, kept more often when also 
 is as large (R1 +27.47 / +30.10); (2) the tables-only run T shows Δ +12.76 on HellaSwag with no net
 Italian HellaSwag gain (0.293 → 0.293); (3) the 150M-token pilots already show Δ about 18. The
 simplest reading is that "known in English" marks items that are easier for the model in general,
-beyond what the Italian-margin strata capture. Pending: the ARC-Easy-ita translation audit
-(**TODO**, team).
+beyond what the Italian-margin strata capture.
+
+ARC-Easy-ita translation audit (ledger row `arc-ita-audit`, `notes/arc_ita_audit/summary.json`,
+PR #31): one team member tagged 50 random items (seed 1234) by hand, without seeing model answers.
+5 of 50 are not answerable in Italian because of the translation (0.10, exact 95% interval
+[0.033, 0.218]); none is ambiguous in the English original as well. The causes are a reversed
+cause and effect, a garbled key term, lost completion blanks (twice, once stating the wrong answer)
+and a distractor that becomes defensible. So roughly one Italian ARC-Easy item in ten may have no
+single right answer for any model: this caps Italian ARC-Easy accuracy and lowers recovery for K and
+U items alike, so it adds noise to the supporting benchmark but does not by itself favour the
+unlocking reading. In 19 of 50 items (0.38, a lower bound) the gold answer's key words are cognates
+of the English ones, so part of the Italian items can be matched through English spelling. Rough
+estimate: one tagger, 50 items.
 
 ### Question 3 (where Italian is learned): mostly lexical, rate not tuned
 
