@@ -1,0 +1,80 @@
+{
+  "label": "r2",
+  "checkpoint": "runs/r2/final.pt",
+  "checkpoint_sha256": "1d64f0661a62d318ea57974539e245658f884c289cb72adb75851385a01b9478",
+  "git_commit": "bf47a735ecfea4caed1b54343560a11a22eb456e",
+  "device": "cpu",
+  "benchmark_limit": null,
+  "reportable": true,
+  "english_val_loss_course_protocol": 3.288595639169216,
+  "loss": {
+    "ita_dev": {
+      "loss": 1.9646067621520462,
+      "bits_per_byte": 1.0323870130417883,
+      "sequences": 1221
+    },
+    "ita_test": {
+      "loss": 1.9309698125894614,
+      "bits_per_byte": 1.0114179502363436,
+      "sequences": 2441
+    },
+    "eng_val": {
+      "loss": 3.288595659658313,
+      "bits_per_byte": 1.0059681009466543,
+      "sequences": 128
+    }
+  },
+  "itaeval": {
+    "hellaswag_ita_mp": {
+      "metric": "acc_norm",
+      "value": 0.32085241983668594,
+      "stderr": 0.0046585016622771955,
+      "items": 10042
+    },
+    "arc_easy_ita_mp": {
+      "metric": "acc",
+      "value": 0.367003367003367,
+      "stderr": 0.00989017365845214,
+      "items": 2376
+    },
+    "xcopa_it": {
+      "metric": "acc",
+      "value": 0.548,
+      "stderr": 0.02227969410784354,
+      "items": 500
+    },
+    "itacola_mp": {
+      "metric": "mcc",
+      "value": -0.01186165176264852,
+      "stderr": 0.03166860185462078,
+      "items": 975
+    }
+  },
+  "english_benchmarks": {
+    "hellaswag": {
+      "metric": "acc_norm",
+      "value": 0.3057159928301135,
+      "stderr": 0.0045976846097076675,
+      "items": 10042
+    },
+    "arc_easy": {
+      "metric": "acc",
+      "value": 0.4675925925925926,
+      "stderr": 0.010238210368801978,
+      "items": 2376
+    },
+    "piqa": {
+      "metric": "acc",
+      "value": 0.6175190424374319,
+      "stderr": 0.011339019654272245,
+      "items": 1838
+    },
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "value": 0.23890784982935154,
+      "stderr": 0.012461071376316715,
+      "items": 1172
+    }
+  },
+  "fixed_prompts": "runs/eval/r2/fixed_prompts.md"
+}

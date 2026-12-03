@@ -7,7 +7,10 @@ and aggregates by group as sqrt(sum ||dW||^2) / sqrt(sum ||W||^2):
 - tables: token embedding (also the tied output layer), per-layer embeddings (PLE);
 - per block type across layers: attention matrices, MLP matrices, PLE gates/projections, norms
   and attention sinks; and the PLE context projection;
-- per layer: everything in blocks.<i>.
+- per layer: everything in blocks.<i> (`layer:<i>`), and only its matrices (`layer_matrices:<i>`:
+  attention, MLP and PLE projections, without the RMSNorm weights and attention sinks). The vector
+  weights can have a much larger norm than the matrices in the later layers and barely change, so
+  they dilute `layer:<i>`; compare layers with `layer_matrices:<i>` (notes/day2/README.md).
 
 Comparing R1 with T shows where full training moves the model against what tables-only
 training can move. CPU only; reads two checkpoints.
@@ -65,6 +68,8 @@ def main():
         layer = re.match(r"blocks\.(\d+)\.", name)
         if layer:
             keys.append(f"layer:{int(layer.group(1)):02d}")
+            if w0.dim() >= 2:
+                keys.append(f"layer_matrices:{int(layer.group(1)):02d}")
         for key in keys:
             sums[key][0] += delta
             sums[key][1] += norm
