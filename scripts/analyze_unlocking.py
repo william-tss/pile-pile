@@ -71,7 +71,11 @@ RESAMPLES, SEED = 10_000, 1234
 
 def load(directory: Path, task: str) -> dict[str, dict]:
     path = directory / f"items_{task}.jsonl"
-    return {row["key"]: row for row in map(json.loads, path.read_text().splitlines())}
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    table = {row["key"]: row for row in rows}
+    if len(table) != len(rows):
+        raise ValueError(f"{path}: {len(rows) - len(table)} duplicate item keys")
+    return table
 
 
 def check_full_run(directory: Path) -> None:
