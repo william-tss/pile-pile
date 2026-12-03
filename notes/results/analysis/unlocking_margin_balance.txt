@@ -1,0 +1,16 @@
+hellaswag
+  stratum 0: R0 Italian margin mean K -0.4692 U -0.5014 (median K -0.4218 U -0.4496)
+  stratum 1: R0 Italian margin mean K -0.2168 U -0.2210 (median K -0.2137 U -0.2203)
+  stratum 2: R0 Italian margin mean K -0.0716 U -0.0740 (median K -0.0707 U -0.0759)
+  K-U difference with 10 margin strata: 21.63 points
+arc_easy
+  stratum 0: R0 Italian margin mean K -24.3336 U -29.4684 (median K -21.1832 U -25.0909)
+  stratum 1: R0 Italian margin mean K -8.5735 U -8.9669 (median K -8.3416 U -8.5022)
+  stratum 2: R0 Italian margin mean K -2.4271 U -2.3853 (median K -2.2938 U -2.1200)
+  K-U difference with 10 margin strata: 18.61 points
+mirror check (retention of Italian-right items, E minus W, 3 margin strata)
+  r1: hellaswag +27.47, arc_easy +30.10 points
+  r2: hellaswag +26.87, arc_easy +25.33 points
+  t: hellaswag +19.35, arc_easy +19.93 points
+  pilot_f: hellaswag +26.40, arc_easy +22.42 points
+  noise: hellaswag +25.89, arc_easy +19.64 points

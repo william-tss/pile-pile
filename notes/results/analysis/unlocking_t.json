@@ -1,0 +1,486 @@
+{
+  "before": "runs/eval/r0",
+  "after": "runs/eval/t",
+  "resamples": 10000,
+  "seed": 1234,
+  "interval_note": "bootstrap over items within fixed strata and groups: evaluation noise only, not training noise or uncertainty in the R0 groups",
+  "tasks": {
+    "hellaswag": {
+      "metric": "acc_norm",
+      "items": 10042,
+      "known": 2421,
+      "unknown": 4681,
+      "delta": 0.12762597664316808,
+      "strata": [
+        {
+          "stratum": 0,
+          "known": 614,
+          "unknown": 1754,
+          "recovery_known": 0.1237785016286645,
+          "recovery_unknown": 0.046750285062713795,
+          "difference": 0.0770282165659507,
+          "weight": 0.3334272036046184
+        },
+        {
+          "stratum": 1,
+          "known": 799,
+          "unknown": 1568,
+          "recovery_known": 0.26783479349186484,
+          "recovery_unknown": 0.1211734693877551,
+          "difference": 0.14666132410410976,
+          "weight": 0.3332863981976908
+        },
+        {
+          "stratum": 2,
+          "known": 1008,
+          "unknown": 1359,
+          "recovery_known": 0.37996031746031744,
+          "recovery_unknown": 0.22075055187637968,
+          "difference": 0.15920976558393776,
+          "weight": 0.3332863981976908
+        }
+      ],
+      "dropped_strata": [],
+      "ci95": [
+        0.10834912693653084,
+        0.14739252960338728
+      ],
+      "ci90": [
+        0.11159771011402736,
+        0.1442340636476989
+      ],
+      "dose_response": [
+        {
+          "delta": 0.07508822701881115,
+          "strata": [
+            {
+              "stratum": 0,
+              "known": 210,
+              "unknown": 1754,
+              "recovery_known": 0.08571428571428572,
+              "recovery_unknown": 0.046750285062713795,
+              "difference": 0.03896400065157192,
+              "weight": 0.35787172011661805
+            },
+            {
+              "stratum": 1,
+              "known": 267,
+              "unknown": 1568,
+              "recovery_known": 0.20599250936329588,
+              "recovery_unknown": 0.1211734693877551,
+              "difference": 0.08481903997554079,
+              "weight": 0.334365889212828
+            },
+            {
+              "stratum": 2,
+              "known": 330,
+              "unknown": 1359,
+              "recovery_known": 0.32727272727272727,
+              "recovery_unknown": 0.22075055187637968,
+              "difference": 0.10652217539634759,
+              "weight": 0.30776239067055394
+            }
+          ],
+          "dropped_strata": [],
+          "ci95": [
+            0.04762458626434726,
+            0.10312344421935613
+          ],
+          "ci90": [
+            0.05207740875979736,
+            0.09893789689850681
+          ],
+          "english_margin_third": 0,
+          "known": 807,
+          "english_margin_range": [
+            3.3215352973514634e-05,
+            0.04687984918667082
+          ]
+        },
+        {
+          "delta": 0.11462413272903216,
+          "strata": [
+            {
+              "stratum": 0,
+              "known": 206,
+              "unknown": 1754,
+              "recovery_known": 0.13592233009708737,
+              "recovery_unknown": 0.046750285062713795,
+              "difference": 0.08917204503437358,
+              "weight": 0.35714285714285715
+            },
+            {
+              "stratum": 1,
+              "known": 270,
+              "unknown": 1568,
+              "recovery_known": 0.22962962962962963,
+              "recovery_unknown": 0.1211734693877551,
+              "difference": 0.10845616024187453,
+              "weight": 0.33491253644314867
+            },
+            {
+              "stratum": 2,
+              "known": 331,
+              "unknown": 1359,
+              "recovery_known": 0.3716012084592145,
+              "recovery_unknown": 0.22075055187637968,
+              "difference": 0.15085065658283484,
+              "weight": 0.3079446064139942
+            }
+          ],
+          "dropped_strata": [],
+          "ci95": [
+            0.0850132184504909,
+            0.14588973648431353
+          ],
+          "ci90": [
+            0.09015661073217296,
+            0.14014345183839955
+          ],
+          "english_margin_third": 1,
+          "known": 807,
+          "english_margin_range": [
+            0.04689882210194496,
+            0.1130039697314974
+          ]
+        },
+        {
+          "delta": 0.18785879059313232,
+          "strata": [
+            {
+              "stratum": 0,
+              "known": 198,
+              "unknown": 1754,
+              "recovery_known": 0.15151515151515152,
+              "recovery_unknown": 0.046750285062713795,
+              "difference": 0.10476486645243772,
+              "weight": 0.3556851311953353
+            },
+            {
+              "stratum": 1,
+              "known": 262,
+              "unknown": 1568,
+              "recovery_known": 0.3702290076335878,
+              "recovery_unknown": 0.1211734693877551,
+              "difference": 0.2490555382458327,
+              "weight": 0.3334548104956268
+            },
+            {
+              "stratum": 2,
+              "known": 347,
+              "unknown": 1359,
+              "recovery_known": 0.43804034582132567,
+              "recovery_unknown": 0.22075055187637968,
+              "difference": 0.217289793944946,
+              "weight": 0.3108600583090379
+            }
+          ],
+          "dropped_strata": [],
+          "ci95": [
+            0.15629270808075132,
+            0.22024149363683446
+          ],
+          "ci90": [
+            0.16141745311655054,
+            0.21432338695108905
+          ],
+          "english_margin_third": 2,
+          "known": 807,
+          "english_margin_range": [
+            0.11318917796559569,
+            0.5924223770966401
+          ]
+        }
+      ],
+      "transitions": {
+        "en_right_it_wrong (K)": {
+          "right->right": 0,
+          "right->wrong": 0,
+          "wrong->right": 673,
+          "wrong->wrong": 1748
+        },
+        "en_wrong_it_wrong (U)": {
+          "right->right": 0,
+          "right->wrong": 0,
+          "wrong->right": 572,
+          "wrong->wrong": 4109
+        },
+        "en_right_it_right": {
+          "right->right": 1026,
+          "right->wrong": 473,
+          "wrong->right": 0,
+          "wrong->wrong": 0
+        },
+        "en_wrong_it_right": {
+          "right->right": 675,
+          "right->wrong": 766,
+          "wrong->right": 0,
+          "wrong->wrong": 0
+        }
+      },
+      "recovery_known_unadjusted": 0.27798430400660884,
+      "recovery_unknown_unadjusted": 0.12219611194189275,
+      "english_before": 0.3903604859589723,
+      "italian_before": 0.2927703644692292,
+      "italian_after": 0.29336785500896234,
+      "gap_closure": 0.006122448979591881,
+      "recovered_known": 673,
+      "recovered_known_still_right_in_english": 0.6582466567607727,
+      "known_still_right_in_english": 0.5865344898802148,
+      "not_recovered_known_still_right_in_english": 0.5589244851258581,
+      "gold_differs_between_languages": 0,
+      "noise": {
+        "pilots": [
+          "runs/eval/pilot_f",
+          "runs/eval/noise"
+        ],
+        "italian_choice_disagreement_all_items": 0.14927305317665804,
+        "italian_choice_disagreement_k_and_u": 0.15235145029569136,
+        "delta_of_each_pilot": [
+          0.1824705735303972,
+          0.1769374348737726
+        ],
+        "delta_difference": 0.005533138656624609
+      }
+    },
+    "arc_easy": {
+      "metric": "acc",
+      "items": 2376,
+      "known": 932,
+      "unknown": 801,
+      "delta": 0.10449299294519325,
+      "strata": [
+        {
+          "stratum": 0,
+          "known": 215,
+          "unknown": 363,
+          "recovery_known": 0.12558139534883722,
+          "recovery_unknown": 0.04132231404958678,
+          "difference": 0.08425908129925044,
+          "weight": 0.3335256780150029
+        },
+        {
+          "stratum": 1,
+          "known": 328,
+          "unknown": 250,
+          "recovery_known": 0.22865853658536586,
+          "recovery_unknown": 0.128,
+          "difference": 0.10065853658536586,
+          "weight": 0.3335256780150029
+        },
+        {
+          "stratum": 2,
+          "known": 389,
+          "unknown": 188,
+          "recovery_known": 0.35732647814910024,
+          "recovery_unknown": 0.22872340425531915,
+          "difference": 0.1286030738937811,
+          "weight": 0.33294864396999424
+        }
+      ],
+      "dropped_strata": [],
+      "ci95": [
+        0.06717915242392813,
+        0.14163057477112484
+      ],
+      "ci90": [
+        0.07308599595657356,
+        0.1352347259725617
+      ],
+      "dose_response": [
+        {
+          "delta": 0.03590323337061725,
+          "strata": [
+            {
+              "stratum": 0,
+              "known": 59,
+              "unknown": 363,
+              "recovery_known": 0.05084745762711865,
+              "recovery_unknown": 0.04132231404958678,
+              "difference": 0.00952514357753187,
+              "weight": 0.37949640287769787
+            },
+            {
+              "stratum": 1,
+              "known": 110,
+              "unknown": 250,
+              "recovery_known": 0.17272727272727273,
+              "recovery_unknown": 0.128,
+              "difference": 0.04472727272727273,
+              "weight": 0.3237410071942446
+            },
+            {
+              "stratum": 2,
+              "known": 142,
+              "unknown": 188,
+              "recovery_known": 0.2887323943661972,
+              "recovery_unknown": 0.22872340425531915,
+              "difference": 0.06000899011087804,
+              "weight": 0.29676258992805754
+            }
+          ],
+          "dropped_strata": [],
+          "ci95": [
+            -0.009337716214687779,
+            0.08233003126369996
+          ],
+          "ci90": [
+            -0.0021711692063326278,
+            0.07418060896981077
+          ],
+          "english_margin_third": 0,
+          "known": 311,
+          "english_margin_range": [
+            0.00675201416015625,
+            1.3168964385986328
+          ]
+        },
+        {
+          "delta": 0.06921152202858749,
+          "strata": [
+            {
+              "stratum": 0,
+              "known": 66,
+              "unknown": 363,
+              "recovery_known": 0.09090909090909091,
+              "recovery_unknown": 0.04132231404958678,
+              "difference": 0.049586776859504134,
+              "weight": 0.3857913669064748
+            },
+            {
+              "stratum": 1,
+              "known": 106,
+              "unknown": 250,
+              "recovery_known": 0.2169811320754717,
+              "recovery_unknown": 0.128,
+              "difference": 0.0889811320754717,
+              "weight": 0.32014388489208634
+            },
+            {
+              "stratum": 2,
+              "known": 139,
+              "unknown": 188,
+              "recovery_known": 0.302158273381295,
+              "recovery_unknown": 0.22872340425531915,
+              "difference": 0.07343486912597583,
+              "weight": 0.29406474820143885
+            }
+          ],
+          "dropped_strata": [],
+          "ci95": [
+            0.02053652552433463,
+            0.1189097280256776
+          ],
+          "ci90": [
+            0.028963550410959393,
+            0.11068136153017927
+          ],
+          "english_margin_third": 1,
+          "known": 311,
+          "english_margin_range": [
+            1.3199024200439453,
+            3.0986714363098145
+          ]
+        },
+        {
+          "delta": 0.19620617447629027,
+          "strata": [
+            {
+              "stratum": 0,
+              "known": 90,
+              "unknown": 363,
+              "recovery_known": 0.2,
+              "recovery_unknown": 0.04132231404958678,
+              "difference": 0.15867768595041323,
+              "weight": 0.4077407740774077
+            },
+            {
+              "stratum": 1,
+              "known": 112,
+              "unknown": 250,
+              "recovery_known": 0.29464285714285715,
+              "recovery_unknown": 0.128,
+              "difference": 0.16664285714285715,
+              "weight": 0.3258325832583258
+            },
+            {
+              "stratum": 2,
+              "known": 108,
+              "unknown": 188,
+              "recovery_known": 0.5185185185185185,
+              "recovery_unknown": 0.22872340425531915,
+              "difference": 0.28979511426319937,
+              "weight": 0.2664266426642664
+            }
+          ],
+          "dropped_strata": [],
+          "ci95": [
+            0.1413200091603314,
+            0.25106167907457844
+          ],
+          "ci90": [
+            0.15100295791722573,
+            0.24188597477899457
+          ],
+          "english_margin_third": 2,
+          "known": 310,
+          "english_margin_range": [
+            3.120903968811035,
+            19.220096588134766
+          ]
+        }
+      ],
+      "transitions": {
+        "en_right_it_wrong (K)": {
+          "right->right": 0,
+          "right->wrong": 0,
+          "wrong->right": 241,
+          "wrong->wrong": 691
+        },
+        "en_wrong_it_wrong (U)": {
+          "right->right": 0,
+          "right->wrong": 0,
+          "wrong->right": 90,
+          "wrong->wrong": 711
+        },
+        "en_right_it_right": {
+          "right->right": 302,
+          "right->wrong": 153,
+          "wrong->right": 0,
+          "wrong->wrong": 0
+        },
+        "en_wrong_it_right": {
+          "right->right": 83,
+          "right->wrong": 105,
+          "wrong->right": 0,
+          "wrong->wrong": 0
+        }
+      },
+      "recovery_known_unadjusted": 0.25858369098712447,
+      "recovery_unknown_unadjusted": 0.11235955056179775,
+      "english_before": 0.5837542087542088,
+      "italian_before": 0.2706228956228956,
+      "italian_after": 0.30134680134680136,
+      "gap_closure": 0.09811827956989258,
+      "recovered_known": 241,
+      "recovered_known_still_right_in_english": 0.6141078838174274,
+      "known_still_right_in_english": 0.4216738197424893,
+      "not_recovered_known_still_right_in_english": 0.3545586107091172,
+      "gold_differs_between_languages": 0,
+      "noise": {
+        "pilots": [
+          "runs/eval/pilot_f",
+          "runs/eval/noise"
+        ],
+        "italian_choice_disagreement_all_items": 0.24368686868686867,
+        "italian_choice_disagreement_k_and_u": 0.2360069244085401,
+        "delta_of_each_pilot": [
+          0.14372153237169,
+          0.11540202875576824
+        ],
+        "delta_difference": 0.028319503615921754
+      }
+    }
+  },
+  "verdict": "confirmed"
+}
