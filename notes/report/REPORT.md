@@ -307,7 +307,7 @@ repeats more than sampling, so these show failure modes more than average qualit
 Only R0 still knows that the capital of France is Paris; all three adapted models lose this fact
 in the greedy output, and T continues the English prompt in Italian. On Italian prompts R0 mixes
 languages and breaks agreement ("la sistema"), while the adapted models write correct Italian that
-soon repeats itself.
+often repeats itself or drifts off topic.
 
 ## Interpretation
 
