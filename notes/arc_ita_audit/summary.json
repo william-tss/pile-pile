@@ -1,0 +1,23 @@
+{
+  "items": 50,
+  "counts": {
+    "answerable": 45,
+    "translation_error": 5,
+    "ambiguous": 0
+  },
+  "shares": {
+    "answerable": 0.9,
+    "translation_error": 0.1,
+    "ambiguous": 0.0
+  },
+  "cognate_yes": 19,
+  "cognate_share": 0.38,
+  "not_answerable_ids": [
+    "MEAP_2005_8_15",
+    "Mercury_7075180",
+    "NYSEDREGENTS_2010_4_15",
+    "AIMS_2009_8_26",
+    "Mercury_7223423"
+  ],
+  "note": "50 random items of 2,376: a rough estimate (one tagger unless stated otherwise)"
+}
