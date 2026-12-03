@@ -126,6 +126,96 @@
       "relative_change": 0.4790736974091143,
       "parameters": 4835400,
       "changed": true
+    },
+    "layer_matrices:00": {
+      "relative_change": 0.9504012566632523,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:01": {
+      "relative_change": 1.0690761211171158,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:02": {
+      "relative_change": 1.0452922037804306,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:03": {
+      "relative_change": 1.0669533446453867,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:04": {
+      "relative_change": 1.0672754616011455,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:05": {
+      "relative_change": 1.0296494925134743,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:06": {
+      "relative_change": 1.023872269915772,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:07": {
+      "relative_change": 1.0313344090560215,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:08": {
+      "relative_change": 1.0083162809055872,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:09": {
+      "relative_change": 0.9926924905711105,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:10": {
+      "relative_change": 1.0116417703053395,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:11": {
+      "relative_change": 1.0209948328208651,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:12": {
+      "relative_change": 1.0296390486864548,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:13": {
+      "relative_change": 1.038922538553903,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:14": {
+      "relative_change": 1.069700238867568,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:15": {
+      "relative_change": 1.0791435821542774,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:16": {
+      "relative_change": 1.0979633800300717,
+      "parameters": 4833280,
+      "changed": true
+    },
+    "layer_matrices:17": {
+      "relative_change": 1.0167148428643822,
+      "parameters": 4833280,
+      "changed": true
     }
   },
   "parameters": {

@@ -126,6 +126,96 @@
       "relative_change": 0.0,
       "parameters": 4835400,
       "changed": false
+    },
+    "layer_matrices:00": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:01": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:02": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:03": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:04": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:05": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:06": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:07": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:08": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:09": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:10": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:11": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:12": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:13": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:14": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:15": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:16": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
+    },
+    "layer_matrices:17": {
+      "relative_change": 0.0,
+      "parameters": 4833280,
+      "changed": false
     }
   },
   "parameters": {
