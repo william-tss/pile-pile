@@ -1,0 +1,80 @@
+{
+  "label": "t",
+  "checkpoint": "runs/t/final.pt",
+  "checkpoint_sha256": "79006da98e4fd3517f12360a3310321256a17796756c80a91cb5bd70dd3c2940",
+  "git_commit": "bf47a735ecfea4caed1b54343560a11a22eb456e",
+  "device": "cpu",
+  "benchmark_limit": null,
+  "reportable": true,
+  "english_val_loss_course_protocol": 4.399720765650272,
+  "loss": {
+    "ita_dev": {
+      "loss": 2.594038720847543,
+      "bits_per_byte": 1.3631490730475633,
+      "sequences": 1221
+    },
+    "ita_test": {
+      "loss": 2.560602710609405,
+      "bits_per_byte": 1.3412118242600455,
+      "sequences": 2441
+    },
+    "eng_val": {
+      "loss": 4.399720776826143,
+      "bits_per_byte": 1.3458567767553387,
+      "sequences": 128
+    }
+  },
+  "itaeval": {
+    "hellaswag_ita_mp": {
+      "metric": "acc_norm",
+      "value": 0.29336785500896234,
+      "stderr": 0.004543750480065711,
+      "items": 10042
+    },
+    "arc_easy_ita_mp": {
+      "metric": "acc",
+      "value": 0.30134680134680136,
+      "stderr": 0.009415259879351578,
+      "items": 2376
+    },
+    "xcopa_it": {
+      "metric": "acc",
+      "value": 0.502,
+      "stderr": 0.022382894986483586,
+      "items": 500
+    },
+    "itacola_mp": {
+      "metric": "mcc",
+      "value": -0.02062124566808837,
+      "stderr": 0.03214976792770418,
+      "items": 975
+    }
+  },
+  "english_benchmarks": {
+    "hellaswag": {
+      "metric": "acc_norm",
+      "value": 0.3239394542919737,
+      "stderr": 0.004670208128579046,
+      "items": 10042
+    },
+    "arc_easy": {
+      "metric": "acc",
+      "value": 0.359006734006734,
+      "stderr": 0.009843424713072004,
+      "items": 2376
+    },
+    "piqa": {
+      "metric": "acc",
+      "value": 0.5805223068552775,
+      "stderr": 0.011513551649399906,
+      "items": 1838
+    },
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "value": 0.24658703071672355,
+      "stderr": 0.012595726268789992,
+      "items": 1172
+    }
+  },
+  "fixed_prompts": "runs/eval/t/fixed_prompts.md"
+}

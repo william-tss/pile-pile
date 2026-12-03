@@ -1,0 +1,1089 @@
+{
+  "before": "baselines/50b/final_l3_mix.pt",
+  "after": "runs/t/final.pt",
+  "summary": {
+    "all": {
+      "relative_change": 0.19404975236694935,
+      "parameters": 146496016,
+      "changed": true
+    },
+    "group:attention": {
+      "relative_change": 0.0,
+      "parameters": 14745600,
+      "changed": false
+    },
+    "group:mlp": {
+      "relative_change": 0.0,
+      "parameters": 70778880,
+      "changed": false
+    },
+    "group:norms_and_sinks": {
+      "relative_change": 0.0,
+      "parameters": 38800,
+      "changed": false
+    },
+    "group:ple_block": {
+      "relative_change": 0.0,
+      "parameters": 1474560,
+      "changed": false
+    },
+    "group:ple_context": {
+      "relative_change": 0.0,
+      "parameters": 737920,
+      "changed": false
+    },
+    "group:tables": {
+      "relative_change": 0.19931938418159578,
+      "parameters": 58720256,
+      "changed": true
+    },
+    "layer:00": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:01": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:02": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:03": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:04": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:05": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:06": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:07": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:08": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:09": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:10": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:11": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:12": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:13": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:14": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:15": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:16": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    },
+    "layer:17": {
+      "relative_change": 0.0,
+      "parameters": 4835400,
+      "changed": false
+    }
+  },
+  "parameters": {
+    "blocks.0.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.0.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.0.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.0.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.0.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.0.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.0.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.0.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.0.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.0.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.0.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.0.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.0.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.1.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.1.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.1.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.1.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.1.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.1.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.1.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.1.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.1.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.1.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.1.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.1.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.1.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.10.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.10.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.10.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.10.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.10.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.10.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.10.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.10.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.10.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.10.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.10.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.10.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.10.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.11.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.11.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.11.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.11.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.11.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.11.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.11.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.11.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.11.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.11.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.11.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.11.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.11.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.12.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.12.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.12.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.12.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.12.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.12.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.12.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.12.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.12.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.12.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.12.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.12.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.12.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.13.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.13.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.13.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.13.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.13.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.13.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.13.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.13.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.13.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.13.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.13.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.13.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.13.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.14.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.14.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.14.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.14.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.14.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.14.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.14.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.14.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.14.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.14.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.14.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.14.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.14.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.15.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.15.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.15.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.15.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.15.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.15.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.15.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.15.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.15.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.15.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.15.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.15.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.15.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.16.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.16.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.16.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.16.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.16.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.16.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.16.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.16.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.16.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.16.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.16.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.16.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.16.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.17.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.17.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.17.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.17.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.17.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.17.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.17.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.17.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.17.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.17.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.17.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.17.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.17.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.2.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.2.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.2.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.2.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.2.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.2.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.2.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.2.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.2.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.2.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.2.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.2.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.2.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.3.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.3.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.3.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.3.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.3.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.3.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.3.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.3.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.3.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.3.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.3.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.3.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.3.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.4.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.4.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.4.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.4.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.4.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.4.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.4.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.4.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.4.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.4.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.4.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.4.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.4.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.5.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.5.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.5.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.5.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.5.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.5.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.5.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.5.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.5.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.5.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.5.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.5.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.5.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.6.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.6.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.6.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.6.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.6.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.6.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.6.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.6.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.6.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.6.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.6.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.6.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.6.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.7.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.7.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.7.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.7.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.7.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.7.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.7.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.7.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.7.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.7.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.7.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.7.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.7.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.8.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.8.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.8.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.8.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.8.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.8.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.8.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.8.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.8.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.8.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.8.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.8.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.8.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.9.attn.k_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.9.attn.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.9.attn.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 327680
+    },
+    "blocks.9.attn.q_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "blocks.9.attn.qkv_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 491520
+    },
+    "blocks.9.attn.sink_logits": {
+      "relative_change": 0.0,
+      "numel": 8
+    },
+    "blocks.9.mlp.fc1.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.9.mlp.fc2.weight": {
+      "relative_change": 0.0,
+      "numel": 1966080
+    },
+    "blocks.9.mlp.norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.9.ple.gate.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.9.ple.out_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "blocks.9.ple.out_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 40960
+    },
+    "blocks.9.ple.ple_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 64
+    },
+    "final_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "ple_context_norm.weight": {
+      "relative_change": 0.0,
+      "numel": 640
+    },
+    "ple_context_proj.weight": {
+      "relative_change": 0.0,
+      "numel": 737280
+    },
+    "ple_embedding.weight": {
+      "relative_change": 0.1934250601617748,
+      "numel": 37748736
+    },
+    "token_embedding.weight": {
+      "relative_change": 0.28864786724452624,
+      "numel": 20971520
+    }
+  }
+}
