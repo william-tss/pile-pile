@@ -88,6 +88,10 @@ both languages. Bits per byte compare languages despite the tokenizer cost (Ital
   log-likelihood of every choice, the margin (`margin_acc`, `margin_acc_norm`, `margin`) and
   `gold_nats_per_byte`; the English HellaSwag mean of the latter is the out-of-distribution English
   loss F_OOD of the proposal.
+- XCOPA-it and ItaCoLA: `scripts/evaluate_items_ita.py` writes their per-item results (the
+  aggregate `itaeval.json` has none); `scripts/analyze_ita_paired.py --runs r0=... r1=... --out
+  ...` runs McNemar on XCOPA-it accuracy and the paired MCC bootstrap on ItaCoLA for every pair
+  (results: `notes/results/analysis/ita_paired.json`, ledger row `ita-paired`).
 - Question 1 (replay): `scripts/analyze_replay.py --r0 runs/eval/r0 --r1 runs/eval/r1 --r2
   runs/eval/r2 --t runs/eval/t --pilots runs/eval/pilot_f runs/eval/noise --curves
   runs/r1/metrics.jsonl runs/r2/metrics.jsonl --out ...` applies the verdict rule, with McNemar
