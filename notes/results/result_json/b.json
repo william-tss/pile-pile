@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "status": "final",
+  "track": "F",
+  "run_name": "B (frequency control)",
+  "hypothesis": "Question 3 control: how much of the Italian gain is only a change of token frequencies? B = R0 plus one fitted bias on the output logits, all weights frozen; G(T) - G(B) > N means the tables learn more than frequencies.",
+  "code_revision_or_patch": "0e4f97538c09122adda2782639df78add8a19320 (scripts/frequency_control.py, clean worktree; runs/b/run_info.txt)",
+  "command": "fit --checkpoint baselines/50b/final_l3_mix.pt --ita-dir data/ita_v2 --device mps --out-dir runs/b; then score --bias runs/b/bias.pt --split eng-val and --split test --device cpu --dtype fp32 (scripts/frequency_control.py; chain in runs/b/run_b.sh)",
+  "seed": 1337,
+  "starting_condition": "the supplied 50B weights, frozen; only a new output-logit bias (initialised to 0) is fitted",
+  "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+  "inherited_training_tokens": 49999872000,
+  "parameters": {
+    "unique_total_during_training": 146528784,
+    "trainable": 32768,
+    "active_per_token": 108781200,
+    "auxiliary": 0,
+    "deployed": 146528784,
+    "notes": "Tied input/output embedding counted once. Active per token = total - PLE table (37,748,736) + one PLE row (1,152). Same architecture and size as the 50B reference (146,496,016, inside the size band). Counts read from the trainer log and model_config of metrics.jsonl. Plus one output-logit bias vector of 32,768 values (the only trained parameters)."
+  },
+  "data": {
+    "manifest": "notes/frozen_data.json",
+    "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+    "sources_and_revisions": [
+      {
+        "name": "Italian: FineWeb2 ita_Latn, HuggingFaceFW/fineweb-2",
+        "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+        "prepared": "data/ita_v2 (train from the train split, dev/test from FineWeb2's test split; decontaminated against the Italian benchmarks)",
+        "doc": "notes/data_preparation.md"
+      }
+    ],
+    "mixture_by_token_count": {
+      "italian_tokens": 19998720,
+      "english_replay_tokens": 0,
+      "first_token": 0
+    },
+    "nonpadding_token_exposures": 19998720,
+    "replayed_tokens": {
+      "after_restart": 0,
+      "english_replay_in_mixture": 0
+    },
+    "auxiliary_prediction_events": 0,
+    "sft_unmasked_response_tokens": null
+  },
+  "training": {
+    "effective_batch_tokens": 8192,
+    "context_length": 2048,
+    "optimizer_and_schedule": "Adam(betas=(0.9, 0.999), eps=1e-8), constant lr, one pass, lr 0.01, L2 1e-05; 2442 steps; one untuned configuration",
+    "precision": "fp32 on mps (Mac)",
+    "eval_grid_tokens": null,
+    "all_attempts_gpu_hours": {
+      "this_run": 0,
+      "note": "Mac only (fit MPS, scoring CPU)",
+      "project_total": {
+        "value": 22.7,
+        "definition": "billed instance time, all GPU sessions and attempts: session 0 1.30 h + Day 1 10.35 h + Day 2 11.05 h (setup, pilots, failed attempts, idle and copy time included)",
+        "source": "notes/LEDGER.md (session0-smoke, r1 row: Day 1 total), notes/day2/README.md"
+      }
+    }
+  },
+  "evaluation": {
+    "final_ce": 2.912390090059489,
+    "target_ce": 3.0081611946225166,
+    "target_reached": true,
+    "preceding_evaluation": null,
+    "qualifying_evaluation": null,
+    "target_note": "Not a target crossing: B keeps all 50B weights, whose English CE is already 2.79627; final_ce (2.912390) measures English retention (+0.1161 over R0). Not comparable with scratch-track results.",
+    "actual_evaluation_token_positions": [],
+    "checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+    "bias_sha256": "384f665c0409c65073f1aca490d435272e15148dd9d87305563867f8250008b3",
+    "benchmark_outputs": [],
+    "benchmark_note": "B is scored by its own loss-only script, as planned (proposal v3, question 3)",
+    "task_specific_outputs": [
+      {
+        "name": "italian_test_loss",
+        "unit": "nats/token",
+        "value": 4.085438469256206,
+        "bits_per_byte": 2.139901812784232,
+        "windows_2048": 2441,
+        "file": "runs/eval/b/loss_ita_test.json (ledger row controlb)"
+      },
+      {
+        "name": "english_validation_bits_per_byte",
+        "value": 0.8908883399844311,
+        "file": "runs/eval/b/loss_eng_val.json"
+      },
+      {
+        "name": "fit_report",
+        "file": "notes/results/controlb_fit.json"
+      }
+    ],
+    "test_set_status": "Italian test split scored once, after the fit; never used for decisions"
+  },
+  "timing": {
+    "definition": "No time-to-target claim. Fit seconds from the fit report; scoring seconds from the score files.",
+    "process_to_target_seconds": null,
+    "training_start_to_target_seconds": null,
+    "compile_cache_policy": "no compilation",
+    "segments_and_interruptions": [
+      {
+        "segment": "fit (MPS)",
+        "seconds": 4550.2
+      },
+      {
+        "segment": "score eng-val (CPU)",
+        "seconds": 121.5
+      },
+      {
+        "segment": "score test (CPU)",
+        "seconds": 2319.1
+      }
+    ],
+    "preprocessing_seconds": null,
+    "peak_allocated_gib": null,
+    "peak_reserved_gib": null
+  },
+  "environment": {
+    "gpu_model_and_uuid": "none (Apple M5 Mac: MPS for the fit, CPU for scoring)",
+    "gpu_power_clock_policy": null,
+    "driver_cuda_pytorch": "torch 2.8.0",
+    "package_versions_file": null,
+    "cpu_ram_storage": "Apple M5 Mac",
+    "compile_and_thread_settings": "no compilation; default threads"
+  },
+  "correctness_checks": [
+    "controlb-check: with a zero bias the script reproduces the official R0 Italian dev loss (max per-window difference 1.5e-5)",
+    "unit tests tests/test_frequency_control.py",
+    "score files: checkpoint, bias, validation and test hashes checked against the manifests by this script"
+  ],
+  "limitations": [
+    "one untuned configuration (lr and L2 not searched)",
+    "fitted on 20M tokens only, one pass"
+  ],
+  "ledger_rows": [
+    "controlb-check",
+    "controlb"
+  ]
+}

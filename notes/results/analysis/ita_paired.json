@@ -1,0 +1,217 @@
+{
+  "scores": {
+    "r0": {
+      "xcopa_it_acc": 0.496,
+      "itacola_acc": 0.15794871794871795,
+      "itacola_mcc": 0.0,
+      "itacola_share_predicted_acceptable": 0.0
+    },
+    "r1": {
+      "xcopa_it_acc": 0.572,
+      "itacola_acc": 0.8153846153846154,
+      "itacola_mcc": -0.010233168664157341,
+      "itacola_share_predicted_acceptable": 0.963076923076923
+    },
+    "r2": {
+      "xcopa_it_acc": 0.548,
+      "itacola_acc": 0.6205128205128205,
+      "itacola_mcc": -0.01186165176264852,
+      "itacola_share_predicted_acceptable": 0.6820512820512821
+    },
+    "t": {
+      "xcopa_it_acc": 0.502,
+      "itacola_acc": 0.4717948717948718,
+      "itacola_mcc": -0.02062124566808837,
+      "itacola_share_predicted_acceptable": 0.46974358974358976
+    }
+  },
+  "comparisons": {
+    "r1 vs r0": {
+      "xcopa_it_acc_mcnemar": {
+        "reference_right_other_wrong": 57,
+        "reference_wrong_other_right": 95,
+        "accuracy_difference": 0.076,
+        "p_value": 0.0025735692598787482,
+        "significant": true
+      },
+      "itacola_mcc_bootstrap": {
+        "mcc_reference": 0.0,
+        "mcc_other": -0.010233168664157341,
+        "mcc_difference": -0.010233168664157341,
+        "ci95": [
+          -0.06466539821048754,
+          0.05285854786394943
+        ],
+        "p_value": 0.7066,
+        "significant": false,
+        "resamples": 10000,
+        "seed": 1234
+      },
+      "itacola_acc_mcnemar_context": {
+        "reference_right_other_wrong": 149,
+        "reference_wrong_other_right": 790,
+        "accuracy_difference": 0.6574358974358975,
+        "p_value": 4.772448119067057e-106,
+        "significant": true
+      }
+    },
+    "r2 vs r0": {
+      "xcopa_it_acc_mcnemar": {
+        "reference_right_other_wrong": 67,
+        "reference_wrong_other_right": 93,
+        "accuracy_difference": 0.052,
+        "p_value": 0.04776699602827609,
+        "significant": true
+      },
+      "itacola_mcc_bootstrap": {
+        "mcc_reference": 0.0,
+        "mcc_other": -0.01186165176264852,
+        "mcc_difference": -0.01186165176264852,
+        "ci95": [
+          -0.07388325088284198,
+          0.05164386549998125
+        ],
+        "p_value": 0.7148,
+        "significant": false,
+        "resamples": 10000,
+        "seed": 1234
+      },
+      "itacola_acc_mcnemar_context": {
+        "reference_right_other_wrong": 107,
+        "reference_wrong_other_right": 558,
+        "accuracy_difference": 0.4625641025641026,
+        "p_value": 1.7478249162475693e-74,
+        "significant": true
+      }
+    },
+    "t vs r0": {
+      "xcopa_it_acc_mcnemar": {
+        "reference_right_other_wrong": 66,
+        "reference_wrong_other_right": 69,
+        "accuracy_difference": 0.006,
+        "p_value": 0.8634152303019917,
+        "significant": false
+      },
+      "itacola_mcc_bootstrap": {
+        "mcc_reference": 0.0,
+        "mcc_other": -0.02062124566808837,
+        "mcc_difference": -0.02062124566808837,
+        "ci95": [
+          -0.08457245866320437,
+          0.04155548634575991
+        ],
+        "p_value": 0.5164,
+        "significant": false,
+        "resamples": 10000,
+        "seed": 1234
+      },
+      "itacola_acc_mcnemar_context": {
+        "reference_right_other_wrong": 76,
+        "reference_wrong_other_right": 382,
+        "accuracy_difference": 0.31384615384615383,
+        "p_value": 4.0803946658552084e-50,
+        "significant": true
+      }
+    },
+    "r2 vs r1": {
+      "xcopa_it_acc_mcnemar": {
+        "reference_right_other_wrong": 28,
+        "reference_wrong_other_right": 16,
+        "accuracy_difference": -0.024,
+        "p_value": 0.09614175442061423,
+        "significant": false
+      },
+      "itacola_mcc_bootstrap": {
+        "mcc_reference": -0.010233168664157341,
+        "mcc_other": -0.01186165176264852,
+        "mcc_difference": -0.0016284830984911788,
+        "ci95": [
+          -0.0769260855520022,
+          0.0740335000660644
+        ],
+        "p_value": 0.9732,
+        "significant": false,
+        "resamples": 10000,
+        "seed": 1234
+      },
+      "itacola_acc_mcnemar_context": {
+        "reference_right_other_wrong": 239,
+        "reference_wrong_other_right": 49,
+        "accuracy_difference": -0.19487179487179487,
+        "p_value": 3.5217412806522037e-31,
+        "significant": true
+      }
+    },
+    "t vs r1": {
+      "xcopa_it_acc_mcnemar": {
+        "reference_right_other_wrong": 69,
+        "reference_wrong_other_right": 34,
+        "accuracy_difference": -0.07,
+        "p_value": 0.0007275705786733461,
+        "significant": true
+      },
+      "itacola_mcc_bootstrap": {
+        "mcc_reference": -0.010233168664157341,
+        "mcc_other": -0.02062124566808837,
+        "mcc_difference": -0.010388077003931028,
+        "ci95": [
+          -0.0912638143887136,
+          0.06720962277662207
+        ],
+        "p_value": 0.7956,
+        "significant": false,
+        "resamples": 10000,
+        "seed": 1234
+      },
+      "itacola_acc_mcnemar_context": {
+        "reference_right_other_wrong": 419,
+        "reference_wrong_other_right": 84,
+        "accuracy_difference": -0.3435897435897436,
+        "p_value": 1.5813656832338995e-54,
+        "significant": true
+      }
+    },
+    "t vs r2": {
+      "xcopa_it_acc_mcnemar": {
+        "reference_right_other_wrong": 65,
+        "reference_wrong_other_right": 42,
+        "accuracy_difference": -0.046,
+        "p_value": 0.03294666029982694,
+        "significant": true
+      },
+      "itacola_mcc_bootstrap": {
+        "mcc_reference": -0.01186165176264852,
+        "mcc_other": -0.02062124566808837,
+        "mcc_difference": -0.00875959390543985,
+        "ci95": [
+          -0.08916964229245396,
+          0.06879405346586144
+        ],
+        "p_value": 0.8284,
+        "significant": false,
+        "resamples": 10000,
+        "seed": 1234
+      },
+      "itacola_acc_mcnemar_context": {
+        "reference_right_other_wrong": 290,
+        "reference_wrong_other_right": 145,
+        "accuracy_difference": -0.14871794871794872,
+        "p_value": 3.201478372758506e-12,
+        "significant": true
+      }
+    }
+  },
+  "note": "one seed per run; evaluation noise only; no correction for multiple comparisons",
+  "items": {
+    "xcopa_it": 500,
+    "itacola_mp": 975
+  },
+  "resamples": 10000,
+  "seed": 1234,
+  "runs": {
+    "r0": "runs/eval/r0",
+    "r1": "runs/eval/r1",
+    "r2": "runs/eval/r2",
+    "t": "runs/eval/t"
+  }
+}

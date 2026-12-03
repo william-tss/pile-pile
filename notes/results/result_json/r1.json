@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "status": "final",
+  "track": "F",
+  "run_name": "R1",
+  "hypothesis": "Reference full adaptation (proposal v3): continued pretraining of all 50B weights on 1B Italian tokens lowers the Italian test loss (G > noise floor) and causes measurable English forgetting (F(R1) >= 3 N_E).",
+  "code_revision_or_patch": "bf47a735ecfea4caed1b54343560a11a22eb456e launch.json records git_dirty: true; the tree was a clean clone of bf47a73 plus untracked log files written in the repository root (notes/day1/README.md); this cannot be re-checked because the instance is destroyed.",
+  "command": "LR_SCALE=1.0 bash scripts/run_adapt.sh r1  # expands to: .venv/bin/python -u train_adapt.py --init-weights baselines/50b/final_l3_mix.pt --ita-dir data/ita_v2 --replay-dir data/eng_replay_v1 --replay 0 --train-only all --out-dir runs/r1 --total-tokens 1000000000 --lr 0.0006 --muon-lr 0.0008 --micro-batch 20 --grad-accum 4 --seq-len 2048 --warmup-tokens 10000000 --decay-fraction 0.2 --eval-interval 250 --eval-sequences 128 --save-interval 500 --log-interval 10 --device cuda --dtype bf16 --attn flash --loss-backend auto --compile --seed 1337 --snapshot-fractions 0.25,0.5,0.75",
+  "seed": 1337,
+  "starting_condition": "adaptation: model weights of the supplied 50B checkpoint (baselines/50b/final_l3_mix.pt), fresh optimizer, step 0, new schedule (train_adapt.py --init-weights, never --resume); trains all parameters",
+  "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+  "inherited_training_tokens": 49999872000,
+  "parameters": {
+    "unique_total_during_training": 146496016,
+    "trainable": 146496016,
+    "active_per_token": 108748432,
+    "auxiliary": 0,
+    "deployed": 146496016,
+    "notes": "Tied input/output embedding counted once. Active per token = total - PLE table (37,748,736) + one PLE row (1,152). Same architecture and size as the 50B reference (146,496,016, inside the size band). Counts read from the trainer log and model_config of metrics.jsonl."
+  },
+  "data": {
+    "manifest": "notes/frozen_data.json (checked by scripts/verify_data.py before every launch)",
+    "tokenizer_sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "validation_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+    "sources_and_revisions": [
+      {
+        "name": "Italian: FineWeb2 ita_Latn, HuggingFaceFW/fineweb-2",
+        "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+        "prepared": "data/ita_v2 (train from the train split, dev/test from FineWeb2's test split; decontaminated against the Italian benchmarks)",
+        "doc": "notes/data_preparation.md"
+      }
+    ],
+    "mixture_by_token_count": {
+      "italian_tokens": 999915520,
+      "english_replay_tokens": 0,
+      "english_replay_fraction_of_microbatches": 0.0,
+      "italian_microbatches": 24412,
+      "english_microbatches": 0
+    },
+    "nonpadding_token_exposures": 999915520,
+    "replayed_tokens": {
+      "after_restart": 0,
+      "english_replay_in_mixture": 0,
+      "note": "no restart or resume; every token read once"
+    },
+    "auxiliary_prediction_events": 0,
+    "sft_unmasked_response_tokens": null
+  },
+  "training": {
+    "effective_batch_tokens": 163840,
+    "context_length": 2048,
+    "optimizer_and_schedule": "Muon (matrices, peak 0.0008, momentum 0.95, weight decay 0.1) + AdamW (tables, vectors; peak 0.0006, betas (0.9, 0.95), no decay); LR scale 1.0 of the 50B rates (chosen by the pre-registered pilot rule); linear warmup 62 steps (10,000,000 tokens), constant to step 4882, linear decay to 0 over the last 1221 steps; grad clip 1.0; 6103 steps of 20 x 4 x 2048 tokens",
+    "precision": "bf16 autocast on CUDA with fp32 parameters and optimizer state; FlashAttention; torch.compile",
+    "eval_grid_tokens": 40960000,
+    "all_attempts_gpu_hours": {
+      "this_run": 5.89,
+      "project_total": {
+        "value": 22.7,
+        "definition": "billed instance time, all GPU sessions and attempts: session 0 1.30 h + Day 1 10.35 h + Day 2 11.05 h (setup, pilots, failed attempts, idle and copy time included)",
+        "source": "notes/LEDGER.md (session0-smoke, r1 row: Day 1 total), notes/day2/README.md"
+      }
+    }
+  },
+  "evaluation": {
+    "final_ce": 4.433655351400375,
+    "target_ce": 3.0081611946225166,
+    "target_reached": false,
+    "preceding_evaluation": null,
+    "qualifying_evaluation": null,
+    "target_note": "No target crossing is claimed. Track F adaptation starts from the 50B, whose English CE is already below the target (2.79627); here final_ce measures English retention after adaptation (frozen 128 x 2048 course protocol, Mac CPU fp32), and it ends above the target (4.433655).",
+    "actual_evaluation_token_positions": [
+      0,
+      40960000,
+      81920000,
+      122880000,
+      163840000,
+      204800000,
+      245760000,
+      286720000,
+      327680000,
+      368640000,
+      409600000,
+      450560000,
+      491520000,
+      532480000,
+      573440000,
+      614400000,
+      655360000,
+      696320000,
+      737280000,
+      778240000,
+      819200000,
+      860160000,
+      901120000,
+      942080000,
+      983040000,
+      999915520
+    ],
+    "evaluation_positions_note": "26 GPU bf16 validations during training (Italian dev and English validation, 128 x 2048 each) every 250 steps and at the end; the final numbers below come from the separate Mac CPU fp32 evaluation.",
+    "checkpoint_sha256": "efe65138ef54b45bd08f2324370c5074934201dcf10b17715cd144f8137ac0cb",
+    "benchmark_outputs": [
+      {
+        "task": "hellaswag_ita_mp",
+        "metric": "acc_norm",
+        "value": 0.31985660227046403,
+        "stderr": 0.004654675606841537,
+        "items": 10042,
+        "zero_shot": true,
+        "file": "notes/results/r1_summary.json (itaeval)"
+      },
+      {
+        "task": "arc_easy_ita_mp",
+        "metric": "acc",
+        "value": 0.3413299663299663,
+        "stderr": 0.009729473841242996,
+        "items": 2376,
+        "zero_shot": true,
+        "file": "notes/results/r1_summary.json (itaeval)"
+      },
+      {
+        "task": "xcopa_it",
+        "metric": "acc",
+        "value": 0.572,
+        "stderr": 0.022149790663861947,
+        "items": 500,
+        "zero_shot": true,
+        "file": "notes/results/r1_summary.json (itaeval)"
+      },
+      {
+        "task": "itacola_mp",
+        "metric": "mcc",
+        "value": -0.010233168664157341,
+        "stderr": 0.030400771408940507,
+        "items": 975,
+        "zero_shot": true,
+        "file": "notes/results/r1_summary.json (itaeval)"
+      },
+      {
+        "task": "hellaswag",
+        "metric": "acc_norm",
+        "value": 0.2819159529974109,
+        "stderr": 0.004490130691020611,
+        "items": 10042,
+        "zero_shot": true,
+        "file": "notes/results/r1_summary.json (english_benchmarks)"
+      },
+      {
+        "task": "arc_easy",
+        "metric": "acc",
+        "value": 0.32575757575757575,
+        "stderr": 0.009616642976886162,
+        "items": 2376,
+        "zero_shot": true,
+        "file": "notes/results/r1_summary.json (english_benchmarks)"
+      },
+      {
+        "task": "piqa",
+        "metric": "acc",
+        "value": 0.5669205658324266,
+        "stderr": 0.011560864423151443,
+        "items": 1838,
+        "zero_shot": true,
+        "file": "notes/results/r1_summary.json (english_benchmarks)"
+      },
+      {
+        "task": "arc_challenge",
+        "metric": "acc_norm",
+        "value": 0.22866894197952217,
+        "stderr": 0.012272853582540892,
+        "items": 1172,
+        "zero_shot": true,
+        "file": "notes/results/r1_summary.json (english_benchmarks)"
+      }
+    ],
+    "task_specific_outputs": [
+      {
+        "name": "italian_test_loss",
+        "unit": "nats/token",
+        "value": 1.9163501732805281,
+        "bits_per_byte": 1.003760365158301,
+        "windows_2048": 2441,
+        "file": "notes/results/r1_summary.json"
+      },
+      {
+        "name": "italian_dev_loss",
+        "unit": "nats/token",
+        "value": 1.9498501911600723,
+        "bits_per_byte": 1.024632538944155,
+        "windows_2048": 1221,
+        "file": "notes/results/r1_summary.json"
+      },
+      {
+        "name": "english_validation_bits_per_byte",
+        "value": 1.3562372212014422,
+        "file": "notes/results/r1_summary.json"
+      },
+      {
+        "name": "analyses",
+        "files": [
+          "notes/results/analysis/question1_replay.json",
+          "notes/results/analysis/unlocking_r1.json",
+          "notes/results/analysis/weight_change_r1.json",
+          "notes/results/analysis/token_loss.json",
+          "notes/results/curves/"
+        ]
+      }
+    ],
+    "test_set_status": "Italian test split (2,441 windows of data/ita_v2/test.bin, sha256 5f3b80c0897c…) scored once for this final model, after all training choices, as planned in notes/evaluation_plan.md; never used for decisions. Benchmarks are public test/validation sets, zero-shot."
+  },
+  "timing": {
+    "definition": "No time-to-target claim (not a speed track). Training wall time = metrics.jsonl 'start' to 'complete' event (includes compilation, validations and checkpoint saves).",
+    "process_to_target_seconds": null,
+    "training_start_to_target_seconds": null,
+    "compile_cache_policy": "not controlled: fresh instance each GPU day; runs on the same day may reuse the inductor cache",
+    "segments_and_interruptions": [
+      {
+        "segment": "single uninterrupted run",
+        "training_start_to_complete_seconds": 21207.4,
+        "steps": 6103,
+        "interruptions": 0
+      }
+    ],
+    "preprocessing_seconds": {
+      "value": "data/ita_v2 built in 14.7 min on the Mac CPU (shared by all runs)",
+      "source": "notes/data_preparation.md"
+    },
+    "peak_allocated_gib": null,
+    "peak_reserved_gib": null,
+    "memory_note": "peak GPU memory was not logged"
+  },
+  "environment": {
+    "gpu_model_and_uuid": "Vast.ai 1x NVIDIA GeForce RTX 3090 24 GB, driver 595.91.07, machine 153430 (Austria); GPU UUID not recorded",
+    "gpu_power_clock_policy": "host power limit 200 W (set by the host, not changed by us); clocks default",
+    "driver_cuda_pytorch": "595.91.07 / CUDA 12.8 runtime (PyTorch wheel) / torch 2.8.0+cu128, triton 3.4.0, flash_attn 2.8.3.post1",
+    "package_versions_file": "notes/day1/environment_gpu.txt",
+    "cpu_ram_storage": "rented Vast.ai instance (Day 1: 100 GB disk); CPU, RAM and storage otherwise not recorded. Final evaluation: Mac (M5) CPU fp32",
+    "compile_and_thread_settings": "--compile (torch.compile), attention flash, loss backend auto; default threads"
+  },
+  "correctness_checks": [
+    "init-weights-check and adapt-50b-step0: loading the 50B reproduces the course English CE 2.796270 (Mac CPU fp32)",
+    "Mac MPS smoke runs of train_adapt.py (mini-mac-replay10, mini-mac-tables, mini-mac-v3) and GPU session 0",
+    "unit tests (.venv/bin/python -m unittest discover -s tests), including tables-only freezing and replay mixing",
+    "scripts/verify_data.py: frozen corpora identical to notes/frozen_data.json before every launch",
+    "final.pt and snapshots: SHA256 identical on the instance and on the Mac; summary checkpoint hash equals the training log's",
+    "Italian benchmark items decontaminated from the training data (decontamination.py)"
+  ],
+  "limitations": [
+    "one seed per run; intervals cover evaluation noise only",
+    "GPU-day hardware differs (Day 1 Austria 200 W cap, Day 2 Belgium); speeds are not compared across days",
+    "English replay text is very likely, not verifiably, already seen by the 50B",
+    "ItaCoLA MCC stays near 0 for every model (yes/no bias only); ARC-Easy-ita and HellaSwag-ita are machine translations"
+  ],
+  "ledger_rows": [
+    "r1",
+    "eval-r1-final"
+  ]
+}
