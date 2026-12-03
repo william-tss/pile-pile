@@ -1,0 +1,309 @@
+{
+  "inputs": {
+    "r0": {
+      "directory": "runs/eval/r0",
+      "checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898"
+    },
+    "r1": {
+      "directory": "runs/eval/r1",
+      "checkpoint_sha256": "efe65138ef54b45bd08f2324370c5074934201dcf10b17715cd144f8137ac0cb"
+    },
+    "r2": {
+      "directory": "runs/eval/r2",
+      "checkpoint_sha256": "1d64f0661a62d318ea57974539e245658f884c289cb72adb75851385a01b9478"
+    },
+    "t": {
+      "directory": "runs/eval/t",
+      "checkpoint_sha256": "79006da98e4fd3517f12360a3310321256a17796756c80a91cb5bd70dd3c2940"
+    },
+    "b": {
+      "directory": "runs/eval/b",
+      "base_checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898",
+      "bias_sha256": "384f665c0409c65073f1aca490d435272e15148dd9d87305563867f8250008b3",
+      "fit_report": "notes/results/controlb_fit.json"
+    }
+  },
+  "interval_note": "evaluation noise only (which windows or items were scored), not training noise",
+  "italian_gain": {
+    "r1": {
+      "mean_difference": 2.2994052909287164,
+      "se": 0.010424355778322836,
+      "ci95": [
+        2.278893526908765,
+        2.319545234760943
+      ],
+      "windows": 2441,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "r2": {
+      "mean_difference": 2.284785651619783,
+      "se": 0.010152218715279916,
+      "ci95": [
+        2.264928409896957,
+        2.304411258628126
+      ],
+      "windows": 2441,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "t": {
+      "mean_difference": 1.6551527535998396,
+      "se": 0.006990557334049557,
+      "ci95": [
+        1.6413191052818337,
+        1.6687188476608916
+      ],
+      "windows": 2441,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "b": {
+      "mean_difference": 0.1303169949530383,
+      "se": 0.0012027337219764885,
+      "ci95": [
+        0.12797402511536118,
+        0.13270444554577068
+      ],
+      "windows": 2441,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    }
+  },
+  "italian_noise_floors": {
+    "r1": 0.05,
+    "r2": 0.05,
+    "t": 0.05,
+    "b": 0.05
+  },
+  "precondition_adaptation_works": true,
+  "ratio_t_over_r1": {
+    "value": 0.7198177546731368,
+    "ci95": [
+      0.7167311039478337,
+      0.7228570829289579
+    ],
+    "smallest_bootstrap_denominator": 2.2611698990847384
+  },
+  "ratio_b_over_t": {
+    "value": 0.07873411965729911,
+    "ci95": [
+      0.07772298352598789,
+      0.07976627557838793
+    ],
+    "smallest_bootstrap_denominator": 1.627723911120139
+  },
+  "t_minus_b": {
+    "mean_difference": 1.5248357586468013,
+    "se": 0.006139528671031091,
+    "ci95": [
+      1.5127233137678118,
+      1.5366801843125848
+    ],
+    "windows": 2441,
+    "block": 10,
+    "resamples": 10000,
+    "seed": 1234,
+    "note": "evaluation noise only (block bootstrap over windows)",
+    "noise_floor": 0.05,
+    "holds": true
+  },
+  "thresholds": {
+    "mostly_lexical": 0.7,
+    "needs_transformer": 0.3
+  },
+  "verdict": "mostly lexical",
+  "english_forgetting": {
+    "r1": {
+      "mean_difference": 1.6373857967555523,
+      "se": 0.022313649184728248,
+      "ci95": [
+        1.5938020798864847,
+        1.6805858968416454
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "r2": {
+      "mean_difference": 0.4923261199146509,
+      "se": 0.004779859596646727,
+      "ci95": [
+        0.4822658354502458,
+        0.5011110488726543
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "t": {
+      "mean_difference": 1.6034512370824814,
+      "se": 0.01996151252826607,
+      "ci95": [
+        1.56312986828745,
+        1.6415355981216722
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    },
+    "b": {
+      "mean_difference": 0.11612055031582713,
+      "se": 0.0019455445917398232,
+      "ci95": [
+        0.11208236786071211,
+        0.11966455195409556
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)"
+    }
+  },
+  "t_forgetting_vs_full_training": {
+    "F(T) - F(R1)": {
+      "mean_difference": -0.03393455967307091,
+      "se": 0.010905537018005744,
+      "ci95": [
+        -0.054677037165189776,
+        -0.012539664602978335
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)",
+      "noise_floor": 0.05,
+      "measurable": false
+    },
+    "F(T) - F(R2)": {
+      "mean_difference": 1.1111251171678305,
+      "se": 0.020153618419979744,
+      "ci95": [
+        1.0695626107354959,
+        1.147971732392907
+      ],
+      "windows": 128,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)",
+      "noise_floor": 0.05,
+      "measurable": true
+    }
+  },
+  "ood_forgetting": {
+    "F_OOD(R1)": {
+      "difference": 0.3891654506025394,
+      "se": 0.0013516704760949214,
+      "ci95": [
+        0.38650156929625695,
+        0.39180518899981315
+      ],
+      "unweighted_mean_of_item_differences": 0.38959786509182687,
+      "items": 10042,
+      "clusters": 8407,
+      "note": "bootstrap over source clusters (key before '|')"
+    },
+    "F_OOD(R2)": {
+      "difference": 0.11376927995751955,
+      "se": 0.0005665029929166876,
+      "ci95": [
+        0.11265169307893577,
+        0.11488483428525506
+      ],
+      "unweighted_mean_of_item_differences": 0.11520320026515256,
+      "items": 10042,
+      "clusters": 8407,
+      "note": "bootstrap over source clusters (key before '|')"
+    },
+    "F_OOD(T)": {
+      "difference": 0.34712861568996306,
+      "se": 0.0012339098135942677,
+      "ci95": [
+        0.34471712281256595,
+        0.3495279124408716
+      ],
+      "unweighted_mean_of_item_differences": 0.36478900405695136,
+      "items": 10042,
+      "clusters": 8407,
+      "note": "bootstrap over source clusters (key before '|')"
+    }
+  },
+  "t_ood_vs_full_training": {
+    "F_OOD(T) - F_OOD(R1)": {
+      "difference": -0.0420368349125763,
+      "se": 0.0011411624095119528,
+      "ci95": [
+        -0.0442880272316876,
+        -0.03978932730386966
+      ],
+      "unweighted_mean_of_item_differences": -0.024808861034875514,
+      "items": 10042,
+      "clusters": 8407,
+      "note": "bootstrap over source clusters (key before '|')"
+    },
+    "F_OOD(T) - F_OOD(R2)": {
+      "difference": 0.23335933573244352,
+      "se": 0.0011312549203999335,
+      "ci95": [
+        0.23111244936277822,
+        0.23555541149041775
+      ],
+      "unweighted_mean_of_item_differences": 0.24958580379179876,
+      "items": 10042,
+      "clusters": 8407,
+      "note": "bootstrap over source clusters (key before '|')"
+    }
+  },
+  "t_pilots": {
+    "dev_loss": {
+      "tpilot_1x": 2.9053935352941695,
+      "tpilot_2x": 2.8055148346808774
+    },
+    "one_x_minus_two_x": {
+      "mean_difference": 0.0998787006132921,
+      "se": 0.00127128947627752,
+      "ci95": [
+        0.09728895049439394,
+        0.10230324146544513
+      ],
+      "windows": 1221,
+      "block": 10,
+      "resamples": 10000,
+      "seed": 1234,
+      "note": "evaluation noise only (block bootstrap over windows)",
+      "noise_floor": 0.05
+    },
+    "two_x_clearly_better": true,
+    "checkpoints": {
+      "tpilot_1x": "7c185e506255ffef1c02a1fddbe575063cad784053cff1fccfcc9f2bff282014",
+      "tpilot_2x": "fc419b36ec4bd877861c40d3790d8ded95bc804771f508cd5f152f2955790acc"
+    },
+    "note": "150M tokens, Italian dev split (1,221 windows), CPU fp32; an indication only, not the 1B setting"
+  },
+  "learning_rate_qualifier": "T's learning rate was not tuned: at 150M tokens 2x the rate gives a clearly lower Italian dev loss, so G(T), and with it G(T)/G(R1), is probably under-estimated",
+  "margin_above_lexical_threshold_nats": 0.04556904994973816,
+  "training_noise_reference": {
+    "d_i_noise_minus_pilot_f_dev": -0.0019305921743191234,
+    "abs_d_i": 0.0019305921743191234,
+    "verdict_margin_nats": 0.04556904994973816,
+    "margin_larger_than_abs_d_i": true,
+    "note": "one pair of 150M-token full-training pilots on different Italian slices (Italian dev, CPU fp32): a rough training-noise reference with one degree of freedom, not part of the rule"
+  }
+}
