@@ -1,9 +1,7 @@
 # Adapting the MiniPLE 50B model to Italian: replay, unlocking, and where the gain lives
 
-**DRAFT (2026-12-03).** Filled from `templates/REPORT.md`. Every number comes from a file named
-next to it, written by a command recorded in `notes/LEDGER.md`. No section is
-left as TODO. The blind-grading sources (`notes/blind_grading/`) are in
-pull request #32, not yet merged; every other source is on `main`.
+Written from `templates/REPORT.md` (2026-12-03). Every number comes from a file named next to it,
+written by a command recorded in `notes/LEDGER.md`.
 
 Team: Matteo Panchetti, William Tossici, Caterina Vespa.
 
@@ -132,12 +130,23 @@ slices (`pilot_f`, `noise`) give a rough, single-pair reference for training noi
   `score` (chain in `runs/b/run_b.sh`).
 - **Evaluation:** `WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh runs/<run>/final.pt runs/eval/<run> <run>`;
   XCOPA/ItaCoLA per item: `scripts/evaluate_items_ita.py`.
+- **Generation (frozen prompts):** `.venv/bin/python scripts/fixed_prompts.py --checkpoint
+  runs/<run>/final.pt --label <run> --out runs/eval/<run>/fixed_prompts` (also run by
+  `evaluate_all.sh`; settings fixed in `notes/fixed_prompts.json`: 40 new tokens, CPU fp32, greedy
+  plus temperature 0.7 / top-p 0.9 with seeds 1–3). Blind grading:
+  `scripts/blind_prompts.py make`, `merge`, `score` (`notes/blind_grading/README.md`).
+- **Loading a checkpoint:** each `final.pt` is a full course-format checkpoint (model and config);
+  verify its SHA256 against `result.json`, then e.g. `.venv/bin/python scripts/play_mac.py generate
+  --checkpoint runs/r1/final.pt --prompt "La capitale d'Italia è"` (exploration only, not an
+  evaluation). B is the 50B plus the fitted bias vector (`bias.pt`, written by `scripts/frequency_control.py fit`), applied by
+  `scripts/frequency_control.py score`.
 - **Analyses:** `scripts/analyze_replay.py` (Q1), `scripts/analyze_unlocking.py` (Q2),
   `scripts/analyze_question3.py` (Q3), `scripts/analyze_ita_paired.py`,
   `scripts/analyze_token_loss.py`, `scripts/analyze_weight_change.py`, `scripts/plot_curves.py`,
-  `scripts/representative_errors.py`; exact commands in the ledger.
+  `scripts/representative_errors.py`, `scripts/arc_ita_audit.py`, `scripts/blind_examples.py`;
+  exact commands in the ledger.
 - **Hardware:** Vast.ai 1× RTX 3090 24 GB (Day 1: Austria, host power cap 200 W, driver 595.91.07;
-  Day 2: Belgium, driver 610.57.04), torch 2.8.0+cu128 (`notes/day1|day2/environment_gpu.txt`).
+  Day 2: Belgium, driver 610.57.04), torch 2.8.0+cu128 (`notes/day1/environment_gpu.txt`, `notes/day2/environment_gpu.txt`).
   Evaluation and B on an Apple M5 Mac.
 - **Hashes:** 50B `957249a4…`; R1 `efe65138…`, R2 `1d64f066…`, T `79006da9…` (full hashes in the
   `result.json` files); B's bias `384f665c…`. Checkpoints are not in git (team storage).
@@ -153,13 +162,15 @@ slices (`pilot_f`, `noise`) give a rough, single-pair reference for training noi
 | Model | Params total / trainable | Tokens | English CE (target 3.0082) | Target | GPU-hours | Italian test loss | Italian test bits/byte |
 |---|---|---:|---:|---|---:|---:|---:|
 | R0 (control) | 146.5M / 0 | 0 | 2.7963 | inherited, not a crossing | 0 | 4.2158 | 2.208 |
-| R1 | 146.5M / 146.5M | 999.9M | 4.4337 | not reached | 5.89 | 1.9164 | 1.004 |
-| R2 | 146.5M / 146.5M | 999.9M | 3.2886 | not reached | 3.78 | 1.9310 | 1.011 |
-| T | 146.5M / 58.7M | 999.9M | 4.3997 | not reached | 2.92 | 2.5606 | 1.341 |
+| R1 | 146.5M / 146.5M | 999.9M | 4.4337 | not reached (retention only) | 5.89 | 1.9164 | 1.004 |
+| R2 | 146.5M / 146.5M | 999.9M | 3.2886 | not reached (retention only) | 3.78 | 1.9310 | 1.011 |
+| T | 146.5M / 58.7M | 999.9M | 4.3997 | not reached (retention only) | 2.92 | 2.5606 | 1.341 |
 | B | 146.5M / 32,768 | 20.0M (fit) | 2.9124 | inherited, not a crossing | 0 (Mac) | 4.0854 | 2.140 |
 
-Sources: `notes/results/{r0,r1,r2,t}_summary.json`, B: ledger row `controlb`. Peak VRAM and time to
-target: not recorded / not applicable. Per-run GPU-hours are wall time of the training process;
+Sources: `notes/results/{r0,r1,r2,t}_summary.json`, B: ledger row `controlb`. "Not reached" is
+the template's status for an English CE above the target; for adapted models it only describes
+English retention, since the target is not a success criterion here (see "Primary target"). Peak
+VRAM and time to target: not recorded / not applicable. Per-run GPU-hours are wall time of the training process;
 R1 ran on a slower host (about 48,000 tok/s against 74,500 for R2 on Day 2), so speeds are not
 compared across days.
 
@@ -376,6 +387,10 @@ often repeats itself or drifts off topic.
   tests, representative errors), `notes/results/curves/`, `notes/results/result_json/`.
 - **Training logs:** `notes/day1/<run>/` and `notes/day2/<run>/` (`metrics.jsonl`, `train.log`,
   `launch.json`).
+- **Qualitative evaluation:** `notes/fixed_prompts.json` (frozen prompts and settings),
+  `notes/grading_rubric.md`, `notes/blind_grading/` (both graders' sheets, `agreed.csv`, `key.json`,
+  `scores.json`, `examples.md`).
+- **Benchmark audit:** `notes/arc_ita_audit/` (rules, filled sheet, `summary.json`).
 - **Checkpoints:** team storage, hashes above and in `result.json`.
 - **Sources:** FineWeb2 (`HuggingFaceFW/fineweb-2` @ `af9c1333…`, ODC-By 1.0); ItaEval
   (Attanasio et al., CLiC-it 2024; task files from RiTA-nlp/ita-eval @ `1844a8f`); XCOPA
