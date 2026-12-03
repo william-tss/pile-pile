@@ -4,8 +4,11 @@ Three steps, each a subcommand:
 
   make   Pool the outputs of scripts/fixed_prompts.py for several models, give every output a random
          item code, shuffle the outputs of each prompt across models, and write one blank sheet per
-         grader (the same rows, without model names) plus a separate key (item -> model). The key's
-         SHA256 is printed so it can be recorded before grading; graders must not open the key.
+         grader (the same rows, without model names) plus a separate key (item -> model), written to
+         --key-out, which must be outside the folder given to the graders. The shuffling seed is
+         random unless --seed is given and is stored only in the key, so the sheets cannot be
+         re-derived from the outputs. The key's SHA256 is printed so it can be recorded before
+         grading; graders must not open the key.
   merge  Read the two graders' sheets, check every value against the rubric, and write an agreed
          sheet: rows where both graders agree are filled in; the others are left blank, with both
          original values kept, to be settled by discussion.
@@ -16,14 +19,17 @@ Three steps, each a subcommand:
 Safety checks: every output file must come from the frozen prompt file (same SHA256 and settings)
 on CPU fp32, with exactly one output per prompt, variant and seed; models must differ; merge and
 score refuse sheets whose rows, texts or item codes differ from the key, and values outside the
-rubric. The rubric's rule "if language is no, grammar is no" is enforced.
+rubric. The rubric's rule "if language is no, grammar is no" is enforced; in the agreed sheet, a
+value on which both graders agreed cannot differ from theirs. Sheets edited in a spreadsheet are
+accepted with a byte-order mark, CRLF line ends, extra spaces, upper case ("Yes"), numbers written
+as "2.0", reordered rows and trailing empty rows; the language and the model always come from the key.
 
 Example:
   .venv/bin/python scripts/blind_prompts.py make --models R0=runs/eval/r0 R1=runs/eval/r1 \\
-      R2=runs/eval/r2 T=runs/eval/t --seed 20261203 --out runs/blind
-  .venv/bin/python scripts/blind_prompts.py merge runs/blind/sheet_grader1.csv \\
-      runs/blind/sheet_grader2.csv --key runs/blind/key.json --out runs/blind/agreed.csv
-  .venv/bin/python scripts/blind_prompts.py score runs/blind/agreed.csv --key runs/blind/key.json \\
+      R2=runs/eval/r2 T=runs/eval/t --out runs/blind/sheets --key-out runs/blind_key/key.json
+  .venv/bin/python scripts/blind_prompts.py merge runs/blind/sheets/sheet_grader1.csv \\
+      runs/blind/sheets/sheet_grader2.csv --key runs/blind_key/key.json --out runs/blind/agreed.csv
+  .venv/bin/python scripts/blind_prompts.py score runs/blind/agreed.csv --key runs/blind_key/key.json \\
       --out runs/blind/scores.json
 """
 from __future__ import annotations
@@ -33,6 +39,7 @@ import csv
 import hashlib
 import json
 import random
+import secrets
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,7 +70,14 @@ def load_outputs(directory: Path, prompts: dict, prompts_sha: str) -> tuple[dict
     return meta, report["results"]
 
 
-def make(models: dict[str, Path], seed: int, out: Path, prompts_path: Path = PROMPTS) -> str:
+def text_hash(text: str) -> str:
+    """Hash of a continuation as a spreadsheet keeps it (CRLF -> LF, outer spaces removed)."""
+    return hashlib.sha256(text.replace("\r\n", "\n").strip().encode()).hexdigest()
+
+
+def make(models: dict[str, Path], seed: int, out: Path, key_out: Path, prompts_path: Path = PROMPTS) -> str:
+    if key_out.resolve().parent == out.resolve() or out.resolve() in key_out.resolve().parents:
+        raise ValueError("the key must be written outside the folder given to the graders")
     prompts = json.loads(prompts_path.read_text())
     prompts_sha = sha256_file(prompts_path)
     texts = {p["id"]: p for p in prompts["prompts"]}
@@ -82,8 +96,8 @@ def make(models: dict[str, Path], seed: int, out: Path, prompts_path: Path = PRO
             rows.append({"item": code, "prompt_id": r["id"], "lang": r["lang"], "prompt": texts[r["id"]]["text"],
                          "variant": r["variant"], "seed": r["seed"], "continuation": r["continuation"],
                          **{g: "" for g in GRADES}, "note": ""})
-            key[code] = {"model": name, "prompt_id": r["id"], "variant": r["variant"], "seed": r["seed"],
-                         "continuation_sha256": hashlib.sha256(r["continuation"].encode()).hexdigest()}
+            key[code] = {"model": name, "prompt_id": r["id"], "lang": r["lang"], "variant": r["variant"],
+                         "seed": r["seed"], "continuation_sha256": text_hash(r["continuation"])}
     out.mkdir(parents=True, exist_ok=True)
     for grader in (1, 2):
         write_sheet(out / f"sheet_grader{grader}.csv", rows)
@@ -91,8 +105,9 @@ def make(models: dict[str, Path], seed: int, out: Path, prompts_path: Path = PRO
                "models": {name: {"directory": str(d), "checkpoint_sha256": loaded[name][0]["checkpoint_sha256"]}
                           for name, d in models.items()},
                "items": key}
-    (out / "key.json").write_text(json.dumps(key_doc, indent=2) + "\n")
-    return sha256_file(out / "key.json")
+    key_out.parent.mkdir(parents=True, exist_ok=True)
+    key_out.write_text(json.dumps(key_doc, indent=2) + "\n")
+    return sha256_file(key_out)
 
 
 def write_sheet(path: Path, rows: list[dict], fields: list[str] = SHEET) -> None:
@@ -104,11 +119,19 @@ def write_sheet(path: Path, rows: list[dict], fields: list[str] = SHEET) -> None
 
 # ---------- merge / score ----------
 
+def same_number(a: str, b) -> bool:
+    try:
+        return float(str(a).strip()) == float(b)
+    except ValueError:
+        return False
+
+
 def read_sheet(path: Path, key: dict) -> dict[str, dict]:
-    with path.open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        rows = [r for r in csv.DictReader(f) if any((v or "").strip() for v in r.values())]
     by_item = {}
     for row in rows:
+        row["item"] = row["item"].strip()
         if row["item"] in by_item:
             raise ValueError(f"{path}: item {row['item']} appears twice")
         by_item[row["item"]] = row
@@ -116,15 +139,20 @@ def read_sheet(path: Path, key: dict) -> dict[str, dict]:
         raise ValueError(f"{path}: the items differ from the key")
     for code, row in by_item.items():
         entry = key["items"][code]
-        if (row["prompt_id"] != entry["prompt_id"] or row["variant"] != entry["variant"]
-                or str(row["seed"]) != str(entry["seed"])
-                or hashlib.sha256(row["continuation"].encode()).hexdigest() != entry["continuation_sha256"]):
-            raise ValueError(f"{path}: item {code} does not match the key (prompt, variant, seed or text changed)")
+        if (row["prompt_id"].strip() != entry["prompt_id"] or row["variant"].strip() != entry["variant"]
+                or row["lang"].strip() != entry["lang"] or not same_number(row["seed"], entry["seed"])
+                or text_hash(row["continuation"]) != entry["continuation_sha256"]):
+            raise ValueError(f"{path}: item {code} does not match the key (prompt, language, variant, seed or text changed)")
     return by_item
 
 
 def clean(value: str) -> str:
-    return value.strip().lower()
+    value = (value or "").strip().lower()
+    try:
+        number = float(value)
+    except ValueError:
+        return value
+    return str(int(number)) if number.is_integer() else value
 
 
 def check_grades(path: Path, code: str, row: dict, allow_blank: bool) -> None:
@@ -139,6 +167,8 @@ def check_grades(path: Path, code: str, row: dict, allow_blank: bool) -> None:
 
 
 def merge(first: Path, second: Path, key_path: Path, out: Path) -> dict:
+    if first.resolve() == second.resolve() or first.read_bytes() == second.read_bytes():
+        raise ValueError("the two grader sheets are the same file or identical; each grader needs their own sheet")
     key = json.loads(key_path.read_text())
     sheets = [read_sheet(first, key), read_sheet(second, key)]
     rows, agreed = [], {g: 0 for g in GRADES}
@@ -170,8 +200,12 @@ def score(agreed_path: Path, key_path: Path) -> dict:
     for code, row in rows.items():
         check_grades(agreed_path, code, row, allow_blank=False)
         for g in GRADES:
-            agreement[g] += clean(row[f"{g}_grader1"]) == clean(row[f"{g}_grader2"])
-        groups.setdefault((key["items"][code]["model"], row["lang"]), []).append(row)
+            g1, g2 = clean(row[f"{g}_grader1"]), clean(row[f"{g}_grader2"])
+            agreement[g] += g1 == g2
+            if g1 == g2 and clean(row[g]) != g1:
+                raise ValueError(f"{agreed_path}: item {code} has agreed {g} = {row[g]!r} but both graders gave {g1!r}")
+        entry = key["items"][code]
+        groups.setdefault((entry["model"], entry["lang"]), []).append(row)
     result = {}
     for (model, lang), items in sorted(groups.items()):
         n = len(items)
@@ -190,8 +224,9 @@ def main(argv: list[str] | None = None) -> None:
     sub = p.add_subparsers(dest="command", required=True)
     m = sub.add_parser("make")
     m.add_argument("--models", nargs="+", required=True, metavar="NAME=DIR")
-    m.add_argument("--seed", type=int, required=True)
-    m.add_argument("--out", type=Path, required=True)
+    m.add_argument("--seed", type=int, help="shuffling seed; random by default (stored only in the key)")
+    m.add_argument("--out", type=Path, required=True, help="folder for the two grader sheets")
+    m.add_argument("--key-out", type=Path, required=True, help="key file, outside --out")
     g = sub.add_parser("merge")
     g.add_argument("first", type=Path)
     g.add_argument("second", type=Path)
@@ -209,10 +244,11 @@ def main(argv: list[str] | None = None) -> None:
             if not name or not directory or name in models:
                 p.error(f"bad or repeated model spec {spec!r}; use NAME=DIR")
             models[name] = Path(directory)
-        if (args.out / "key.json").exists():
-            p.error(f"{args.out / 'key.json'} already exists; never regenerate a key once grading started")
-        digest = make(models, args.seed, args.out, PROMPTS)
-        print(f"Wrote {args.out}/sheet_grader1.csv, sheet_grader2.csv and key.json (SHA256 {digest}).")
+        if args.key_out.exists():
+            p.error(f"{args.key_out} already exists; never regenerate a key once grading started")
+        seed = args.seed if args.seed is not None else secrets.randbelow(2 ** 32)
+        digest = make(models, seed, args.out, args.key_out, PROMPTS)
+        print(f"Wrote {args.out}/sheet_grader1.csv, sheet_grader2.csv and {args.key_out} (SHA256 {digest}).")
         print("Record the key's SHA256 now; graders must not open key.json.")
     elif args.command == "merge":
         summary = merge(args.first, args.second, args.key, args.out)
