@@ -284,6 +284,31 @@ This is a small qualitative check (12 Italian and 8 English prompts, one generat
 only the large differences above should be read; per-item grades, notes and texts are in
 `notes/blind_grading/agreed.csv`.
 
+Examples, drawn at random after unblinding (2 Italian and 1 English prompt, seed 1234; greedy
+output, cut at about 90 characters; agreed grades language / grammar / coherence / loop; full texts
+in `notes/blind_grading/examples.md`, ledger row `blind-grading-examples`, PR #32). Greedy decoding
+repeats more than sampling, so these show failure modes more than average quality.
+
+| Prompt | Model | Continuation | Grades |
+|---|---|---|---|
+| *Le principali cause del riscaldamento globale sono* | R0 | dei sistemi di l'internationale, e la sistema de la sistema de la sistema de la sistema … | no / no / 1 / yes |
+| | R1 | : - La combustione di combustibili fossili - La combustione di combustibili fossili - … | yes / yes / 1 / yes |
+| | R2 | il cambiamento climatico, l’inquinamento atmosferico e l’inquinamento atmosferico. … | yes / yes / 2 / no |
+| | T | quelle di una sistemazione di sistemi di sistemi di sistemi di sistemi di sistemi … | yes / yes / 1 / yes |
+| *Mi piace la pizza* | R0 | , la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, … | yes / no / 1 / yes |
+| | R1 | , ma non la pizza. La pizza è una cosa che non si può fare. La pizza è una cosa che … | yes / yes / 2 / no |
+| | R2 | , la pizza è una cosa che mi piace molto, ma non mi piace la pizza. La pizza è una … | yes / yes / 2 / no |
+| | T | ? Ecco la ricetta per il pomodoro. Il pomodoro è una pianta di pomodoro, pomodoro e … | yes / yes / 2 / no |
+| *The capital of France is* | R0 | Paris. The capital of the United States is Washington. The capital of the United Kingdom … | yes / yes / 2 / no |
+| | R1 | a place where the people are able to find themselves and to share their experiences. … | yes / yes / 2 / no |
+| | R2 | the capital of the French Revolution. The capital of France is the capital of the … | yes / yes / 1 / yes |
+| | T | aperta a tutti i giorni Il 20 gennaio 2019, il 20 settembre, il 20 settembre, il | no / no / 1 / no |
+
+Only R0 still knows that the capital of France is Paris; all three adapted models lose this fact
+in the greedy output, and T continues the English prompt in Italian. On Italian prompts R0 mixes
+languages and breaks agreement ("la sistema"), while the adapted models write correct Italian that
+soon repeats itself.
+
 ## Interpretation
 
 - **What the ablations establish.** Replay is the only intervention that protects English: at equal
