@@ -2,9 +2,9 @@
 
 **DRAFT (2026-12-03).** Filled from `templates/REPORT.md`. Every number comes from a file named
 next to it, written by a command recorded in `notes/LEDGER.md`. Sections marked **TODO** wait for
-team work (blind grading of the frozen prompts). Some sources are in pull requests not yet merged:
-#25 (XCOPA/ItaCoLA paired tests), #26 (weight-change rows), #27 (`result.json`), #28
-(representative errors), #29 (question 3), #31 (ARC-Easy-ita audit).
+team work. Some sources are in pull requests not yet merged: #25 (XCOPA/ItaCoLA paired tests), #26
+(weight-change rows), #27 (`result.json`), #28 (representative errors), #29 (question 3), #31
+(ARC-Easy-ita audit), #32 (blind grading).
 
 Team: Matteo Panchetti, William Tossici, Caterina Vespa.
 
@@ -260,9 +260,29 @@ F(R1) 1.6374 (difference below N), F_OOD(T) 0.3471 against 0.3892; only replay d
 
 ### Frozen prompts (qualitative)
 
-**TODO** after blind grading (two graders, `notes/blind_grading/`): agreement, per-model rates of
-Italian output, grammar, coherence and loops, and representative generations. The key is closed
-until both sheets are merged.
+Two team members graded the 320 outputs (`notes/grading_rubric.md`) blind: shuffled within each
+prompt, random item codes, no model names. They settled the 115 items they disagreed on together
+before the key was opened (ledger rows `blind-grading-merge`, `blind-grading-score`;
+`notes/blind_grading/scores.json`, PR #32). Agreement before discussion: language 0.981, grammar
+0.866, coherence 0.750, loop 0.950; every coherence disagreement was one step apart. Counts are
+Italian (48 outputs) / English (32 outputs):
+
+| Model | Target language | Grammar OK | Loop | Mean coherence (1–3) |
+|---|---|---|---|---|
+| R0 | 23 / 32 | 2 / 32 | 12 / 4 | 1.21 / 2.41 |
+| R1 | 48 / 28 | 42 / 15 | 3 / 13 | 2.48 / 1.53 |
+| R2 | 48 / 32 | 45 / 30 | 0 / 10 | 2.63 / 1.75 |
+| T | 48 / 7 | 19 / 3 | 3 / 8 | 1.60 / 1.44 |
+
+The generations agree with the losses. R0 answers Italian prompts in Italian only about half the
+time and almost never grammatically. R1 and R2 write grammatical, mostly coherent Italian. English
+degrades for all adapted models: R1 keeps the language but loses grammar and coherence, and R2
+keeps grammar (30 of 32) but is still less coherent than R0 (1.75 against 2.41). T writes Italian
+whose grammar is often wrong (19 of 48), and 25 of its 32 English continuations are not entirely
+in English, which fits tables that move the vocabulary more than the grammar.
+This is a small qualitative check (12 Italian and 8 English prompts, one generation setting), so
+only the large differences above should be read; per-item grades, notes and texts are in
+`notes/blind_grading/agreed.csv`.
 
 ## Interpretation
 
