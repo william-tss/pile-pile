@@ -1,0 +1,157 @@
+{
+  "models": {
+    "R0": {
+      "directory": "runs/eval/r0",
+      "checkpoint_sha256": "957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898"
+    },
+    "R1": {
+      "directory": "runs/eval/r1",
+      "checkpoint_sha256": "efe65138ef54b45bd08f2324370c5074934201dcf10b17715cd144f8137ac0cb"
+    },
+    "R2": {
+      "directory": "runs/eval/r2",
+      "checkpoint_sha256": "1d64f0661a62d318ea57974539e245658f884c289cb72adb75851385a01b9478"
+    },
+    "T": {
+      "directory": "runs/eval/t",
+      "checkpoint_sha256": "79006da98e4fd3517f12360a3310321256a17796756c80a91cb5bd70dd3c2940"
+    }
+  },
+  "scores": {
+    "R0": {
+      "en": {
+        "outputs": 32,
+        "language_yes": 32,
+        "grammar_yes": 32,
+        "loop_yes": 4,
+        "language_yes_share": 1.0,
+        "grammar_yes_share": 1.0,
+        "loop_yes_share": 0.125,
+        "coherence_mean": 2.40625,
+        "coherence_counts": {
+          "1": 4,
+          "2": 11,
+          "3": 17
+        }
+      },
+      "it": {
+        "outputs": 48,
+        "language_yes": 23,
+        "grammar_yes": 2,
+        "loop_yes": 12,
+        "language_yes_share": 0.4791666666666667,
+        "grammar_yes_share": 0.041666666666666664,
+        "loop_yes_share": 0.25,
+        "coherence_mean": 1.2083333333333333,
+        "coherence_counts": {
+          "1": 38,
+          "2": 10,
+          "3": 0
+        }
+      }
+    },
+    "R1": {
+      "en": {
+        "outputs": 32,
+        "language_yes": 28,
+        "grammar_yes": 15,
+        "loop_yes": 13,
+        "language_yes_share": 0.875,
+        "grammar_yes_share": 0.46875,
+        "loop_yes_share": 0.40625,
+        "coherence_mean": 1.53125,
+        "coherence_counts": {
+          "1": 15,
+          "2": 17,
+          "3": 0
+        }
+      },
+      "it": {
+        "outputs": 48,
+        "language_yes": 48,
+        "grammar_yes": 42,
+        "loop_yes": 3,
+        "language_yes_share": 1.0,
+        "grammar_yes_share": 0.875,
+        "loop_yes_share": 0.0625,
+        "coherence_mean": 2.4791666666666665,
+        "coherence_counts": {
+          "1": 4,
+          "2": 17,
+          "3": 27
+        }
+      }
+    },
+    "R2": {
+      "en": {
+        "outputs": 32,
+        "language_yes": 32,
+        "grammar_yes": 30,
+        "loop_yes": 10,
+        "language_yes_share": 1.0,
+        "grammar_yes_share": 0.9375,
+        "loop_yes_share": 0.3125,
+        "coherence_mean": 1.75,
+        "coherence_counts": {
+          "1": 10,
+          "2": 20,
+          "3": 2
+        }
+      },
+      "it": {
+        "outputs": 48,
+        "language_yes": 48,
+        "grammar_yes": 45,
+        "loop_yes": 0,
+        "language_yes_share": 1.0,
+        "grammar_yes_share": 0.9375,
+        "loop_yes_share": 0.0,
+        "coherence_mean": 2.625,
+        "coherence_counts": {
+          "1": 1,
+          "2": 16,
+          "3": 31
+        }
+      }
+    },
+    "T": {
+      "en": {
+        "outputs": 32,
+        "language_yes": 7,
+        "grammar_yes": 3,
+        "loop_yes": 8,
+        "language_yes_share": 0.21875,
+        "grammar_yes_share": 0.09375,
+        "loop_yes_share": 0.25,
+        "coherence_mean": 1.4375,
+        "coherence_counts": {
+          "1": 19,
+          "2": 12,
+          "3": 1
+        }
+      },
+      "it": {
+        "outputs": 48,
+        "language_yes": 48,
+        "grammar_yes": 19,
+        "loop_yes": 3,
+        "language_yes_share": 1.0,
+        "grammar_yes_share": 0.3958333333333333,
+        "loop_yes_share": 0.0625,
+        "coherence_mean": 1.6041666666666667,
+        "coherence_counts": {
+          "1": 23,
+          "2": 21,
+          "3": 4
+        }
+      }
+    }
+  },
+  "agreement_before_discussion": {
+    "language": 0.98125,
+    "grammar": 0.865625,
+    "coherence": 0.75,
+    "loop": 0.95
+  },
+  "note": "qualitative check; few outputs per cell, so small differences are not meaningful"
+}
