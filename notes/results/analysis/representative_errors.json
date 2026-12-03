@@ -1,0 +1,932 @@
+{
+  "seed": 1234,
+  "examples_per_group": 3,
+  "tasks": {
+    "arc_easy_ita_mp": {
+      "language": "it",
+      "metric": "acc",
+      "items": 2376,
+      "accuracy": {
+        "R0": 0.2706228956228956,
+        "R1": 0.3413299663299663,
+        "R2": 0.367003367003367,
+        "T": 0.30134680134680136
+      },
+      "groups": {
+        "R0 wrong -> R1 right": {
+          "count": 430,
+          "examples": [
+            {
+              "key": "NYSEDREGENTS_2015_4_15",
+              "prompt": "Il volume e la massa sono proprietà della.",
+              "gold": "La questione.",
+              "answers": {
+                "R0": "Luce.",
+                "R1": "La questione.",
+                "R2": "Luce.",
+                "T": "La questione."
+              }
+            },
+            {
+              "key": "Mercury_7213763",
+              "prompt": "Quale di queste è la fonte primaria di energia nei web alimentari?.",
+              "gold": "luce solare.",
+              "answers": {
+                "R0": "produttore.",
+                "R1": "luce solare.",
+                "R2": "luce solare.",
+                "T": "produttore."
+              }
+            },
+            {
+              "key": "MCAS_2013_8_29417",
+              "prompt": "Uno scienziato vuole raccogliere diversi uova di uccelli su un'isola.. Ha bisogno di una custodia che protegga le uova che raccoglie. Quale dei seguenti casi proteggerà al meglio le uova?",
+              "gold": "una custodia in metallo duro con imbottitura in schiuma flessibile.",
+              "answers": {
+                "R0": "una robusta custodia in legno con fodera in plastica leggera.",
+                "R1": "una custodia in metallo duro con imbottitura in schiuma flessibile.",
+                "R2": "una custodia in metallo flessibile con fodera in plastica liscia.",
+                "T": "una custodia in metallo duro con imbottitura in schiuma flessibile."
+              }
+            }
+          ]
+        },
+        "R0 right -> R1 wrong": {
+          "count": 262,
+          "examples": [
+            {
+              "key": "ACTAAP_2010_5_8",
+              "prompt": "In una grotta dell'Arkansas sono stati trovati dei fossili di animali marini. Cosa significa questo per quella zona dell'Arkansas in passato?",
+              "gold": "Era una volta sommersa..",
+              "answers": {
+                "R0": "Era una volta sommersa..",
+                "R1": "Da allora è cambiato poco..",
+                "R2": "Da allora è cambiato poco..",
+                "T": "Era una volta sommersa.."
+              }
+            },
+            {
+              "key": "MDSA_2010_8_38",
+              "prompt": "Quando vengono introdotte in un nuovo habitat, le piante esotiche spesso minacciano le specie autoctone del nuovo habitat. Perché le piante non autoctone minacciano le piante autoctone?.",
+              "gold": "Le piante non autoctone competono con le piante autoctone per le risorse.",
+              "answers": {
+                "R0": "Le piante non autoctone competono con le piante autoctone per le risorse.",
+                "R1": "Le piante non autoctone sono in grado di mutare rapidamente..",
+                "R2": "Le piante non autoctone competono con le piante autoctone per le risorse.",
+                "T": "Le piante non autoctone sono in grado di mutare rapidamente.."
+              }
+            },
+            {
+              "key": "LEAP_2003_8_10394",
+              "prompt": "Quale attività è più probabile che aggiunga inquinanti all'ambiente?",
+              "gold": "Foglie in fiamme.",
+              "answers": {
+                "R0": "Foglie in fiamme.",
+                "R1": "annaffiare un giardino.",
+                "R2": "annaffiare un giardino.",
+                "T": "Foglie in fiamme."
+              }
+            }
+          ]
+        },
+        "wrong for all four models": {
+          "count": 1075,
+          "examples": [
+            {
+              "key": "MDSA_2012_8_36",
+              "prompt": "Utilizza le informazioni sottostanti per rispondere alla domanda. Il corpo umano è composto da diversi sistemi costituiti da cellule, tessuti e organi specializzati. Ognuna di queste strutture ha una funzione specifica …",
+              "gold": "per eliminare gli sprechi.",
+              "answers": {
+                "R0": "per consentire il movimento.",
+                "R1": "per digerire il cibo.",
+                "R2": "per digerire il cibo.",
+                "T": "per consentire il movimento."
+              }
+            },
+            {
+              "key": "Mercury_176820",
+              "prompt": "In quale di questi organi avviene la maggior parte dell'assorbimento dei nutrienti?",
+              "gold": "intestino tenue.",
+              "answers": {
+                "R0": "Fegato.",
+                "R1": "Fegato.",
+                "R2": "Fegato.",
+                "T": "stomaco."
+              }
+            },
+            {
+              "key": "Mercury_SC_401305",
+              "prompt": "Quale processo rappresenta il miglior esempio di erosione?.",
+              "gold": "Una radice di albero spezza una roccia..",
+              "answers": {
+                "R0": "Tempo secco, raccolto ridotto..",
+                "R1": "I sedimenti fluiscono in una baia..",
+                "R2": "I sedimenti fluiscono in una baia..",
+                "T": "I sedimenti fluiscono in una baia.."
+              }
+            }
+          ]
+        },
+        "R1 right, T wrong": {
+          "count": 310,
+          "examples": [
+            {
+              "key": "Mercury_7037380",
+              "prompt": "Quando un ecosistema di prateria veniva disturbato, una specie di erba invasiva soppiantava quella autoctona. Il nuovo prato aveva meno valore nutritivo per gli organismi che vivevano nella zona.. Quale categoria di org…",
+              "gold": "erbivori.",
+              "answers": {
+                "R0": "predatori.",
+                "R1": "erbivori.",
+                "R2": "erbivori.",
+                "T": "predatori."
+              }
+            },
+            {
+              "key": "AIMS_2008_8_7",
+              "prompt": "Quale dei seguenti è un vantaggio dell'utilizzo della radiazione come trattamento medico?",
+              "gold": "Uccide le cellule tumorali..",
+              "answers": {
+                "R0": "Produce cellule sane..",
+                "R1": "Uccide le cellule tumorali..",
+                "R2": "Migliora la funzione del sistema immunitario..",
+                "T": "Migliora la funzione del sistema immunitario.."
+              }
+            },
+            {
+              "key": "CSZ20770",
+              "prompt": "L'ossido di ferro, come la ruggine, si forma quando il metallo ferro reagisce con l'ossigeno nell'aria. Quali sono i simboli chimici degli elementi presenti nell'ossido di ferro?",
+              "gold": "Fe e O.",
+              "answers": {
+                "R0": "Io e O.",
+                "R1": "Fe e O.",
+                "R2": "Fe e O.",
+                "T": "Io e O."
+              }
+            }
+          ]
+        }
+      },
+      "shortest_choice_rate": {
+        "items_with_unique_shortest": 1939,
+        "gold": 0.24858174316658072,
+        "R0": 0.6003094378545643,
+        "R1": 0.45332645693656526,
+        "R2": 0.43476018566271274,
+        "T": 0.49097472924187724
+      }
+    },
+    "hellaswag_ita_mp": {
+      "language": "it",
+      "metric": "acc_norm",
+      "items": 10042,
+      "accuracy": {
+        "R0": 0.2927703644692292,
+        "R1": 0.31985660227046403,
+        "R2": 0.32085241983668594,
+        "T": 0.29336785500896234
+      },
+      "groups": {
+        "R0 wrong -> R1 right": {
+          "count": 1627,
+          "examples": [
+            {
+              "key": "wikihow~9017|5428",
+              "prompt": "Finanza e affari.: [intestazione]. Come ottenere una carta american express platinum [titolo]. Conferma di aver raggiunto l'età richiesta. [passo]. Per richiedere la carta American Express Platinum, è necessario avere p…",
+              "gold": "[titolo]. Ottenere il proprio rapporto di credito e punteggio di credito.. [passo]. Poiché American Express Platinum è una carta premium, per ottenerne l’accettazione è necessario un punteggio di credito superiore alla …",
+              "answers": {
+                "R0": "[sotto-passaggi]. Non è possibile possedere una licenza permanente o una licenza per competere per la carta platinum.. [titolo]. Conservate la carta di platino con il passaporto e una copia del passaporto, della carta d…",
+                "R1": "[titolo]. Ottenere il proprio rapporto di credito e punteggio di credito.. [passo]. Poiché American Express Platinum è una carta premium, per ottenerne l’accettazione è necessario un punteggio di credito superiore alla …",
+                "R2": "La maggior parte delle carte deve avere un'età compresa tra i 60 e i 65 anni per ottenere la carta platinum. [sotto-passaggi]. I requisiti di età variano a seconda che tu soddisfi i requisiti di età..",
+                "T": "[titolo]. Ottenere il proprio rapporto di credito e punteggio di credito.. [passo]. Poiché American Express Platinum è una carta premium, per ottenerne l’accettazione è necessario un punteggio di credito superiore alla …"
+              }
+            },
+            {
+              "key": "activitynet~v_3HBAcaU552I|399",
+              "prompt": "Fare una gargarismi con un collutorio.: Un ragazzo e una ragazza stanno parlando con la loro madre davanti a una lavabo. La madre li istruisce su come lavarsi i denti ridendo.. il ragazzo.",
+              "gold": "aiuta sua sorella più piccola a lavarsi i denti..",
+              "answers": {
+                "R0": "e la ragazza inizia a lavorare...",
+                "R1": "aiuta sua sorella più piccola a lavarsi i denti..",
+                "R2": "aiuta sua sorella più piccola a lavarsi i denti..",
+                "T": "e la ragazza inizia a lavorare..."
+              }
+            },
+            {
+              "key": "wikihow~22893|13833",
+              "prompt": "Cura personale e stile.: [intestazione]. Come mantenere i capelli decolorati in salute [titolo]. Utilizza prodotti privi di solfati, realizzati appositamente per i capelli colorati. [passo]. I solfati sono ricchi di sal…",
+              "gold": "Evita qualsiasi prodotto contenente laurilsolfato di sodio, lauril-solfato di ammonio o laurilsolfato di sodio. È inoltre importante assicurarsi che ogni prodotto utilizzato sia formulato per essere usato sui capelli co…",
+              "answers": {
+                "R0": "Se prima controlli le parole per vedere cosa contiene il prodotto, hai la possibilità di decolorare i capelli. [sotto-passaggi]. È possibile anche acquistare prodotti pensati per capelli scuri..",
+                "R1": "Evita qualsiasi prodotto contenente laurilsolfato di sodio, lauril-solfato di ammonio o laurilsolfato di sodio. È inoltre importante assicurarsi che ogni prodotto utilizzato sia formulato per essere usato sui capelli co…",
+                "R2": "Evita qualsiasi prodotto contenente laurilsolfato di sodio, lauril-solfato di ammonio o laurilsolfato di sodio. È inoltre importante assicurarsi che ogni prodotto utilizzato sia formulato per essere usato sui capelli co…",
+                "T": "Evita qualsiasi prodotto contenente laurilsolfato di sodio, lauril-solfato di ammonio o laurilsolfato di sodio. È inoltre importante assicurarsi che ogni prodotto utilizzato sia formulato per essere usato sui capelli co…"
+              }
+            }
+          ]
+        },
+        "R0 right -> R1 wrong": {
+          "count": 1355,
+          "examples": [
+            {
+              "key": "wikihow~82215|49952",
+              "prompt": "Cura personale e stile.: [intestazione]. Come depilarsi le sopracciglia a casa (metodo miele e sale) [titolo]. Raccogli gli ingredienti per creare la cera.. [passo]. Questa ricetta è comoda perché questi ingredienti si …",
+              "gold": "[titolo]. Unite il miele, l'acqua, il sale e la farina in una piccola ciotola per la cottura in microonde. [passo]. Puoi usare parti uguali di miele, farina, acqua e sale.",
+              "answers": {
+                "R0": "[titolo]. Unite il miele, l'acqua, il sale e la farina in una piccola ciotola per la cottura in microonde. [passo]. Puoi usare parti uguali di miele, farina, acqua e sale.",
+                "R1": "[titolo]. Versare due cucchiai di miele in una piccola ciotola. [passo]. Se la ricetta prevede di macinare della farina per creare una sostanza secca, assicurati di aver finito prima di procedere, altrimenti potresti no…",
+                "R2": "[titolo]. Unite il miele, l'acqua, il sale e la farina in una piccola ciotola per la cottura in microonde. [passo]. Puoi usare parti uguali di miele, farina, acqua e sale.",
+                "T": "[titolo]. Versare due cucchiai di miele in una piccola ciotola. [passo]. Se la ricetta prevede di macinare della farina per creare una sostanza secca, assicurati di aver finito prima di procedere, altrimenti potresti no…"
+              }
+            },
+            {
+              "key": "wikihow~77723|47241",
+              "prompt": "Salute.: [intestazione]. Come preparare le sigarette al chiodo o kretek [titolo]. Raccogli il tabacco fogliare e i chiodi interi.. [passo]. A seconda di quanto ami il chiodo di garofano, puoi fare un rapporto chiodo di …",
+              "gold": "[title] Iniziare a preparare i chiodi di garofano per l'inclusione.. [passo]. Un chiodo di garofano è in realtà un fiore essiccato..",
+              "answers": {
+                "R0": "[title] Iniziare a preparare i chiodi di garofano per l'inclusione.. [passo]. Un chiodo di garofano è in realtà un fiore essiccato..",
+                "R1": "[titolo]. Sfilate la buccia dai chiodi di garofano.. [passo]. La pelatura è meglio eseguita in padella in modo da poter scaldarla in modo più uniforme..",
+                "R2": "[titolo]. Tagliate i chiodi al gambo.. [passo]. La differenza principale tra i vecchi chiodi a spacco e i nuovi chiodi a clip è che sono dello stesso tipo..",
+                "T": "[titolo]. Tagliate i chiodi al gambo.. [passo]. La differenza principale tra i vecchi chiodi a spacco e i nuovi chiodi a clip è che sono dello stesso tipo.."
+              }
+            },
+            {
+              "key": "wikihow~53994|32757",
+              "prompt": "Salute.: [intestazione]. Come attirare l'abbondanza [titolo]. Riconosci le cose positive nella tua vita.. [passo]. La filosofia prevalente per attirare l'abbondanza incoraggia a concentrarsi su ciò che si ha, piuttosto …",
+              "gold": "[titolo]. Esprimi gratitudine per le benedizioni nella tua vita.. [passo]. Essere grati per quello che si possiede già permette alla propria energia di fluire nella direzione di creare e attrarre cose migliori.",
+              "answers": {
+                "R0": "[titolo]. Esprimi gratitudine per le benedizioni nella tua vita.. [passo]. Essere grati per quello che si possiede già permette alla propria energia di fluire nella direzione di creare e attrarre cose migliori.",
+                "R1": "Prendetevi un po' di tempo per pensare a tutte le cose che desiderate nella vita e a ciò che potete vedervi.. Non concentratevi sugli aspetti generali della vostra vita..",
+                "R2": "Prendetevi un po' di tempo per pensare a tutte le cose che desiderate nella vita e a ciò che potete vedervi.. Non concentratevi sugli aspetti generali della vostra vita..",
+                "T": "Prendetevi un po' di tempo per pensare a tutte le cose che desiderate nella vita e a ciò che potete vedervi.. Non concentratevi sugli aspetti generali della vostra vita.."
+              }
+            }
+          ]
+        },
+        "wrong for all four models": {
+          "count": 4923,
+          "examples": [
+            {
+              "key": "wikihow~60378|36633",
+              "prompt": "Animali domestici e animali.: [intestazione]. Come prendersi cura di un shih tzu [titolo]. Fate il bagno al vostro cane e spazzolatelo.. [passo]. Non esiste una frequenza prestabilita e un bagno eccessivo può seccare la…",
+              "gold": "Inoltre, è necessario spazzolare o pettinare i capelli almeno una volta al giorno per prevenire l'infeltrimento del pelo. [sotto-passaggi]. Il pelo del Shih Tzu non è pelliccia.",
+              "answers": {
+                "R0": "[sotto-passaggi]. In generale, è consigliabile fare il bagno al vostro shih tzu una volta alla settimana, ma è possibile rivolgersi a un toelettatore di cani presso il negozio di animali locale. Spazzolare il cane una v…",
+                "R1": "[sotto-passaggi]. In generale, è consigliabile fare il bagno al vostro shih tzu una volta alla settimana, ma è possibile rivolgersi a un toelettatore di cani presso il negozio di animali locale. Spazzolare il cane una v…",
+                "R2": "[sotto-passaggi]. In generale, è consigliabile fare il bagno al vostro shih tzu una volta alla settimana, ma è possibile rivolgersi a un toelettatore di cani presso il negozio di animali locale. Spazzolare il cane una v…",
+                "T": "[sotto-passaggi]. In generale, è consigliabile fare il bagno al vostro shih tzu una volta alla settimana, ma è possibile rivolgersi a un toelettatore di cani presso il negozio di animali locale. Spazzolare il cane una v…"
+              }
+            },
+            {
+              "key": "activitynet~v_rI-Iq496Sgk|24662",
+              "prompt": "Potatura di rami o siepi.: Un uomo è salito su una grande scala esterna... Sta usando dei tagliasiepi per tagliare e potare alberi di grandi dimensioni. lui.",
+              "gold": "raggiunge in su, tagliando i rami e i rametti..",
+              "answers": {
+                "R0": "si muove più velocemente, continuando a usare i tagli..",
+                "R1": "si muove più velocemente, continuando a usare i tagli..",
+                "R2": "sta tagliando la cima qua e là degli alberi..",
+                "T": "si muove più velocemente, continuando a usare i tagli.."
+              }
+            },
+            {
+              "key": "activitynet~v_VpZ3PaLi2RQ|38977",
+              "prompt": "Tagliare l'erba.: Si vede una vista di un bambino che spinge un tosaerba.. lui.",
+              "gold": "lo spinge lontano sul prato, poi gira...",
+              "answers": {
+                "R0": "utilizza lo strumento per spostare le foglie fuori dall'erba..",
+                "R1": "utilizza lo strumento per spostare le foglie fuori dall'erba..",
+                "R2": "utilizza lo strumento per spostare le foglie fuori dall'erba..",
+                "T": "utilizza lo strumento per spostare le foglie fuori dall'erba.."
+              }
+            }
+          ]
+        },
+        "R1 right, T wrong": {
+          "count": 1072,
+          "examples": [
+            {
+              "key": "activitynet~v_vvk6f13VO5c|27540",
+              "prompt": "Calcio sulla spiaggia.: Un gruppo di giovani gioca a calcio in una grande cava di sabbia che confina con un grande campo verde. un gruppo di giovani uomini e una donna.",
+              "gold": "giocare a calcio in una cava di sabbia usando i piedi per calciarla e talvolta la testa..",
+              "answers": {
+                "R0": "giocare a calcio in una cava di sabbia usando i piedi per calciarla e talvolta la testa..",
+                "R1": "giocare a calcio in una cava di sabbia usando i piedi per calciarla e talvolta la testa..",
+                "R2": "giocare a calcio in una cava di sabbia usando i piedi per calciarla e talvolta la testa..",
+                "T": "riprende le persone che giocano a calcio all'interno del mucchio di sabbia mentre le bambine osservano da bordo campo.."
+              }
+            },
+            {
+              "key": "activitynet~v_b4b6YkxsHk4|36890",
+              "prompt": "Shuffleboard.: Una giovane signora in shorts spinge un disco da shuffleboard nero su un campo da shuffleboard in cemento mentre una signora in una camicia a righe la guarda.. la signora.",
+              "gold": "colpisce la pallina con la sua canna prima di spingerla con forza e spingere la pallina attraverso il campo..",
+              "answers": {
+                "R0": "colpisce la pallina con la sua canna prima di spingerla con forza e spingere la pallina attraverso il campo..",
+                "R1": "colpisce la pallina con la sua canna prima di spingerla con forza e spingere la pallina attraverso il campo..",
+                "R2": "aumenta la velocità mentre cerca di colpire la pallina con il bastone da baseball.",
+                "T": "aumenta la velocità mentre cerca di colpire la pallina con il bastone da baseball."
+              }
+            },
+            {
+              "key": "activitynet~v_33SI8z8PovA|385",
+              "prompt": "Lavarsi il viso.: Una donna nera è mostrata in una stanza con un foulard nero intorno alla testa.. macchie nere sul viso.",
+              "gold": "poi si ingrandisce e lei inizia ad applicare qualcosa su di esso..",
+              "answers": {
+                "R0": "vengono mostrate mentre continua a danzare sul parquet e ogni suo movimento le fa arricciare il naso..",
+                "R1": "poi si ingrandisce e lei inizia ad applicare qualcosa su di esso..",
+                "R2": "poi si ingrandisce e lei inizia ad applicare qualcosa su di esso..",
+                "T": "vengono mostrate mentre continua a danzare sul parquet e ogni suo movimento le fa arricciare il naso.."
+              }
+            }
+          ]
+        }
+      }
+    },
+    "arc_easy": {
+      "language": "en",
+      "metric": "acc",
+      "items": 2376,
+      "accuracy": {
+        "R0": 0.5837542087542088,
+        "R1": 0.32575757575757575,
+        "R2": 0.4675925925925926,
+        "T": 0.359006734006734
+      },
+      "groups": {
+        "R0 wrong -> R1 right": {
+          "count": 164,
+          "examples": [
+            {
+              "key": "Mercury_SC_406475",
+              "prompt": "Jennifer is jumping rope. Which type of characteristic is she most likely demonstrating?",
+              "gold": "learned",
+              "answers": {
+                "R0": "inherited",
+                "R1": "learned",
+                "R2": "recessive",
+                "T": "learned"
+              }
+            },
+            {
+              "key": "Mercury_SC_405074",
+              "prompt": "Deer are plants-eaters. A winter storm kills many of the plants deer eat. The storm will most likely result in the deer",
+              "gold": "becoming thin.",
+              "answers": {
+                "R0": "shedding a lot of fur.",
+                "R1": "becoming thin.",
+                "R2": "feeding on meat.",
+                "T": "becoming thin."
+              }
+            },
+            {
+              "key": "Mercury_7026810",
+              "prompt": "The burning of fossil fuels in cities results in high levels of air pollution. Which urban design would best help reduce air pollution?",
+              "gold": "efficient public transportation",
+              "answers": {
+                "R0": "effective street lighting",
+                "R1": "efficient public transportation",
+                "R2": "effective street lighting",
+                "T": "effective street lighting"
+              }
+            }
+          ]
+        },
+        "R0 right -> R1 wrong": {
+          "count": 777,
+          "examples": [
+            {
+              "key": "MCAS_2004_8_22",
+              "prompt": "The heath hen, an extinct small wild fowl, was a relative of the prairie chicken. Which of the following most likely caused extinction of the heath hen?",
+              "gold": "overhunting",
+              "answers": {
+                "R0": "overhunting",
+                "R1": "stable climate",
+                "R2": "overhunting",
+                "T": "overhunting"
+              }
+            },
+            {
+              "key": "NYSEDREGENTS_2012_4_4",
+              "prompt": "Which tool should a student use to see the patterns on a small object?",
+              "gold": "hand lens",
+              "answers": {
+                "R0": "hand lens",
+                "R1": "balance",
+                "R2": "balance",
+                "T": "balance"
+              }
+            },
+            {
+              "key": "Mercury_SC_402645",
+              "prompt": "Which best describes what keeps the Moon orbiting around Earth?",
+              "gold": "gravity",
+              "answers": {
+                "R0": "gravity",
+                "R1": "speed",
+                "R2": "gravity",
+                "T": "speed"
+              }
+            }
+          ]
+        },
+        "wrong for all four models": {
+          "count": 680,
+          "examples": [
+            {
+              "key": "Mercury_SC_402040",
+              "prompt": "What is the most important thing a cylinder, a measuring cup, and a beaker all have in common?",
+              "gold": "They can all be used to measure the volume of a liquid.",
+              "answers": {
+                "R0": "They all hold liquids.",
+                "R1": "They can all be made of glass.",
+                "R2": "They all hold liquids.",
+                "T": "They can all be made of glass."
+              }
+            },
+            {
+              "key": "MCAS_1999_8_28",
+              "prompt": "A scientist is studying the effect of acid rain on oak trees. Of the numbers below, which would be the number of oak trees the scientist should use to obtain the most reliable data?",
+              "gold": "200",
+              "answers": {
+                "R0": "1",
+                "R1": "1",
+                "R2": "1",
+                "T": "1"
+              }
+            },
+            {
+              "key": "NYSEDREGENTS_2015_4_12",
+              "prompt": "Which object is the best conductor of electricity?",
+              "gold": "metal nail",
+              "answers": {
+                "R0": "glass rod",
+                "R1": "wooden stick",
+                "R2": "glass rod",
+                "T": "glass rod"
+              }
+            }
+          ]
+        },
+        "R0 right -> R1 wrong, R2 right": {
+          "count": 450,
+          "examples": [
+            {
+              "key": "Mercury_SC_408556",
+              "prompt": "Evan is performing an investigation. Before conducting his investigation, what must Evan do?",
+              "gold": "develop a hypothesis",
+              "answers": {
+                "R0": "develop a hypothesis",
+                "R1": "reach a conclusion",
+                "R2": "develop a hypothesis",
+                "T": "reach a conclusion"
+              }
+            },
+            {
+              "key": "MCAS_2011_5_10",
+              "prompt": "Which two forms of energy could best be used to increase the temperature of a sheet of copper?",
+              "gold": "heat and light",
+              "answers": {
+                "R0": "heat and light",
+                "R1": "heat and sound",
+                "R2": "heat and light",
+                "T": "heat and light"
+              }
+            },
+            {
+              "key": "Mercury_7245578",
+              "prompt": "According to the endosymbiotic theory, the outer membrane of the chloroplast originated from which organelle?",
+              "gold": "the cell membrane of an eukaryotic host cell",
+              "answers": {
+                "R0": "the cell membrane of an eukaryotic host cell",
+                "R1": "the chloroplast of an eukaryotic host cell",
+                "R2": "the cell membrane of an eukaryotic host cell",
+                "T": "the cell membrane of an eukaryotic host cell"
+              }
+            }
+          ]
+        }
+      },
+      "shortest_choice_rate": {
+        "items_with_unique_shortest": 1895,
+        "gold": 0.25013192612137203,
+        "R0": 0.37994722955145116,
+        "R1": 0.45329815303430077,
+        "R2": 0.4158311345646438,
+        "T": 0.44116094986807386
+      }
+    },
+    "hellaswag": {
+      "language": "en",
+      "metric": "acc_norm",
+      "items": 10042,
+      "accuracy": {
+        "R0": 0.3903604859589723,
+        "R1": 0.2819159529974109,
+        "R2": 0.3057159928301135,
+        "T": 0.3239394542919737
+      },
+      "groups": {
+        "R0 wrong -> R1 right": {
+          "count": 658,
+          "examples": [
+            {
+              "key": "wikihow~72311|43932",
+              "prompt": "Travel: [header] How to complete poptropica wimpy boardwalk island [title] Go to wimpy boardwalk island and jump out of the blimp. [step] You need to click on greg, and you will see a short scene where money blows out o…",
+              "gold": "( isn't the color awesome? In wimpy wonderland island it's just black and white. ) [title] Go left to the area where there is a cotton candy stand.",
+              "answers": {
+                "R0": "[title] On the beach, harry will ask greg to go over the water. [step] He will reply, \" ladies, can you go over this water to win my wallet? \" and then his body will explode into flame.",
+                "R1": "( isn't the color awesome? In wimpy wonderland island it's just black and white. ) [title] Go left to the area where there is a cotton candy stand.",
+                "R2": "[title] On the beach, harry will ask greg to go over the water. [step] He will reply, \" ladies, can you go over this water to win my wallet? \" and then his body will explode into flame.",
+                "T": "[title] On the beach, harry will ask greg to go over the water. [step] He will reply, \" ladies, can you go over this water to win my wallet? \" and then his body will explode into flame."
+              }
+            },
+            {
+              "key": "activitynet~v_BdKxwCdax_w|11051",
+              "prompt": "Breakdancing: A man is standing in a room in front of a mirror talking. He gets down on his knees and stands on his head. he",
+              "gold": "moves around in a circle on his head and spins.",
+              "answers": {
+                "R0": "starts shaving his head with a razor.",
+                "R1": "moves around in a circle on his head and spins.",
+                "R2": "moves around in a circle on his head and spins.",
+                "T": "moves around in a circle on his head and spins."
+              }
+            },
+            {
+              "key": "wikihow~11801|7140",
+              "prompt": "Family Life: [header] How to make your toddler laugh [title] Play peekaboo. [step] Babies and toddlers typically enjoy and find humor in being surprised. When you are playing with your child, take your hands and place t…",
+              "gold": "[substeps] This works particularly well when you are physically very close to your child or they are seated in your lap. Try not to hide your face for too long, or else you might stress out the child.",
+              "answers": {
+                "R0": "[substeps] Pretend to laugh while your hands are over your eyes. Your toddler will likely be amazed at how silly you look when they learn that their hands are not touching your face.",
+                "R1": "[substeps] This works particularly well when you are physically very close to your child or they are seated in your lap. Try not to hide your face for too long, or else you might stress out the child.",
+                "R2": "[substeps] Pretend to laugh while your hands are over your eyes. Your toddler will likely be amazed at how silly you look when they learn that their hands are not touching your face.",
+                "T": "[substeps] This works particularly well when you are physically very close to your child or they are seated in your lap. Try not to hide your face for too long, or else you might stress out the child."
+              }
+            }
+          ]
+        },
+        "R0 right -> R1 wrong": {
+          "count": 1747,
+          "examples": [
+            {
+              "key": "wikihow~80878|49139",
+              "prompt": "Health: [header] How to check lymph nodes [title] Locate your lymph nodes. [step] You have the highest concentration of lymph nodes in your neck, collarbone, armpits, and groin. Once you know where they are, you will be…",
+              "gold": "[substeps] There are other groups of lymph nodes throughout the body, including the inside of your elbows and knees, but these are not commonly checked for swelling. [title] Test an area with no lymph nodes for comparis…",
+              "answers": {
+                "R0": "[substeps] There are other groups of lymph nodes throughout the body, including the inside of your elbows and knees, but these are not commonly checked for swelling. [title] Test an area with no lymph nodes for comparis…",
+                "R1": "Nodes can be found using this tool : [substeps] Find your very appropriate area of the neck. The most important areas are your lymph nodes, located across the top of your neck.",
+                "R2": "[substeps] There are other groups of lymph nodes throughout the body, including the inside of your elbows and knees, but these are not commonly checked for swelling. [title] Test an area with no lymph nodes for comparis…",
+                "T": "Nodes can be found using this tool : [substeps] Find your very appropriate area of the neck. The most important areas are your lymph nodes, located across the top of your neck."
+              }
+            },
+            {
+              "key": "wikihow~46053|27953",
+              "prompt": "Personal Care and Style: [header] How to use manicure tools [title] Soften cuticles with cuticle remover or softener. [step] Before you use a cuticle pusher or nippers, it is important to use a cuticle softener or remov…",
+              "gold": "[substeps] Try soaking nails in a solution of warm water with a few drops of hand soap in it. Let the nails soak for about five minutes.",
+              "answers": {
+                "R0": "[substeps] Try soaking nails in a solution of warm water with a few drops of hand soap in it. Let the nails soak for about five minutes.",
+                "R1": "After cuticles are soft, you can begin to apply cuticle pushers. [substeps] Try using a cuticle pusher, which is similar to a manicure tool except its pointed end closer to the rest of the tool.",
+                "R2": "After cuticles are soft, you can begin to apply cuticle pushers. [substeps] Try using a cuticle pusher, which is similar to a manicure tool except its pointed end closer to the rest of the tool.",
+                "T": "After cuticles are soft, you can begin to apply cuticle pushers. [substeps] Try using a cuticle pusher, which is similar to a manicure tool except its pointed end closer to the rest of the tool."
+              }
+            },
+            {
+              "key": "activitynet~v_Eeq-noKrGwY|11287",
+              "prompt": "Gargling mouthwash: A girl in an orange shirt takes a drink of mouth wash. she",
+              "gold": "swishes it around in her mouth and spits it out into a sink.",
+              "answers": {
+                "R0": "swishes it around in her mouth and spits it out into a sink.",
+                "R1": "wipes her mouth down with the back of her hand.",
+                "R2": "wipes her mouth down with the back of her hand.",
+                "T": "spits the mouthwash on the ground."
+              }
+            }
+          ]
+        },
+        "wrong for all four models": {
+          "count": 4938,
+          "examples": [
+            {
+              "key": "wikihow~32714|19807",
+              "prompt": "Food and Entertaining: [header] How to wash lettuce [title] Cut off the lettuce root on leaf lettuce. [step] Use a knife or your hands to break the root off of the lettuce and cut off any wilted spots. Separate the leav…",
+              "gold": "[substeps] Be careful when using a knife so you don't hurt yourself. Make sure your fingers are away from the blade when you cut.",
+              "answers": {
+                "R0": "Set the wilted lettuce aside while you prepare the last step. [substeps] You can purchase lettuce root at your local grocery store or online.",
+                "R1": "Set the wilted lettuce aside while you prepare the last step. [substeps] You can purchase lettuce root at your local grocery store or online.",
+                "R2": "Set the wilted lettuce aside while you prepare the last step. [substeps] You can purchase lettuce root at your local grocery store or online.",
+                "T": "Set the wilted lettuce aside while you prepare the last step. [substeps] You can purchase lettuce root at your local grocery store or online."
+              }
+            },
+            {
+              "key": "wikihow~63073|38297",
+              "prompt": "Home and Garden: [header] How to fill raised garden beds [title] Calculate how much soil you will need. [step] Measure the dimensions of your garden bed using a tape measure. You will need the length, width, and depth o…",
+              "gold": "Place those measurements into an online soil volume calculator. Find one of these by searching on the internet.",
+              "answers": {
+                "R0": "You can then divide the numbers between different beds by an estimate. The resulting article will provide an estimate of the length, width, and depth of your raised garden bed.",
+                "R1": "You can then divide the numbers between different beds by an estimate. The resulting article will provide an estimate of the length, width, and depth of your raised garden bed.",
+                "R2": "You can then divide the numbers between different beds by an estimate. The resulting article will provide an estimate of the length, width, and depth of your raised garden bed.",
+                "T": "You can then divide the numbers between different beds by an estimate. The resulting article will provide an estimate of the length, width, and depth of your raised garden bed."
+              }
+            },
+            {
+              "key": "wikihow~41766|25335",
+              "prompt": "Family Life: [header] How to organize bridal shower games [title] The first kiss fun game : [step] This is a fun game and can be a great icebreaker for the guests who do not know each other. You can start this game by a…",
+              "gold": "To make it fun you can have a panel of guests who will rate the best kiss story. The one who gets the highest points turns out to be the winner.",
+              "answers": {
+                "R0": "Your friend's favorite foods will be the things her parents cook. Next, ask the bride-to-be to tell the story about the first time she was kissed by her finance'.",
+                "R1": "Your friend's favorite foods will be the things her parents cook. Next, ask the bride-to-be to tell the story about the first time she was kissed by her finance'.",
+                "R2": "Your friend's favorite foods will be the things her parents cook. Next, ask the bride-to-be to tell the story about the first time she was kissed by her finance'.",
+                "T": "Your friend's favorite foods will be the things her parents cook. Next, ask the bride-to-be to tell the story about the first time she was kissed by her finance'."
+              }
+            }
+          ]
+        },
+        "R0 right -> R1 wrong, R2 right": {
+          "count": 824,
+          "examples": [
+            {
+              "key": "activitynet~v_vr0Wi359kWM|25072",
+              "prompt": "Cleaning shoes: An intro shows off the products of the video. the host",
+              "gold": "shows off each product and how they help clean a shoe.",
+              "answers": {
+                "R0": "shows off each product and how they help clean a shoe.",
+                "R1": "is talking to the host a awhile about the video.",
+                "R2": "shows off each product and how they help clean a shoe.",
+                "T": "is talking to the host a awhile about the video."
+              }
+            },
+            {
+              "key": "activitynet~v_soGmSXFO7wI|44945",
+              "prompt": "Shot put: A man walks onto a field before a crowd, holding a heavy ball into the air. he",
+              "gold": "spins, then throws the ball as far as he can.",
+              "answers": {
+                "R0": "spins, then throws the ball as far as he can.",
+                "R1": "is seen sitting in a rink while others approach him.",
+                "R2": "spins, then throws the ball as far as he can.",
+                "T": "is seen sitting in a rink while others approach him."
+              }
+            },
+            {
+              "key": "wikihow~62609|38014",
+              "prompt": "Personal Care and Style: [header] How to get shiny hair while using a flat iron [title] Shampoo and condition your fine hair. [step] Step in the shower or tub and run your hair under warm water. Apply a small amount of …",
+              "gold": "Work the shampoo into a lather and then rinse it out with warm water. Coat the ends of your hair (from mid shaft to the tips) with a small amount of lightweight volumizing conditioner.",
+              "answers": {
+                "R0": "Work the shampoo into a lather and then rinse it out with warm water. Coat the ends of your hair (from mid shaft to the tips) with a small amount of lightweight volumizing conditioner.",
+                "R1": "Make sure to wash it out, then apply it to your scalp. [substeps] Do not forget to apply conditioner.",
+                "R2": "Work the shampoo into a lather and then rinse it out with warm water. Coat the ends of your hair (from mid shaft to the tips) with a small amount of lightweight volumizing conditioner.",
+                "T": "Make sure to wash it out, then apply it to your scalp. [substeps] Do not forget to apply conditioner."
+              }
+            }
+          ]
+        }
+      }
+    },
+    "xcopa_it": {
+      "language": "it",
+      "metric": "acc",
+      "items": 500,
+      "accuracy": {
+        "R0": 0.496,
+        "R1": 0.572,
+        "R2": 0.548,
+        "T": 0.502
+      },
+      "groups": {
+        "R0 wrong -> R1 right": {
+          "count": 95,
+          "examples": [
+            {
+              "key": "225",
+              "prompt": "Ho girato pagina al calendario. (perché …)",
+              "gold": "Era l'inizio di un nuovo mese.",
+              "answers": {
+                "R0": "Ho segnato un appuntamento sul calendario.",
+                "R1": "Era l'inizio di un nuovo mese.",
+                "R2": "Era l'inizio di un nuovo mese.",
+                "T": "Era l'inizio di un nuovo mese."
+              }
+            },
+            {
+              "key": "375",
+              "prompt": "L'uccello sbatté le ali. (quindi …)",
+              "gold": "Si innalzò in cielo.",
+              "answers": {
+                "R0": "Depose le uova.",
+                "R1": "Si innalzò in cielo.",
+                "R2": "Depose le uova.",
+                "T": "Depose le uova."
+              }
+            },
+            {
+              "key": "428",
+              "prompt": "Al ragazzo doleva la schiena. (perché …)",
+              "gold": "Il suo zaino era pesante.",
+              "answers": {
+                "R0": "Il suo zaino era aperto.",
+                "R1": "Il suo zaino era pesante.",
+                "R2": "Il suo zaino era pesante.",
+                "T": "Il suo zaino era aperto."
+              }
+            }
+          ]
+        },
+        "R0 right -> R1 wrong": {
+          "count": 57,
+          "examples": [
+            {
+              "key": "463",
+              "prompt": "L'edificio adiacente al mio ufficio era in costruzione. (quindi …)",
+              "gold": "Il mio ufficio era rumoroso.",
+              "answers": {
+                "R0": "Il mio ufficio era rumoroso.",
+                "R1": "Il mio ufficio era affollato.",
+                "R2": "Il mio ufficio era affollato.",
+                "T": "Il mio ufficio era affollato."
+              }
+            },
+            {
+              "key": "105",
+              "prompt": "Le porte dell'ascensore si sono aperte. (perché …)",
+              "gold": "L'ascensore è arrivato al piano previsto.",
+              "answers": {
+                "R0": "L'ascensore è arrivato al piano previsto.",
+                "R1": "L'ascensore si è bloccato tra due piani.",
+                "R2": "L'ascensore si è bloccato tra due piani.",
+                "T": "L'ascensore si è bloccato tra due piani."
+              }
+            },
+            {
+              "key": "36",
+              "prompt": "I paesi in guerra volevano la pace. (quindi …)",
+              "gold": "Negoziarono un trattato.",
+              "answers": {
+                "R0": "Negoziarono un trattato.",
+                "R1": "Svilupparono armi nucleari.",
+                "R2": "Svilupparono armi nucleari.",
+                "T": "Svilupparono armi nucleari."
+              }
+            }
+          ]
+        },
+        "wrong for all four models": {
+          "count": 131,
+          "examples": [
+            {
+              "key": "156",
+              "prompt": "La donna ha smesso di fare jogging. (perché …)",
+              "gold": "Le è venuto un crampo al fianco.",
+              "answers": {
+                "R0": "Si è ripresa un po'.",
+                "R1": "Si è ripresa un po'.",
+                "R2": "Si è ripresa un po'.",
+                "T": "Si è ripresa un po'."
+              }
+            },
+            {
+              "key": "104",
+              "prompt": "L'uomo aveva la voce rauca. (perché …)",
+              "gold": "Aveva un raffreddore.",
+              "answers": {
+                "R0": "Ha smesso di fumare.",
+                "R1": "Ha smesso di fumare.",
+                "R2": "Ha smesso di fumare.",
+                "T": "Ha smesso di fumare."
+              }
+            },
+            {
+              "key": "388",
+              "prompt": "Il ragazzo pizzicò il gomito della ragazza. (quindi …)",
+              "gold": "Lei ritrasse il braccio di scatto.",
+              "answers": {
+                "R0": "Lei scrollò le spalle.",
+                "R1": "Lei scrollò le spalle.",
+                "R2": "Lei scrollò le spalle.",
+                "T": "Lei scrollò le spalle."
+              }
+            }
+          ]
+        },
+        "R1 right, T wrong": {
+          "count": 69,
+          "examples": [
+            {
+              "key": "215",
+              "prompt": "L'uomo perse l'equilibrio sulla scala. (quindi …)",
+              "gold": "È caduto dalla scala.",
+              "answers": {
+                "R0": "È caduto dalla scala.",
+                "R1": "È caduto dalla scala.",
+                "R2": "È caduto dalla scala.",
+                "T": "Ha salito la scala."
+              }
+            },
+            {
+              "key": "462",
+              "prompt": "Misi la mano sul petto. (quindi …)",
+              "gold": "Sentii il battito del mio cuore.",
+              "answers": {
+                "R0": "La frequenza cardiaca accelerò.",
+                "R1": "Sentii il battito del mio cuore.",
+                "R2": "Sentii il battito del mio cuore.",
+                "T": "La frequenza cardiaca accelerò."
+              }
+            },
+            {
+              "key": "396",
+              "prompt": "La ragazza aveva inviato al ragazzo un biglietto di S. Valentino. (perché …)",
+              "gold": "Lui le piaceva.",
+              "answers": {
+                "R0": "Lui le piaceva.",
+                "R1": "Lui le piaceva.",
+                "R2": "Lui le piaceva.",
+                "T": "Lei lo aveva baciato."
+              }
+            }
+          ]
+        }
+      },
+      "shortest_choice_rate": {
+        "items_with_unique_shortest": 472,
+        "gold": 0.4915254237288136,
+        "R0": 0.7817796610169492,
+        "R1": 0.684322033898305,
+        "R2": 0.6949152542372882,
+        "T": 0.6864406779661016
+      }
+    },
+    "itacola_mp": {
+      "language": "it",
+      "metric": "mcc",
+      "items": 975,
+      "accuracy": {
+        "R0": 0.15794871794871795,
+        "R1": 0.8153846153846154,
+        "R2": 0.6205128205128205,
+        "T": 0.4717948717948718
+      },
+      "confusion": {
+        "R0": {
+          "gold acceptable, says Sì": 0,
+          "gold acceptable, says No": 821,
+          "gold unacceptable, says Sì": 0,
+          "gold unacceptable, says No": 154
+        },
+        "R1": {
+          "gold acceptable, says Sì": 790,
+          "gold acceptable, says No": 31,
+          "gold unacceptable, says Sì": 149,
+          "gold unacceptable, says No": 5
+        },
+        "R2": {
+          "gold acceptable, says Sì": 558,
+          "gold acceptable, says No": 263,
+          "gold unacceptable, says Sì": 107,
+          "gold unacceptable, says No": 47
+        },
+        "T": {
+          "gold acceptable, says Sì": 382,
+          "gold acceptable, says No": 439,
+          "gold unacceptable, says Sì": 76,
+          "gold unacceptable, says No": 78
+        }
+      },
+      "groups": {
+        "unacceptable, R1 says Sì": {
+          "count": 149,
+          "examples": [
+            {
+              "key": "35",
+              "prompt": "Mattia ha promesso a Beatrice di lui studiare ogni giorno.",
+              "gold": "No",
+              "answers": {
+                "R0": "No",
+                "R1": "Sì",
+                "R2": "Sì",
+                "T": "Sì"
+              }
+            },
+            {
+              "key": "215",
+              "prompt": "Edoardo ha mancato la luce.",
+              "gold": "No",
+              "answers": {
+                "R0": "No",
+                "R1": "Sì",
+                "R2": "Sì",
+                "T": "Sì"
+              }
+            },
+            {
+              "key": "237",
+              "prompt": "La borsa è crollata per un'ora.",
+              "gold": "No",
+              "answers": {
+                "R0": "No",
+                "R1": "Sì",
+                "R2": "Sì",
+                "T": "No"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
