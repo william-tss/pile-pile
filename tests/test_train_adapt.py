@@ -135,6 +135,23 @@ class TinyRunTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "never repeated"):
             train_adapt.main(self.argv("big", "--init-weights", str(self.init), "--total-tokens", "100000"))
 
+    def test_stopped_run_checks_only_the_data_it_reads(self):
+        # English only, 50-step schedule: the full plan needs 50 x 2 x 64 = 6,400 English tokens but
+        # the source has 3,000. Stopped after 3 steps it reads 384 (the re-warm check case).
+        args = ("--init-weights", str(self.init), "--replay", "1", "--stop-ita-evals", "0",
+                "--total-tokens", str(50 * 2 * 32 * 2))
+        with self.assertRaisesRegex(ValueError, "never repeated"):
+            train_adapt.main(self.argv("rewarm_full", *args))
+        train_adapt.main(self.argv("rewarm", *args, "--stop-after-steps", "3"))
+        state = torch.load(self.root / "rewarm/latest.pt", weights_only=False)
+        self.assertEqual(state["step"], 2)  # index of the last completed step: 3 steps done
+        self.assertEqual(state["schedule"]["total_steps"], 50)
+        self.assertEqual(state["loader_states"]["eng"]["pos"], 3 * 2 * 64)
+        # Resuming without the stop needs the whole plan again, so it is refused.
+        with self.assertRaisesRegex(ValueError, "never repeated"):
+            train_adapt.main(self.argv("rewarm", "--resume", str(self.root / "rewarm/latest.pt"), "--replay", "1",
+                                       "--stop-ita-evals", "0", "--total-tokens", str(50 * 2 * 32 * 2)))
+
     def test_refuses_changed_corpus(self):
         with (self.ita / "train.bin").open("r+b") as f:
             f.write(b"\x00\x01")

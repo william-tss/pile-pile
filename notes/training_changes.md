@@ -189,3 +189,25 @@ Mac check on the real 50B (`runs/mini_mac_v3`, MPS fp32, 20 steps × 2,048 token
 (586,074,088 bytes), Italian dev loss 4.097 → 3.855 and English validation loss 2.815 → 2.906 on 8
 evaluation windows (steps 0 → 20), no automatic stop, 20 of 20 steps clipped (gradient norms 4–8
 with batches 80× smaller than on the GPU, as in the earlier mini-run).
+
+## `train_adapt.py`: the data check covers only the steps a stopped run reads (2026-12-02)
+
+**Why:** on GPU Day 2 the re-warm check (`scripts/run_adapt.sh rewarm`: R1's 1B-token schedule,
+English only, `--stop-after-steps 250`) was refused at start: the "data is never repeated" check
+asked for English tokens for the whole 6,103-step plan (999,915,521) although the run stops after
+250 steps and reads 40,960,000. The English replay corpus has 250,000,001 tokens. No training
+happened (exit 1 within a second).
+
+**Change:** `schedule_for` checks the tokens of `min(total_steps, --stop-after-steps)` steps instead
+of `total_steps`. The schedule itself (total steps, warmup, decay, learning rates) and the stored
+`schedule` record are unchanged, so the re-warm check still follows R1's exact learning-rate
+schedule. A `--resume` without the stop calls the check again for the whole plan and is refused
+when the data would run out, so the never-repeat guarantee is kept.
+
+**Checks:** new test `test_stopped_run_checks_only_the_data_it_reads` (tiny model on CPU): the
+full English-only plan is refused, the same plan stopped after 3 steps runs and reads exactly
+3 × 2 × 64 English tokens, and resuming it without the stop is refused. The test fails on the old
+code with the same error as on the GPU. With the real data sizes and the exact `rewarm` arguments,
+`schedule_for` accepts the stopped run (6,103 total steps, warmup 62, stable phase to step 4,882,
+identical to R1's logged schedule) and still refuses the full plan. Full suite: 96 tests OK
+(6 skipped); `scripts/check_starter.py` PASS.
