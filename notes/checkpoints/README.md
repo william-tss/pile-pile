@@ -1,0 +1,51 @@
+# MiniPLE track F checkpoints (Italian adaptation of the 50B)
+
+Model artifacts for the report `notes/report/REPORT.md` in the team repository
+(`william-tss/pile-pile`). Every file is unchanged from the file the reported numbers were
+measured on; its SHA256 is in `SHA256SUMS` and in the repository's
+`notes/results/result_json/<run>.json`.
+
+| File | What | Size |
+|---|---|---:|
+| `r1_final.pt` | R1: 50B adapted on 1B Italian tokens, all parameters | 1.41 GB |
+| `r2_final.pt` | R2: as R1 with 10% English replay (900M Italian + 100M English tokens) | 1.41 GB |
+| `t_final.pt` | T: as R1, but only the token tables trained (58,720,256 parameters) | 1.06 GB |
+| `b_bias.pt` | B: one output-logit bias (32,768 values) added to the unchanged 50B | 133 KB |
+
+All three `final.pt` start from the course 50B checkpoint (`baselines/50b/final_l3_mix.pt`,
+SHA256 `957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898`), which is not
+included: download it with the course script (`docs/DISTRIBUTION.md`). B needs it too.
+
+## Verify
+
+Put the files in one folder and run:
+
+```bash
+shasum -a 256 -c SHA256SUMS
+```
+
+## Use (from the repository root, after `docs/SETUP.md`)
+
+Copy each checkpoint to `runs/<run>/final.pt` (`r1`, `r2`, `t`) and `b_bias.pt` to `runs/b/bias.pt`.
+The `final.pt` files are full course-format checkpoints (model weights, model config, optimizer
+state, schedule); load them only because they come from this team.
+
+- Quick look (exploration, not an evaluation):
+
+```bash
+.venv/bin/python scripts/play_mac.py generate --checkpoint runs/r1/final.pt --prompt "La capitale d'Italia è"
+```
+
+- Full evaluation (English validation CE, Italian dev/test loss, benchmarks, frozen prompts):
+
+```bash
+WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh runs/r1/final.pt runs/eval/r1 r1
+```
+
+- B (Italian test loss; `--split eng-val --val-file baselines/validation/val_l2.bin` for English):
+
+```bash
+.venv/bin/python scripts/frequency_control.py score --bias runs/b/bias.pt --checkpoint baselines/50b/final_l3_mix.pt --ita-dir data/ita_v2 --split test --device cpu --dtype fp32 --out runs/eval/b/loss_ita_test.json
+```
+
+The Italian data (`data/ita_v2`) is rebuilt with the commands in `notes/data_preparation.md`.

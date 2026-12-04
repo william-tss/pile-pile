@@ -149,7 +149,7 @@ slices (`pilot_f`, `noise`) give a rough, single-pair reference for training noi
   Day 2: Belgium, driver 610.57.04), torch 2.8.0+cu128 (`notes/day1/environment_gpu.txt`, `notes/day2/environment_gpu.txt`).
   Evaluation and B on an Apple M5 Mac.
 - **Hashes:** 50B `957249a4…`; R1 `efe65138…`, R2 `1d64f066…`, T `79006da9…` (full hashes in the
-  `result.json` files); B's bias `384f665c…`. Checkpoints are not in git (team storage).
+  `result.json` files); B's bias `384f665c…`. Checkpoints are not in git (`notes/checkpoints/`).
 - **Correctness checks:** loading the 50B reproduces the course English CE 2.796270
   (`init-weights-check`, `adapt-50b-step0`); Mac smoke runs of the trainer and a GPU smoke run; unit
   tests for tables-only freezing, replay mixing, resume equivalence and all analyses; frozen data
@@ -391,7 +391,9 @@ often repeats itself or drifts off topic.
   `notes/grading_rubric.md`, `notes/blind_grading/` (both graders' sheets, `agreed.csv`, `key.json`,
   `scores.json`, `examples.md`).
 - **Benchmark audit:** `notes/arc_ita_audit/` (rules, filled sheet, `summary.json`).
-- **Checkpoints:** team storage, hashes above and in `result.json`.
+- **Checkpoints:** R1, R2, T `final.pt` and B's `bias.pt`, unchanged, in the shared folder
+  LINK_TBD; file list, `SHA256SUMS` and loading commands in `notes/checkpoints/` (hashes also in
+  `result.json`). The base 50B comes from the course release.
 - **Sources:** FineWeb2 (`HuggingFaceFW/fineweb-2` @ `af9c1333…`, ODC-By 1.0); ItaEval
   (Attanasio et al., CLiC-it 2024; task files from RiTA-nlp/ita-eval @ `1844a8f`); XCOPA
   (`cambridgeltl/xcopa` @ `042f7895…`); ItaCoLA (`gsarti/itacola`, parquet conversion
