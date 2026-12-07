@@ -55,5 +55,5 @@ The Italian data (`data/ita_v2`) is rebuilt with the commands in `notes/data_pre
 ## Full evaluation outputs
 
 The same shared folder holds `runs_eval.zip` (the team's `runs/eval/`, read by the analysis
-scripts): see `EVAL_OUTPUTS.md` in this folder; archive SHA256 in `runs_eval_zip.sha256`, per-file
+scripts): next to it `runs_eval_SHA256SUMS` and `runs_eval_README.md` (a copy of `EVAL_OUTPUTS.md` in this folder); archive SHA256 in `runs_eval_zip.sha256`, per-file
 SHA256 in `runs_eval_files.sha256`.
