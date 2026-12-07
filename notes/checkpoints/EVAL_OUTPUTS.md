@@ -1,17 +1,17 @@
 # MiniPLE track F: full evaluation outputs (`runs/eval/`)
 
-`runs_eval.zip` (this file: `runs_eval_README.md`, next to the zip in the shared folder) holds the team's `runs/eval/` folder as it is on the Mac that ran every final
-evaluation (155 files, 74 MB unpacked). The analysis scripts in the repository read these files;
-the repository itself keeps only summaries (`notes/results/`). SHA256 of the archive in
-`runs_eval_SHA256SUMS` (copy in the repository: `notes/checkpoints/runs_eval_zip.sha256`); SHA256 of every file inside in the repository's
-`notes/checkpoints/runs_eval_files.sha256`.
+`runs_eval.zip`, in the shared folder next to the checkpoints, holds the team's `runs/eval/`
+folder as it is on the Mac that ran every final evaluation (155 files, 74 MB unpacked). The
+analysis scripts in the repository read these files; the repository itself keeps only summaries
+(`notes/results/`). SHA256 of the archive in `SHA256SUMS` (the same file is in the shared folder);
+SHA256 of every file inside in `runs_eval_files.sha256`.
 
 ## Use
 
 From the repository root:
 
 ```bash
-shasum -a 256 -c runs_eval_SHA256SUMS  # in the folder with the zip
+shasum -a 256 -c SHA256SUMS             # in the downloaded shared folder
 unzip runs_eval.zip                    # creates runs/eval/
 shasum -a 256 -c notes/checkpoints/runs_eval_files.sha256
 ```
