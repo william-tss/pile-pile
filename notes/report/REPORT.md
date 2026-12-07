@@ -392,7 +392,7 @@ often repeats itself or drifts off topic.
   `scores.json`, `examples.md`).
 - **Benchmark audit:** `notes/arc_ita_audit/` (rules, filled sheet, `summary.json`).
 - **Checkpoints:** R1, R2, T `final.pt` and B's `bias.pt`, unchanged, in the shared folder
-  LINK_TBD; file list, `SHA256SUMS` and loading commands in `notes/checkpoints/` (hashes also in
+  <https://drive.google.com/drive/folders/16Y9PJGbCKhaq1TsdRtHdKDo3ojKO_p0C>; file list, `SHA256SUMS` and loading commands in `notes/checkpoints/` (hashes also in
   `result.json`). The base 50B comes from the course release.
 - **Sources:** FineWeb2 (`HuggingFaceFW/fineweb-2` @ `af9c1333…`, ODC-By 1.0); ItaEval
   (Attanasio et al., CLiC-it 2024; task files from RiTA-nlp/ita-eval @ `1844a8f`); XCOPA

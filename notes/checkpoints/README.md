@@ -1,5 +1,7 @@
 # MiniPLE track F checkpoints (Italian adaptation of the 50B)
 
+Shared folder: <https://drive.google.com/drive/folders/16Y9PJGbCKhaq1TsdRtHdKDo3ojKO_p0C>
+
 Model artifacts for the report `notes/report/REPORT.md` in the team repository
 (`william-tss/pile-pile`). Every file is unchanged from the file the reported numbers were
 measured on; its SHA256 is in `SHA256SUMS` and in the repository's
