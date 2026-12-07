@@ -51,3 +51,9 @@ WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh runs/r1/final.pt runs/eval/r
 ```
 
 The Italian data (`data/ita_v2`) is rebuilt with the commands in `notes/data_preparation.md`.
+
+## Full evaluation outputs
+
+The same shared folder holds `runs_eval.zip` (the team's `runs/eval/`, read by the analysis
+scripts): see `EVAL_OUTPUTS.md` in this folder; archive SHA256 in `runs_eval_zip.sha256`, per-file
+SHA256 in `runs_eval_files.sha256`.

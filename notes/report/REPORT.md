@@ -394,6 +394,9 @@ often repeats itself or drifts off topic.
 - **Checkpoints:** R1, R2, T `final.pt` and B's `bias.pt`, unchanged, in the shared folder
   <https://drive.google.com/drive/folders/16Y9PJGbCKhaq1TsdRtHdKDo3ojKO_p0C>; file list, `SHA256SUMS` and loading commands in `notes/checkpoints/` (hashes also in
   `result.json`). The base 50B comes from the course release.
+- **Full evaluation outputs:** `runs_eval.zip` in the same shared folder (the `runs/eval/` folder
+  the analysis scripts read: benchmark JSON, per-item answers, per-window losses, generations,
+  logs); contents and hashes in `notes/checkpoints/EVAL_OUTPUTS.md`.
 - **Sources:** FineWeb2 (`HuggingFaceFW/fineweb-2` @ `af9c1333…`, ODC-By 1.0); ItaEval
   (Attanasio et al., CLiC-it 2024; task files from RiTA-nlp/ita-eval @ `1844a8f`); XCOPA
   (`cambridgeltl/xcopa` @ `042f7895…`); ItaCoLA (`gsarti/itacola`, parquet conversion
