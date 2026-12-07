@@ -1,10 +1,7 @@
 # Adapting the MiniPLE 50B model to Italian: replay, unlocking, and where the gain lives
 
-**DRAFT (2026-12-03).** Filled from `templates/REPORT.md`. Every number comes from a file named
-next to it, written by a command recorded in `notes/LEDGER.md`. Sections marked **TODO** wait for
-team work (blind grading of the frozen prompts, the ARC-Easy-ita audit). Some sources are in pull
-requests not yet merged: #25 (XCOPA/ItaCoLA paired tests), #26 (weight-change rows), #27
-(`result.json`), #28 (representative errors), #29 (question 3).
+Written from `templates/REPORT.md` (2026-12-03). Every number comes from a file named next to it,
+written by a command recorded in `notes/LEDGER.md`.
 
 Team: Matteo Panchetti, William Tossici, Caterina Vespa.
 
@@ -133,15 +130,26 @@ slices (`pilot_f`, `noise`) give a rough, single-pair reference for training noi
   `score` (chain in `runs/b/run_b.sh`).
 - **Evaluation:** `WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh runs/<run>/final.pt runs/eval/<run> <run>`;
   XCOPA/ItaCoLA per item: `scripts/evaluate_items_ita.py`.
+- **Generation (frozen prompts):** `.venv/bin/python scripts/fixed_prompts.py --checkpoint
+  runs/<run>/final.pt --label <run> --out runs/eval/<run>/fixed_prompts` (also run by
+  `evaluate_all.sh`; settings fixed in `notes/fixed_prompts.json`: 40 new tokens, CPU fp32, greedy
+  plus temperature 0.7 / top-p 0.9 with seeds 1–3). Blind grading:
+  `scripts/blind_prompts.py make`, `merge`, `score` (`notes/blind_grading/README.md`).
+- **Loading a checkpoint:** each `final.pt` is a full course-format checkpoint (model and config);
+  verify its SHA256 against `result.json`, then e.g. `.venv/bin/python scripts/play_mac.py generate
+  --checkpoint runs/r1/final.pt --prompt "La capitale d'Italia è"` (exploration only, not an
+  evaluation). B is the 50B plus the fitted bias vector (`bias.pt`, written by `scripts/frequency_control.py fit`), applied by
+  `scripts/frequency_control.py score`.
 - **Analyses:** `scripts/analyze_replay.py` (Q1), `scripts/analyze_unlocking.py` (Q2),
   `scripts/analyze_question3.py` (Q3), `scripts/analyze_ita_paired.py`,
   `scripts/analyze_token_loss.py`, `scripts/analyze_weight_change.py`, `scripts/plot_curves.py`,
-  `scripts/representative_errors.py`; exact commands in the ledger.
+  `scripts/representative_errors.py`, `scripts/arc_ita_audit.py`, `scripts/blind_examples.py`;
+  exact commands in the ledger.
 - **Hardware:** Vast.ai 1× RTX 3090 24 GB (Day 1: Austria, host power cap 200 W, driver 595.91.07;
-  Day 2: Belgium, driver 610.57.04), torch 2.8.0+cu128 (`notes/day1|day2/environment_gpu.txt`).
+  Day 2: Belgium, driver 610.57.04), torch 2.8.0+cu128 (`notes/day1/environment_gpu.txt`, `notes/day2/environment_gpu.txt`).
   Evaluation and B on an Apple M5 Mac.
 - **Hashes:** 50B `957249a4…`; R1 `efe65138…`, R2 `1d64f066…`, T `79006da9…` (full hashes in the
-  `result.json` files); B's bias `384f665c…`. Checkpoints are not in git (team storage).
+  `result.json` files); B's bias `384f665c…`. Checkpoints are not in git (`notes/checkpoints/`).
 - **Correctness checks:** loading the 50B reproduces the course English CE 2.796270
   (`init-weights-check`, `adapt-50b-step0`); Mac smoke runs of the trainer and a GPU smoke run; unit
   tests for tables-only freezing, replay mixing, resume equivalence and all analyses; frozen data
@@ -154,13 +162,15 @@ slices (`pilot_f`, `noise`) give a rough, single-pair reference for training noi
 | Model | Params total / trainable | Tokens | English CE (target 3.0082) | Target | GPU-hours | Italian test loss | Italian test bits/byte |
 |---|---|---:|---:|---|---:|---:|---:|
 | R0 (control) | 146.5M / 0 | 0 | 2.7963 | inherited, not a crossing | 0 | 4.2158 | 2.208 |
-| R1 | 146.5M / 146.5M | 999.9M | 4.4337 | not reached | 5.89 | 1.9164 | 1.004 |
-| R2 | 146.5M / 146.5M | 999.9M | 3.2886 | not reached | 3.78 | 1.9310 | 1.011 |
-| T | 146.5M / 58.7M | 999.9M | 4.3997 | not reached | 2.92 | 2.5606 | 1.341 |
+| R1 | 146.5M / 146.5M | 999.9M | 4.4337 | not reached (retention only) | 5.89 | 1.9164 | 1.004 |
+| R2 | 146.5M / 146.5M | 999.9M | 3.2886 | not reached (retention only) | 3.78 | 1.9310 | 1.011 |
+| T | 146.5M / 58.7M | 999.9M | 4.3997 | not reached (retention only) | 2.92 | 2.5606 | 1.341 |
 | B | 146.5M / 32,768 | 20.0M (fit) | 2.9124 | inherited, not a crossing | 0 (Mac) | 4.0854 | 2.140 |
 
-Sources: `notes/results/{r0,r1,r2,t}_summary.json`, B: ledger row `controlb`. Peak VRAM and time to
-target: not recorded / not applicable. Per-run GPU-hours are wall time of the training process;
+Sources: `notes/results/{r0,r1,r2,t}_summary.json`, B: ledger row `controlb`. "Not reached" is
+the template's status for an English CE above the target; for adapted models it only describes
+English retention, since the target is not a success criterion here (see "Primary target"). Peak
+VRAM and time to target: not recorded / not applicable. Per-run GPU-hours are wall time of the training process;
 R1 ran on a slower host (about 48,000 tok/s against 74,500 for R2 on Day 2), so speeds are not
 compared across days.
 
@@ -226,8 +236,19 @@ unlocking story (items R0 already answers in Italian, kept more often when also 
 is as large (R1 +27.47 / +30.10); (2) the tables-only run T shows Δ +12.76 on HellaSwag with no net
 Italian HellaSwag gain (0.293 → 0.293); (3) the 150M-token pilots already show Δ about 18. The
 simplest reading is that "known in English" marks items that are easier for the model in general,
-beyond what the Italian-margin strata capture. Pending: the ARC-Easy-ita translation audit
-(**TODO**, team).
+beyond what the Italian-margin strata capture.
+
+ARC-Easy-ita translation audit (ledger row `arc-ita-audit`, `notes/arc_ita_audit/summary.json`,
+PR #31): one team member tagged 50 random items (seed 1234) by hand, without seeing model answers.
+5 of 50 are not answerable in Italian because of the translation (0.10, exact 95% interval
+[0.033, 0.218]); none is ambiguous in the English original as well. The causes are a reversed
+cause and effect, a garbled key term, lost completion blanks (twice, once stating the wrong answer)
+and a distractor that becomes defensible. So roughly one Italian ARC-Easy item in ten may have no
+single right answer for any model: this caps Italian ARC-Easy accuracy and lowers recovery for K and
+U items alike, so it adds noise to the supporting benchmark but does not by itself favour the
+unlocking reading. In 19 of 50 items (0.38, a lower bound) the gold answer's key words are cognates
+of the English ones, so part of the Italian items can be matched through English spelling. Rough
+estimate: one tagger, 50 items.
 
 ### Question 3 (where Italian is learned): mostly lexical, rate not tuned
 
@@ -249,9 +270,54 @@ F(R1) 1.6374 (difference below N), F_OOD(T) 0.3471 against 0.3892; only replay d
 
 ### Frozen prompts (qualitative)
 
-**TODO** after blind grading (two graders, `notes/blind_grading/`): agreement, per-model rates of
-Italian output, grammar, coherence and loops, and representative generations. The key is closed
-until both sheets are merged.
+Two team members graded the 320 outputs (`notes/grading_rubric.md`) blind: shuffled within each
+prompt, random item codes, no model names. They settled the 115 items they disagreed on together
+before the key was opened (ledger rows `blind-grading-merge`, `blind-grading-score`;
+`notes/blind_grading/scores.json`, PR #32). Agreement before discussion: language 0.981, grammar
+0.866, coherence 0.750, loop 0.950; every coherence disagreement was one step apart. Counts are
+Italian (48 outputs) / English (32 outputs):
+
+| Model | Target language | Grammar OK | Loop | Mean coherence (1–3) |
+|---|---|---|---|---|
+| R0 | 23 / 32 | 2 / 32 | 12 / 4 | 1.21 / 2.41 |
+| R1 | 48 / 28 | 42 / 15 | 3 / 13 | 2.48 / 1.53 |
+| R2 | 48 / 32 | 45 / 30 | 0 / 10 | 2.63 / 1.75 |
+| T | 48 / 7 | 19 / 3 | 3 / 8 | 1.60 / 1.44 |
+
+The generations agree with the losses. R0 answers Italian prompts in Italian only about half the
+time and almost never grammatically. R1 and R2 write grammatical, mostly coherent Italian. English
+degrades for all adapted models: R1 keeps the language but loses grammar and coherence, and R2
+keeps grammar (30 of 32) but is still less coherent than R0 (1.75 against 2.41). T writes Italian
+whose grammar is often wrong (19 of 48), and 25 of its 32 English continuations are not entirely
+in English, which fits tables that move the vocabulary more than the grammar.
+This is a small qualitative check (12 Italian and 8 English prompts, one generation setting), so
+only the large differences above should be read; per-item grades, notes and texts are in
+`notes/blind_grading/agreed.csv`.
+
+Examples, drawn at random after unblinding (2 Italian and 1 English prompt, seed 1234; greedy
+output, cut at about 90 characters; agreed grades language / grammar / coherence / loop; full texts
+in `notes/blind_grading/examples.md`, ledger row `blind-grading-examples`, PR #32). Greedy decoding
+repeats more than sampling, so these show failure modes more than average quality.
+
+| Prompt | Model | Continuation | Grades |
+|---|---|---|---|
+| *Le principali cause del riscaldamento globale sono* | R0 | dei sistemi di l'internationale, e la sistema de la sistema de la sistema de la sistema … | no / no / 1 / yes |
+| | R1 | : - La combustione di combustibili fossili - La combustione di combustibili fossili - … | yes / yes / 1 / yes |
+| | R2 | il cambiamento climatico, l’inquinamento atmosferico e l’inquinamento atmosferico. … | yes / yes / 2 / no |
+| | T | quelle di una sistemazione di sistemi di sistemi di sistemi di sistemi di sistemi … | yes / yes / 1 / yes |
+| *Mi piace la pizza* | R0 | , la piace la pizza, la piace la pizza, la piace la pizza, la piace la pizza, … | yes / no / 1 / yes |
+| | R1 | , ma non la pizza. La pizza è una cosa che non si può fare. La pizza è una cosa che … | yes / yes / 2 / no |
+| | R2 | , la pizza è una cosa che mi piace molto, ma non mi piace la pizza. La pizza è una … | yes / yes / 2 / no |
+| | T | ? Ecco la ricetta per il pomodoro. Il pomodoro è una pianta di pomodoro, pomodoro e … | yes / yes / 2 / no |
+| *The capital of France is* | R0 | Paris. The capital of the United States is Washington. The capital of the United Kingdom … | yes / yes / 2 / no |
+| | R1 | a place where the people are able to find themselves and to share their experiences. … | yes / yes / 2 / no |
+| | R2 | the capital of the French Revolution. The capital of France is the capital of the … | yes / yes / 1 / yes |
+| | T | aperta a tutti i giorni Il 20 gennaio 2019, il 20 settembre, il 20 settembre, il | no / no / 1 / no |
+
+Only R0 still knows that the capital of France is Paris; all three adapted models lose this fact
+in the greedy output, and T continues the English prompt in Italian. On Italian prompts R0 mixes
+languages and breaks agreement ("la sistema"), while the adapted models write correct Italian that
+often repeats itself or drifts off topic.
 
 ## Interpretation
 
@@ -288,8 +354,14 @@ until both sheets are merged.
 - **GPU:** 22.70 GPU-hours of billed instance time out of a 30 h cap (session 0: 1.30; Day 1: 10.35;
   Day 2: 11.05), including setup, pilots, one refused start, idle and copy time. Training runs:
   pilots 0.94 + 0.88 + 0.87 + 0.87 (Day 1) and 0.65 + 0.58 (Day 2 repeats), R1 5.89, R2 3.78, T 2.92,
-  re-warm 0.16, T pilots 0.44 + 0.44. The Day 2 credit used (4.65 $) exceeds 11.05 h × 0.242 $/h;
-  **TODO** reconcile with the Vast.ai billing page.
+  re-warm 0.16, T pilots 0.44 + 0.44.
+- **Money (ledger row `cost-reconcile`):** 7.64 $ of the 10 $ cap (10 $ deposited in two 5 $ top-ups;
+  2.36 $ left on 2026-12-03). The per-session credit drops recorded at the time add up to 7.63 $
+  (session 0 0.30, Day 1 2.68, Day 2 4.65), plus 0.01 $ charged after Day 2. At the listed GPU prices
+  the instance time costs 5.46 $ (1.30 h × 0.217 + 21.40 h × 0.242); the other 2.18 $ (session 0
+  0.02, Day 1 0.18, Day 2 1.98) is charges outside the listed hourly price (storage, bandwidth or
+  other), not broken down because the Vast.ai billing page was not itemised here. The GPU-hours
+  above come from the recorded rent and destroy times, not from the bill.
 - **Mac:** data preparation (Italian 14.7 min, replay 3.5 min), B's fit (76 min on MPS) and every
   final evaluation (about 2 h per model on CPU).
 - **Inherited:** 49,999,872,000 tokens of 50B pretraining; adapted models are not comparable with
@@ -315,7 +387,13 @@ until both sheets are merged.
   tests, representative errors), `notes/results/curves/`, `notes/results/result_json/`.
 - **Training logs:** `notes/day1/<run>/` and `notes/day2/<run>/` (`metrics.jsonl`, `train.log`,
   `launch.json`).
-- **Checkpoints:** team storage, hashes above and in `result.json`.
+- **Qualitative evaluation:** `notes/fixed_prompts.json` (frozen prompts and settings),
+  `notes/grading_rubric.md`, `notes/blind_grading/` (both graders' sheets, `agreed.csv`, `key.json`,
+  `scores.json`, `examples.md`).
+- **Benchmark audit:** `notes/arc_ita_audit/` (rules, filled sheet, `summary.json`).
+- **Checkpoints:** R1, R2, T `final.pt` and B's `bias.pt`, unchanged, in the shared folder
+  <https://drive.google.com/drive/folders/16Y9PJGbCKhaq1TsdRtHdKDo3ojKO_p0C>; file list, `SHA256SUMS` and loading commands in `notes/checkpoints/` (hashes also in
+  `result.json`). The base 50B comes from the course release.
 - **Sources:** FineWeb2 (`HuggingFaceFW/fineweb-2` @ `af9c1333…`, ODC-By 1.0); ItaEval
   (Attanasio et al., CLiC-it 2024; task files from RiTA-nlp/ita-eval @ `1844a8f`); XCOPA
   (`cambridgeltl/xcopa` @ `042f7895…`); ItaCoLA (`gsarti/itacola`, parquet conversion
