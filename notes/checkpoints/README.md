@@ -1,6 +1,6 @@
 # MiniPLE track F: checkpoints and evaluation outputs (Italian adaptation of the 50B)
 
-Shared folder: <https://drive.google.com/drive/folders/16Y9PJGbCKhaq1TsdRtHdKDo3ojKO_p0C>
+Shared folder: <https://drive.google.com/drive/folders/1ARjYg0n91YuLYgnYftPC6ngX3ipivFVV>
 
 Artifacts for the report `notes/report/REPORT.md` in the team repository
 (`william-tss/pile-pile`). The shared folder holds exactly the files below plus this `README.md`
