@@ -1,6 +1,6 @@
 # Adapting the MiniPLE 50B model to Italian: replay, unlocking, and where the gain lives
 
-Written from `templates/REPORT.md` (2026-12-03). Every number comes from a file named next to it,
+Written from `templates/REPORT.md` (2026-12-03; post hoc run `t_replay` added on 2026-12-10). Every number comes from a file named next to it,
 written by a command recorded in `notes/LEDGER.md`.
 
 Team: Matteo Panchetti, William Tossici, Caterina Vespa.
@@ -38,6 +38,9 @@ frozen before the first pilot (`notes/proposal.md`, version 3) with three pre-re
   72.0% of R1's Italian gain, far more than a frequency-only bias (B, 7.9% of T's gain); the
   verdict is close to the 0.7 threshold and T's learning rate was not tuned. T forgets English as
   much as R1.
+- **Post hoc, not pre-registered:** adding 10% English replay to tables-only training (`t_replay`)
+  removes 82% of T's forgetting and keeps 98.5% of T's Italian gain. The run was chosen after seeing
+  the results above and changes none of the three verdicts.
 
 **Primary target:** the course CE target (3.0082 on the frozen English validation) is a
 scratch-training target; it does not apply as a success criterion here. The 50B starts below it
@@ -118,14 +121,14 @@ slices (`pilot_f`, `noise`) give a rough, single-pair reference for training noi
 
 ## Reproduction
 
-- **Code:** training at `bf47a73` (all main runs; `launch.json` of each run). Analyses at the commits
+- **Code:** training at `bf47a73` (all main runs; `launch.json` of each run), `t_replay` at `ca416c3`. Analyses at the commits
   in each ledger row.
 - **Setup:** `docs/SETUP.md`, then `python3 scripts/check_starter.py`,
   `.venv/bin/python -m unittest discover -s tests`, `python3 scripts/verify_artifacts.py
   --checkpoints 50b`. On the GPU: `bash scripts/gpu_setup.sh` (installs, rebuilds the frozen corpora
   and checks them with `scripts/verify_data.py`).
 - **Data:** commands in `notes/data_preparation.md`; verify with `python3 scripts/verify_data.py`.
-- **Training:** `LR_SCALE=1.0 bash scripts/run_adapt.sh {r1,r2,t}` (pilots: `pilot_q`, `pilot_h`,
+- **Training:** `LR_SCALE=1.0 bash scripts/run_adapt.sh {r1,r2,t,t_replay}` (pilots: `pilot_q`, `pilot_h`,
   `pilot_f`, `noise`, `rewarm`, `tpilot_1x`, `tpilot_2x`). B: `scripts/frequency_control.py fit`, then
   `score` (chain in `runs/b/run_b.sh`).
 - **Evaluation:** `WITH_TEST=1 DEVICE=cpu bash scripts/evaluate_all.sh runs/<run>/final.pt runs/eval/<run> <run>`;
@@ -146,10 +149,12 @@ slices (`pilot_f`, `noise`) give a rough, single-pair reference for training noi
   `scripts/representative_errors.py`, `scripts/arc_ita_audit.py`, `scripts/blind_examples.py`;
   exact commands in the ledger.
 - **Hardware:** Vast.ai 1× RTX 3090 24 GB (Day 1: Austria, host power cap 200 W, driver 595.91.07;
-  Day 2: Belgium, driver 610.57.04), torch 2.8.0+cu128 (`notes/day1/environment_gpu.txt`, `notes/day2/environment_gpu.txt`).
+  Day 2: Belgium, driver 610.57.04; Day 3, `t_replay` only: Alberta, power cap 300 W, driver
+  595.112.07), torch 2.8.0+cu128 (`notes/day{1,2,3}/environment_gpu.txt`).
   Evaluation and B on an Apple M5 Mac.
 - **Hashes:** 50B `957249a4…`; R1 `efe65138…`, R2 `1d64f066…`, T `79006da9…` (full hashes in the
-  `result.json` files); B's bias `384f665c…`. Checkpoints are not in git (`notes/checkpoints/`).
+  `result.json` files); B's bias `384f665c…`; `t_replay` `91bc2380…` (full hash in
+  `notes/results/t_replay_summary.json`; it has no `result.json`). Checkpoints are not in git (`notes/checkpoints/`).
 - **Correctness checks:** loading the 50B reproduces the course English CE 2.796270
   (`init-weights-check`, `adapt-50b-step0`); Mac smoke runs of the trainer and a GPU smoke run; unit
   tests for tables-only freezing, replay mixing, resume equivalence and all analyses; frozen data
@@ -268,6 +273,42 @@ same token types in the same proportions (for example 31.8% / 31.7% of the gain 
 frequent tokens), T less everywhere. **The tables do not protect English:** F(T) 1.6035 against
 F(R1) 1.6374 (difference below N), F_OOD(T) 0.3471 against 0.3892; only replay does.
 
+### Post hoc run: replay with the token tables only (`t_replay`)
+
+**Not in the frozen proposal.** T forgets English as much as R1, and replay protects R2; after seeing
+this we asked whether replay also protects English when only the tables can change. `t_replay` is T
+with R2's data mixture (899,932,160 Italian + 99,983,360 English tokens) and everything else as in T.
+The question and the reading rule (question 1's conditions, with T in R1's place) were committed
+before the run (`notes/t_replay_plan.md`). The run completes the comparison of replay and trainable
+parameters:
+
+| Trainable | Data | Run | Italian test loss | Italian gain G | English CE | Forgetting F |
+|---|---|---|---:|---:|---:|---:|
+| All parameters | 100% Italian | R1 | 1.9164 | 2.2994 | 4.4337 | 1.6374 |
+| All parameters | 10% replay | R2 | 1.9310 | 2.2848 | 3.2886 | 0.4923 |
+| Tables only | 100% Italian | T | 2.5606 | 1.6552 | 4.3997 | 1.6035 |
+| Tables only | 10% replay | `t_replay` | 2.5860 | 1.6297 | 3.0826 | 0.2864 |
+
+| Condition | Rule | `t_replay` against T | R2 against R1 (question 1) |
+|---|---|---:|---:|
+| Forgetting ratio | ≤ 0.5 | 0.1786 [0.1707, 0.1880] | 0.3007 [0.2923, 0.3101] |
+| Italian gain ratio | ≥ 0.9 | 0.9846 [0.9841, 0.9852] | 0.9936 [0.9932, 0.9941] |
+| Forgetting saved | > \|D_E\| = 0.0331 | 1.3171 | 1.1451 |
+| F_OOD saved, HellaSwag gold endings (nats/byte) | > 2 · SE | 0.2821 (SE 0.0010) | 0.2754 (SE 0.0011) |
+
+All conditions hold: **replay protects English in the tables too**. `t_replay` has the lowest English
+CE of the four 1B-token runs (still above the 3.0082 target, so no crossing), but only 71% of R2's
+Italian gain: a different trade-off, not a better model overall. English benchmarks stay closer to R0
+than T's (HellaSwag 0.3701, ARC-Easy 0.5295, PIQA 0.6387, ARC-Challenge 0.2773); Italian ones are like
+T's (HellaSwag-ita 0.2939, ARC-Easy-ita 0.3009, XCOPA-it 0.510, ItaCoLA MCC 0.010), with no significant
+difference from T on HellaSwag-ita and ARC-Easy-ita.
+
+Limits: one seed; T's learning rate, not tuned for the tables; D_E comes from pilots that trained all
+parameters; the run is not in the blind grading, which was already closed. Sources:
+`notes/day3/README.md`, `notes/results/t_replay_summary.json`, `notes/results/analysis/t_replay_vs_t.json`
+(question 1's script, so its key `r1` means T and `r2` means `t_replay`); ledger rows `t_replay`,
+`eval-t-replay-final`, `analysis-t-replay`.
+
 ### Frozen prompts (qualitative)
 
 Two team members graded the 320 outputs (`notes/grading_rubric.md`) blind: shuffled within each
@@ -327,7 +368,9 @@ often repeats itself or drifts off topic.
   languages and its Italian updates move English predictions too. Most of the Italian loss gain is
   reachable through the token tables, which is plausible given the tokenizer: Italian text is cut
   into English-shaped pieces (2.37 tokens per word, accented letters split), and much of the gain is
-  in frequent tokens and word pieces.
+  in frequent tokens and word pieces. The post hoc run `t_replay` agrees: the same tables keep most of
+  the English once 10% of the training data is English, which suggests that T's forgetting comes
+  mostly from training them on Italian alone.
 - **Alternative explanations.** (1) The learning-rate re-warm alone explains about 19% of R1's early
   English loss increase (`rewarm`), so not all forgetting is caused by Italian. (2) R2 sees 10% fewer
   Italian tokens; the curves show this costs little. (3) T's rate was R1's; the T pilots show a
@@ -351,12 +394,15 @@ often repeats itself or drifts off topic.
 
 ## Cost and limitations
 
-- **GPU:** 22.70 GPU-hours of billed instance time out of a 30 h cap (session 0: 1.30; Day 1: 10.35;
-  Day 2: 11.05), including setup, pilots, one refused start, idle and copy time. Training runs:
+- **GPU:** about 26.5 GPU-hours of billed instance time out of a 30 h cap: 22.70 for the
+  pre-registered work (session 0: 1.30; Day 1: 10.35; Day 2: 11.05; this is the project total in the
+  `result.json` files) and about 3.8 for the post hoc run (Day 3), including setup, pilots, one refused
+  start, idle and copy time. Training runs:
   pilots 0.94 + 0.88 + 0.87 + 0.87 (Day 1) and 0.65 + 0.58 (Day 2 repeats), R1 5.89, R2 3.78, T 2.92,
-  re-warm 0.16, T pilots 0.44 + 0.44.
-- **Money (ledger row `cost-reconcile`):** 7.64 $ of the 10 $ cap (10 $ deposited in two 5 $ top-ups;
-  2.36 $ left on 2026-12-03). The per-session credit drops recorded at the time add up to 7.63 $
+  re-warm 0.16, T pilots 0.44 + 0.44, `t_replay` 3.04.
+- **Money:** 8.89 $ of the 10 $ cap: 7.64 $ up to Day 2 and 1.25 $ for Day 3 (credit 2.36 → 1.11 $,
+  ledger row `t_replay`). Up to Day 2 (ledger row `cost-reconcile`; 10 $ deposited in two 5 $ top-ups;
+  2.36 $ left on 2026-12-03), the per-session credit drops recorded at the time add up to 7.63 $
   (session 0 0.30, Day 1 2.68, Day 2 4.65), plus 0.01 $ charged after Day 2. At the listed GPU prices
   the instance time costs 5.46 $ (1.30 h × 0.217 + 21.40 h × 0.242); the other 2.18 $ (session 0
   0.02, Day 1 0.18, Day 2 1.98) is charges outside the listed hourly price (storage, bandwidth or
@@ -379,13 +425,14 @@ often repeats itself or drifts off topic.
 ## Artifact index and references
 
 - **Plan and log:** `notes/proposal.md` (v3, frozen), `notes/LEDGER.md`, `notes/evaluation_plan.md`,
-  `notes/training_changes.md`, `notes/day1/`, `notes/day2/`, `notes/session0/`.
+  `notes/training_changes.md`, `notes/t_replay_plan.md` (post hoc run), `notes/day1/`, `notes/day2/`,
+  `notes/day3/`, `notes/session0/`.
 - **Data:** `notes/data_preparation.md`, `notes/frozen_data.json`, `notes/tokenizer_stats.md`,
   `notes/benchmark_ita.md`.
-- **Results:** `notes/results/{r0,r1,r2,t,pilot_f,noise}_summary.json`, `controlb_fit.json`,
+- **Results:** `notes/results/{r0,r1,r2,t,t_replay,pilot_f,noise}_summary.json`, `controlb_fit.json`,
   `notes/results/analysis/` (question 1–3, unlocking, token loss, weight change, paired Italian
   tests, representative errors), `notes/results/curves/`, `notes/results/result_json/`.
-- **Training logs:** `notes/day1/<run>/` and `notes/day2/<run>/` (`metrics.jsonl`, `train.log`,
+- **Training logs:** `notes/day1/<run>/`, `notes/day2/<run>/` and `notes/day3/t_replay/` (`metrics.jsonl`, `train.log`,
   `launch.json`).
 - **Qualitative evaluation:** `notes/fixed_prompts.json` (frozen prompts and settings),
   `notes/grading_rubric.md`, `notes/blind_grading/` (both graders' sheets, `agreed.csv`, `key.json`,
@@ -397,6 +444,8 @@ often repeats itself or drifts off topic.
 - **Full evaluation outputs:** `runs_eval.zip` in the same shared folder (the `runs/eval/` folder
   the analysis scripts read: benchmark JSON, per-item answers, per-window losses, generations,
   logs); contents and hashes in `notes/checkpoints/EVAL_OUTPUTS.md`.
+- **Post hoc run:** `t_replay_final.pt` and `runs_eval_t_replay.zip` (its evaluation outputs) in the same
+  shared folder.
 - **Sources:** FineWeb2 (`HuggingFaceFW/fineweb-2` @ `af9c1333…`, ODC-By 1.0); ItaEval
   (Attanasio et al., CLiC-it 2024; task files from RiTA-nlp/ita-eval @ `1844a8f`); XCOPA
   (`cambridgeltl/xcopa` @ `042f7895…`); ItaCoLA (`gsarti/itacola`, parquet conversion
