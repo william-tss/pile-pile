@@ -1,0 +1,2 @@
+run | status | steps | ita_tokens | eng_tokens | dev_ita_0 | val_eng_0 | eval_step | dev_ita | val_eng | max_grad_norm | median_tok_s
+t_replay | complete | 6103/6103 | 899,932,160 | 99,983,360 | 4.1903 | 2.7996 | 6,103 | 2.6267 | 3.0856 | 1.0965 | 93,326
