@@ -211,3 +211,31 @@ code with the same error as on the GPU. With the real data sizes and the exact `
 `schedule_for` accepts the stopped run (6,103 total steps, warmup 62, stable phase to step 4,882,
 identical to R1's logged schedule) and still refuses the full plan. Full suite: 96 tests OK
 (6 skipped); `scripts/check_starter.py` PASS.
+
+## `scripts/run_adapt.sh`: preset `t_replay` (2026-12-10)
+
+**Why.** Post hoc extra run, tables only with 10% English replay (`notes/t_replay_plan.md`).
+
+**What.** New preset `t_replay`: T's command with `--replay 0.1`. `train_adapt.py` is unchanged.
+
+**Checks.** `tests/test_run_adapt.py`: the command differs from T only in `--replay` and from R2 only in
+`--train-only` (plus the output folder). `tests/test_train_adapt.py` already trains the tables with 25%
+replay. Mac smoke test on the real 50B (ledger row `mini-mac-t-replay`):
+
+```bash
+.venv/bin/python train_adapt.py --init-weights baselines/50b/final_l3_mix.pt --ita-dir data/ita_v2 \
+  --replay-dir data/eng_replay_v1 --replay 0.1 --train-only tables --out-dir runs/mini_mac_t_replay_lr025 \
+  --total-tokens 61440 --micro-batch 4 --seq-len 512 --grad-accum 1 --warmup-tokens 20480 \
+  --decay-fraction 0.2 --lr 1.5e-4 --muon-lr 2e-4 --eval-interval 20 --eval-sequences 16 --eval-batch 4 \
+  --save-interval 0 --log-interval 10 --device mps --dtype fp32 --attn sdpa --loss-backend chunked
+```
+
+A first attempt at the full rate was stopped by the Italian dev rule (`mini-mac-t-replay-stopped`):
+
+```bash
+.venv/bin/python train_adapt.py --init-weights baselines/50b/final_l3_mix.pt --ita-dir data/ita_v2 \
+  --replay-dir data/eng_replay_v1 --replay 0.1 --train-only tables --out-dir runs/mini_mac_t_replay \
+  --total-tokens 61440 --lr 6e-4 --muon-lr 8e-4 --micro-batch 1 --grad-accum 2 --seq-len 1024 \
+  --warmup-tokens 10240 --decay-fraction 0.2 --eval-interval 10 --eval-sequences 4 --save-interval 0 \
+  --log-interval 10 --device mps --dtype fp32 --attn sdpa --loss-backend chunked --seed 1337
+```
