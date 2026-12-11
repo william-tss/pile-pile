@@ -11,7 +11,8 @@ Build (TeX Live):
 cd notes/report/latex && latexmk -pdf main.tex
 ```
 
-`fig_curves.pdf` and the plotted values `fig_curves.csv` come from the committed training logs:
+The two figures and their plotted values (`fig_curves.*`: training logs; `fig_tradeoff.*`: final
+evaluation summaries in `notes/results/`) are drawn from committed files only:
 
 ```bash
 .venv/bin/python notes/report/latex/make_figure.py
