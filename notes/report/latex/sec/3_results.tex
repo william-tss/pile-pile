@@ -37,12 +37,33 @@
 
 \textbf{Adaptation works, and full training forgets.} R1 lowers the Italian test loss from 4.216 to 1.916 (2.21 to 1.00 bits per byte), with modest gains on HellaSwag-ita, ARC-Easy-ita and XCOPA-it (0.496 to 0.572), all significant (Table~\ref{tab:main}). English CE rises from 2.796 to 4.434 (Figs.~\ref{fig:curves},~\ref{fig:tradeoff}) and English ARC-Easy falls from 0.584 to 0.326.
 
-\textbf{Q1, replay: confirmed.} R2 keeps $g = G(\mathrm{R2})/G(\mathrm{R1}) = 0.994$ of the gain (95\% interval [0.993, 0.994]; rule $\geq0.9$) and leaves $f = F(\mathrm{R2})/F(\mathrm{R1}) = 0.301$ of the forgetting ([0.292, 0.310]; rule $\leq0.5$). It also beats the noise pilots and holds on out-of-domain English (HellaSwag gold-ending loss). This is our final strategy: R2 costs 0.015 nats of Italian loss and saves 1.145 nats of English, and in blind grading it writes the most grammatical and coherent Italian (45/48 grammatical, coherence 2.63/3) and keeps English grammar (30/32).
+\textbf{Q1, replay: confirmed.} R2 keeps $g = G(\mathrm{R2})/G(\mathrm{R1}) = 0.994$ of the gain (95\% interval [0.993, 0.994]; rule $\geq0.9$) and leaves $f = F(\mathrm{R2})/F(\mathrm{R1}) = 0.301$ of the forgetting ([0.292, 0.310]; rule $\leq0.5$). It also beats the noise pilots and holds on out-of-domain English (HellaSwag gold-ending loss). This is our final strategy: R2 costs 0.015 nats of Italian loss and saves 1.145 nats of English, and in blind grading it writes the most grammatical and coherent Italian (Table~\ref{tab:blind}).
 
 \textbf{Q2, unlocking: confirmed by the rule, not causal.} Items wrong in Italian but right in English recover 21.9 points more often than items wrong in both, at equal initial difficulty. However, a mirror check that should be near zero is as large, and T shows a similar effect with no net HellaSwag-ita gain. ``Known in English'' seems to mark easier items rather than a transfer mechanism. An audit of 50 random ARC-Easy-ita items found 5 that the translation makes unanswerable.
 
 \textbf{Q3, where the gain lives: mostly lexical.} T reaches $G(\mathrm{T})/G(\mathrm{R1}) = 0.720$ (rule $\geq0.7$), close to the threshold. B gets only 8\% of T's gain, so the tables learn more than token frequencies. T's learning rate was not tuned: a pilot at twice the rate reached a lower Italian loss, so 0.72 probably underestimates the tables' share. Training only the tables does not protect English: F(T) = 1.603, as large as R1's.
 
 \textbf{Post hoc: replay with the tables only.} Chosen after seeing the results above, with its rule written before the run. T+replay keeps 0.985 of T's gain and leaves 0.179 of its forgetting, so replay protects the shared tables as well. It has the lowest English CE of the adapted models, but only 71\% of R2's Italian gain.
+
+\textbf{Blind grading.} Two team members graded 320 generations of the frozen prompts without knowing the model (Table~\ref{tab:blind}). T often breaks Italian grammar and continues English prompts in Italian; for ``The capital of France is'', only R0 answers Paris.
+
+\begin{table}[h]
+  \vspace{-0.8em}
+  \caption{Blind grading, Italian / English prompts (48 / 32 outputs per model). Coherence from 1 to 3.}
+  \label{tab:blind}
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Model & Target language & Grammatical & Coherence \\
+    \midrule
+    R0 & 23 / 32 & 2 / 32 & 1.21 / 2.41 \\
+    R1 & 48 / 28 & 42 / 15 & 2.48 / 1.53 \\
+    R2 & 48 / 32 & 45 / 30 & 2.63 / 1.75 \\
+    T & 48 / 7 & 19 / 3 & 1.60 / 1.44 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-1em}
+\end{table}
 
 \textbf{Limitations and cost.} One seed per model, and training noise is known from only one pilot pair. The two machine-translated benchmarks and ItaCoLA are weak signals, and the replay data was probably already seen by the 50B. No adapted model reaches the English CE target of 3.008; it is a scratch-training target, and here CE only measures retention. Cost: 26.5 of 30 GPU-hours (3.8 of them for the post hoc run) and 8.89 of 10~\$. Checkpoints, hashes, commands and the full report are linked from~\cite{repo}.
