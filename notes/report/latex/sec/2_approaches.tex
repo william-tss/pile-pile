@@ -1,0 +1,12 @@
+\section{Evaluated Approaches}
+\label{sec:approaches}
+
+\textbf{Data.} Italian: FineWeb2 \texttt{ita\_Latn}~\cite{penedo2025fineweb2} at a pinned revision, no extra filtering: 1.2B training tokens, plus document-disjoint dev (2.5M) and test (5.0M) sets from its test split. Training documents sharing a URL with the test split or containing benchmark text were removed. English replay: the next 250M tokens of the course's English stream, disjoint from the frozen validation set. The English tokenizer is kept: Italian needs 2.76 bytes per token against 4.67 for English, so 1B Italian tokens hold about as much text as 0.59B English ones.
+
+\textbf{Training.} All runs use 1B tokens (6,103 steps of 163,840 tokens), seed 1337, Muon~\cite{jordan2024muon} for matrices and AdamW for tables, warmup, a constant phase and a final 20\% linear decay. Three 150M-token pilots chose the learning rate by a pre-registered rule: the 50B's own peak rates (scale 1.0) gave the lowest Italian dev loss (2.189 against 2.218 and 2.299 at scales 0.5 and 0.25).
+
+\textbf{Models.} R0 is the unchanged 50B. R1 trains all parameters on 100\% Italian. R2 changes only the mixture, to 90\% Italian and 10\% English (Q1). T changes only what trains: the token tables (embedding, tied output layer, per-layer table; 58.7M parameters, Q3). B is a frequency-only control for Q3: R0 plus one fitted output bias (32,768 values). Two pilots with the same setup on different Italian slices give a rough training-noise reference.
+
+\textbf{Evaluation.} One CPU fp32 evaluation per final model: Italian test loss (2,441 windows of 2,048 tokens, opened once per model), Italian dev loss for all decisions, the frozen English validation CE ($128\times2048$), the ItaEval subset~\cite{attanasio2024itaeval} (HellaSwag-ita, ARC-Easy-ita, XCOPA-it~\cite{ponti2020xcopa}, ItaCoLA~\cite{trotta2021itacola}) and the course English benchmarks. Loss differences are paired over windows with a block bootstrap; accuracies use McNemar tests. Twenty frozen prompts were graded blind by two team members.
+
+\textbf{What did not work.} ItaCoLA gives no signal for any model: MCC stays near 0 and accuracy only follows a yes/no bias. The first GPU host was capped at 200~W and ran at about 48k tokens/s instead of 75k, which cost budget. About 19\% of R1's early English loss increase appears from re-warming the learning rate on English data alone. Failed starts and pilots are kept in the ledger.

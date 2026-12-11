@@ -1,0 +1,41 @@
+\section{Results}
+
+\begin{table}[t]
+  \caption{Final evaluation (CPU fp32, one seed). Losses in nats per token; G and F relative to R0. HS: HellaSwag (acc\_norm), ARC-E: ARC-Easy (acc). $^\dagger$Post hoc run, not pre-registered. B: no benchmarks run.}
+  \label{tab:main}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+     & \multicolumn{2}{c}{Italian test} & \multicolumn{2}{c}{English CE} & \multicolumn{2}{c}{Italian acc.} & \\
+    Model & loss & G & CE & F & HS & ARC-E & ARC-E en \\
+    \midrule
+    R0 & 4.216 & -- & 2.796 & -- & .293 & .271 & .584 \\
+    R1 & 1.916 & 2.299 & 4.434 & 1.637 & .320 & .341 & .326 \\
+    R2 & 1.931 & 2.285 & 3.289 & 0.492 & .321 & .367 & .468 \\
+    T & 2.561 & 1.655 & 4.400 & 1.603 & .293 & .301 & .359 \\
+    B & 4.085 & 0.130 & 2.912 & 0.116 & -- & -- & -- \\
+    T+replay$^\dagger$ & 2.586 & 1.630 & 3.083 & 0.286 & .294 & .301 & .529 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_curves.pdf}
+  \caption{Validation during training (GPU bf16, 128 windows; descriptive only). Replay keeps English near 3.5 for R2 and near 3.1 for T+replay, while R1 and T climb above 4.3.}
+  \label{fig:curves}
+\end{figure}
+
+\textbf{Adaptation works, and full training forgets.} R1 lowers the Italian test loss from 4.216 to 1.916 (2.21 to 1.00 bits per byte), with modest gains on HellaSwag-ita, ARC-Easy-ita and XCOPA-it (0.496 to 0.572), all significant (Table~\ref{tab:main}). English CE rises from 2.796 to 4.434 (Fig.~\ref{fig:curves}) and English ARC-Easy falls from 0.584 to 0.326.
+
+\textbf{Q1, replay: confirmed.} R2 keeps $g = G(\mathrm{R2})/G(\mathrm{R1}) = 0.994$ of the gain (95\% interval [0.993, 0.994]; rule $\geq0.9$) and leaves $f = F(\mathrm{R2})/F(\mathrm{R1}) = 0.301$ of the forgetting ([0.292, 0.310]; rule $\leq0.5$). It also beats the noise pilots and holds on out-of-domain English (HellaSwag gold-ending loss). This is our final strategy: R2 costs 0.015 nats of Italian loss and saves 1.145 nats of English, and in blind grading it writes the most grammatical and coherent Italian (45/48 grammatical, coherence 2.63/3) and keeps English grammar (30/32).
+
+\textbf{Q2, unlocking: confirmed by the rule, not causal.} Items wrong in Italian but right in English recover 21.9 points more often than items wrong in both, at equal initial difficulty. However, a mirror check that should be near zero is as large, and T shows a similar effect with no net HellaSwag-ita gain. ``Known in English'' seems to mark easier items rather than a transfer mechanism. An audit of 50 random ARC-Easy-ita items found 5 that the translation makes unanswerable.
+
+\textbf{Q3, where the gain lives: mostly lexical.} T reaches $G(\mathrm{T})/G(\mathrm{R1}) = 0.720$ (rule $\geq0.7$), close to the threshold. B gets only 8\% of T's gain, so the tables learn more than token frequencies. T's learning rate was not tuned: a pilot at twice the rate reached a lower Italian loss, so 0.72 probably underestimates the tables' share. Training only the tables does not protect English: F(T) = 1.603, as large as R1's.
+
+\textbf{Post hoc: replay with the tables only.} Chosen after seeing the results above, with its rule written before the run. T+replay keeps 0.985 of T's gain and leaves 0.179 of its forgetting, so replay protects the shared tables as well. It has the lowest English CE of the adapted models, but only 71\% of R2's Italian gain.
+
+\textbf{Limitations and cost.} One seed per model, and training noise is known from only one pilot pair. The two machine-translated benchmarks and ItaCoLA are weak signals, and the replay data was probably already seen by the 50B. No adapted model reaches the English CE target of 3.008; it is a scratch-training target, and here CE only measures retention. Cost: 26.5 of 30 GPU-hours (3.8 of them for the post hoc run) and 8.89 of 10~\$. Checkpoints, hashes, commands and the full report are linked from~\cite{repo}.
