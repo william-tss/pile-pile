@@ -24,14 +24,14 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_curves.pdf}
-  \caption{Validation during training (GPU bf16, 128 windows; descriptive only). Replay keeps English near 3.5 for R2 and near 3.1 for T+replay, while R1 and T climb above 4.3.}
+  \caption{Validation during training (GPU bf16, 128 windows; descriptive only). Blue: all parameters; orange: token tables only; dashed: 10\% English replay. Replay keeps English near 3.5 (R2) and 3.1 (T+replay), while R1 and T climb above 4.3.}
   \label{fig:curves}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_tradeoff.pdf}
-  \caption{Italian test gain against English forgetting, both relative to R0 (final CPU evaluation). Replay moves both R1 and T to the left at almost no Italian cost.}
+  \caption{Italian test gain against English forgetting, relative to R0 (final CPU evaluation); open markers: replay. Replay moves R1 and T far to the left at almost no Italian cost. $^\dagger$Post hoc.}
   \label{fig:tradeoff}
 \end{figure}
 
