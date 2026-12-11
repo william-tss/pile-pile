@@ -48,8 +48,8 @@ plt.rcParams.update({
 # ---------- Figure 1: training curves (GPU training-log validation) ----------
 
 RUNS = [("R1", "notes/day1/r1", BLUE, "-"), ("R2", "notes/day2/r2", BLUE, "--"),
-        ("T", "notes/day2/t", VERM, "-"), ("T+replay†", "notes/day3/t_replay", VERM, "--")]
-fig, (ita, eng) = plt.subplots(2, 1, sharex=True, figsize=(WIDTH, 2.4))
+        ("T", "notes/day2/t", VERM, "-"), ("T+replay (post hoc)", "notes/day3/t_replay", VERM, "--")]
+fig, (ita, eng) = plt.subplots(2, 1, sharex=True, figsize=(WIDTH, 2.25))
 rows, decay = [], None
 for label, path, color, ls in RUNS:
     events = [json.loads(line) for line in (ROOT / path / "metrics.jsonl").open()]
@@ -101,13 +101,13 @@ MODELS = {
     "r1": ("R1", BLUE, "o", True, (0, 7), "center"),
     "r2": ("R2", BLUE, "o", False, (0, 7), "center"),
     "t": ("T", VERM, "s", True, (0, -11), "center"),
-    "t_replay": ("T+replay†", VERM, "s", False, (0, -11), "center"),
+    "t_replay": ("T+replay\n(post hoc)", VERM, "s", False, (0, -14), "center"),
 }
 points = {}
 for name in MODELS:
     ita_loss, eng_loss = losses(name)
     points[name] = (eng_loss - r0_eng, r0_ita - ita_loss)
-fig, ax = plt.subplots(figsize=(WIDTH, 1.7))
+fig, ax = plt.subplots(figsize=(WIDTH, 1.55))
 ax.grid(axis="both")
 for start, end, color, dy in (("r1", "r2", BLUE, 6), ("t", "t_replay", VERM, -9)):
     ax.add_patch(FancyArrowPatch(points[start], points[end], arrowstyle="-|>", mutation_scale=8,
