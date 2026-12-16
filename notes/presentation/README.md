@@ -1,10 +1,14 @@
 # Presentation material
 
-Files behind the 5–8 minute talk (the slides themselves live in a claude.ai Slides artifact,
-shared by William).
+Files behind the 5–8 minute talk. The slides are edited in a claude.ai Slides artifact (shared
+by William); `deck/` is a copy of it, taken on 2026-12-16 from artifact version
+`1797427243-abb8` (every file's SHA256 matched the online copy).
 
 | File | What it is |
 |---|---|
+| `deck/SPEAKER_NOTES.md` | **What to say on each slide**: speaker, timing and text, generated from the slides. |
+| `deck/deck.json`, `deck/deck.css`, `deck/slides/*.html` | The slide deck: order and sections, shared style, one HTML file per slide (speaker notes in each `<aside>`). |
+| `deck/build_preview.py` | Builds an offline HTML preview of all slides with their notes, and regenerates `SPEAKER_NOTES.md`. |
 | `make_charts.py` | Draws every chart image used in the slides, from data already in the repository. |
 | `token_explorer/index.html` | Interactive token-geometry explorer (2D PCA, exact L2 vs rotation, false friends) for R1, R1+replay, T and T+replay. |
 | `token_explorer/data.json` | The data of that explorer. |
@@ -22,6 +26,24 @@ Inputs: `notes/report/latex/fig_curves.csv`, `notes/report/latex/fig_tradeoff.cs
 `token_explorer/data.json`. The script also prints the numbers quoted on the token slide
 (mean L2 shift and mean 1 − cos of the 40 Italian and 40 English tokens, final checkpoints,
 input token table).
+
+## Preview the slides offline
+
+```bash
+.venv/bin/python notes/presentation/make_charts.py /tmp/slide_charts
+.venv/bin/python notes/presentation/deck/build_preview.py /tmp/slide_charts /tmp/deck.html
+open /tmp/deck.html
+```
+
+The slide images point at artifact blobs (`/_blob/<id>`); the preview swaps each one for the
+chart of the same name (the mapping is `BLOBS` in `build_preview.py`; each blob's SHA256 equals
+the PNG that `make_charts.py` draws). Fonts load from Google Fonts. After editing the notes in a
+slide, refresh the notes file with
+`.venv/bin/python notes/presentation/deck/build_preview.py --notes notes/presentation/deck/SPEAKER_NOTES.md`.
+
+The notes add up to about 9.5 minutes (Speaker 1 ≈ 3.5, Speaker 2 ≈ 2.8, Speaker 3 ≈ 3.3),
+above the 8-minute limit: trim in rehearsal (first candidate: move `falsefriends` to the
+appendix).
 
 ## Open the token explorer
 

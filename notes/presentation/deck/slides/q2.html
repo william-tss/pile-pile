@@ -1,0 +1,21 @@
+<section id="q2">
+<p class="eyebrow">Q2 · Unlocking</p>
+<h2>Known-in-English items recover more, but maybe because they are easier</h2>
+<div class="row" style="margin-top:44px;gap:72px;flex:1">
+<div class="col" style="width:640px;gap:28px">
+<p style="font-size:28px">We take the Italian benchmark items R0 gets wrong, and split them: does R0 answer the <b>English</b> version right?</p>
+<p style="font-size:28px">If Italian “unlocks” English knowledge, the items known in English should recover more often.</p>
+<p class="pill ok in" style="--i:0">Rule: confirmed</p>
+<p class="pill in" style="--i:1;background:var(--verm)">Causal unlocking: not shown</p>
+</div>
+<div class="col" style="flex:1;gap:22px">
+<p style="font-size:28px;font-weight:600">Extra recovery of known-in-English items (HellaSwag-ita, points)</p>
+<div class="row" style="gap:18px;align-items:center"><p style="width:420px;font-size:26px;font-weight:600;">R1</p><div class="bar" style="width:303px;background:var(--blue)"></div><p style="font-size:26px;font-weight:600;">+21.9</p></div>
+<div class="row" style="gap:18px;align-items:center"><p style="width:420px;font-size:26px;">Mirror check, should be ≈ 0</p><div class="bar" style="width:380px;background:#8A8F98"></div><p style="font-size:26px;">+27.5</p></div>
+<div class="row" style="gap:18px;align-items:center"><p style="width:420px;font-size:26px;">T, with no net HellaSwag-ita gain</p><div class="bar" style="width:177px;background:var(--verm)"></div><p style="font-size:26px;">+12.8</p></div>
+<div class="row" style="gap:18px;align-items:center"><p style="width:420px;font-size:26px;">150M-token pilots</p><div class="bar" style="width:249px;background:#8A8F98"></div><p style="font-size:26px;">≈ +18</p></div>
+<p class="note">Compared at equal initial difficulty. ARC-Easy-ita agrees (+19.2). Mirror check: items R0 already answers in Italian are also kept more often when known in English.</p>
+</div>
+</div>
+<aside>Speaker 3 (about 45 s). Question two asks whether Italian mostly unlocks what the model already knows in English. We took the Italian benchmark items the original model gets wrong, and split them by whether it gets the English version right. After training, the items known in English recover 22 points more often, so our rule says confirmed. But three checks make us careful. A mirror check, which should be close to zero if this were real unlocking, is even larger. The tables-only run T shows the same effect, although it gains nothing on HellaSwag overall. And the effect is already there in our short pilots. The simplest reading is that items known in English are just easier items, not that knowledge transfers.</aside>
+</section>
