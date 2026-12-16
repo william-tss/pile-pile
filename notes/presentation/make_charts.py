@@ -38,7 +38,7 @@ def save(fig, name):
 rows = list(csv.DictReader(open(ROOT / "notes/report/latex/fig_curves.csv")))
 runs = [("R1", "R1", BLUE, "-"), ("R1+replay", "R1+replay", BLUE, (0, (5, 2.5))),
         ("T", "T", VERM, "-"), ("T+replay (post hoc)", "T+replay", VERM, (0, (5, 2.5)))]
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5.6), layout="constrained")
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.2), layout="constrained", sharey=True)
 for key, label, c, ls in runs:
     r = [x for x in rows if x["run"] == key]
     t = [int(x["tokens"]) / 1e6 for x in r]
@@ -49,11 +49,15 @@ for key, label, c, ls in runs:
                  textcoords="offset points", va="center", fontsize=18, color=INK)
 ax2.axhline(2.796, color=GREY, lw=1.4, ls=":")
 ax2.text(1010, 2.796, "R0 = 2.80", color=MUTED, fontsize=16, va="center")
-for ax, title in ((ax1, "Italian dev loss  (lower = better Italian)"),
-                  (ax2, "English validation loss  (higher = more forgetting)")):
+ax1.set_ylim(1.7, 5.0)
+ax1.set_ylabel("loss (nats per token)")
+ax2.tick_params(labelleft=True)
+for ax, title, sub in ((ax1, "ITALIAN", "dev loss · lower = better Italian"),
+                       (ax2, "ENGLISH", "validation loss · higher = more forgetting")):
     ax.set_xlim(0, 1000)
     ax.set_xlabel("training tokens (millions)")
-    ax.set_title(title, loc="left", fontsize=19, color=INK, pad=12)
+    ax.set_title(title, loc="left", fontsize=30, color=INK, pad=40, weight="bold")
+    ax.text(0, 1.035, sub, transform=ax.transAxes, fontsize=19, color=MUTED, va="bottom")
 ax2.set_xlim(0, 1180)
 ax2.set_xticks([0, 200, 400, 600, 800, 1000])
 save(fig, "curves.png")
@@ -204,29 +208,30 @@ save(fig, "pca_ie_4runs.png")
 # false friends, all four runs
 ff7 = [f for f in D["false_friends"] if f["word"] != "·influenza"]
 order = sorted(ff7, key=lambda f: f["runs"]["T"]["y"][0] - f["runs"]["T"]["x"][0])
-fig, ax = plt.subplots(figsize=(15.5, 7.2), layout="constrained")
-ax.axvline(0, color=GREY, lw=1.4, ls=(0, (5, 3)))
-for k, item in enumerate(order):
-    m = {r: v["y"][-1] - v["x"][-1] for r, v in item["runs"].items()}
-    m0 = item["runs"]["R1"]["y"][0] - item["runs"]["R1"]["x"][0]
-    ax.plot([m0, max(m.values())], [k, k], color=GRID, lw=6, solid_capstyle="round", zorder=1)
-    ax.plot(m0, k, "o", ms=14, mfc=BG, mec=GREY, mew=2.5, zorder=3)
-    for run, (mk, c, filled) in {"R1": ("o", BLUE, True), "R2": ("o", BLUE, False),
-                                 "T": ("s", VERM, True), "T+Replay": ("s", VERM, False)}.items():
-        ax.plot(m[run], k, mk, ms=14, mec=c, mew=2.5, mfc=c if filled else BG, zorder=4)
-    w, o, n = (s_.lstrip("·") for s_ in (item["word"], item["old"], item["new"]))
-    ax.text(-0.205, k, f"{w}  (en {o} / it {n})", ha="right", va="center", fontsize=18, color=INK)
-ax.set_yticks([])
-ax.spines["left"].set_visible(False)
-ax.grid(axis="y", visible=False)
-ax.set_xlim(-0.2, 0.17)
-ax.set_xlabel("similarity to the Italian meaning minus similarity to the English meaning")
-for lab, c, mk, filled in (("R0 (start)", GREY, "o", False), ("R1", BLUE, "o", True),
-                           ("R1+replay", BLUE, "o", False), ("T", VERM, "s", True),
-                           ("T+replay", VERM, "s", False)):
-    ax.plot([], [], mk, ms=12, mec=c, mew=2.5, mfc=c if filled else BG, label=lab)
-fig.legend(loc="outside upper center", ncol=5, fontsize=17, handletextpad=0.2, columnspacing=1.6)
-save(fig, "ff_4runs.png")
+for ff_name, ff_size, ff_cols in (("ff_4runs.png", (15.5, 7.2), 5), ("ff_4runs_main.png", (12.4, 7.8), 5)):
+  fig, ax = plt.subplots(figsize=ff_size, layout="constrained")
+  ax.axvline(0, color=GREY, lw=1.4, ls=(0, (5, 3)))
+  for k, item in enumerate(order):
+      m = {r: v["y"][-1] - v["x"][-1] for r, v in item["runs"].items()}
+      m0 = item["runs"]["R1"]["y"][0] - item["runs"]["R1"]["x"][0]
+      ax.plot([m0, max(m.values())], [k, k], color=GRID, lw=6, solid_capstyle="round", zorder=1)
+      ax.plot(m0, k, "o", ms=14, mfc=BG, mec=GREY, mew=2.5, zorder=3)
+      for run, (mk, c, filled) in {"R1": ("o", BLUE, True), "R2": ("o", BLUE, False),
+                                   "T": ("s", VERM, True), "T+Replay": ("s", VERM, False)}.items():
+          ax.plot(m[run], k, mk, ms=14, mec=c, mew=2.5, mfc=c if filled else BG, zorder=4)
+      w, o, n = (s_.lstrip("·") for s_ in (item["word"], item["old"], item["new"]))
+      ax.text(-0.205, k, f"{w}  (en {o} / it {n})", ha="right", va="center", fontsize=18, color=INK)
+  ax.set_yticks([])
+  ax.spines["left"].set_visible(False)
+  ax.grid(axis="y", visible=False)
+  ax.set_xlim(-0.2, 0.17)
+  ax.set_xlabel("similarity to the Italian meaning minus similarity to the English meaning")
+  for lab, c, mk, filled in (("R0 (start)", GREY, "o", False), ("R1", BLUE, "o", True),
+                             ("R1+replay", BLUE, "o", False), ("T", VERM, "s", True),
+                             ("T+replay", VERM, "s", False)):
+      ax.plot([], [], mk, ms=12, mec=c, mew=2.5, mfc=c if filled else BG, label=lab)
+  fig.legend(loc="outside upper center", ncol=ff_cols, fontsize=17, handletextpad=0.2, columnspacing=1.0)
+  save(fig, ff_name)
 print("v2 ok")
 
 # ---- numbers quoted on the token slide (final checkpoints, input token table) ----
