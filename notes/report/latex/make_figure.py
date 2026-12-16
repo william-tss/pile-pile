@@ -1,6 +1,6 @@
 """Draw the two figures of the LaTeX report.
 
-fig_curves.pdf: GPU training-log validation of R1, R2, T and t_replay (committed logs in notes/day1,
+fig_curves.pdf: GPU training-log validation of R1, R1+replay (R2), T and t_replay (committed logs in notes/day1,
 day2, day3). fig_tradeoff.pdf: Italian test gain against English forgetting of the final models
 (final Mac CPU fp32 evaluation: notes/results/<run>_summary.json; B from
 notes/results/result_json/b.json). Each figure is written with its plotted values (.csv).
@@ -47,7 +47,7 @@ plt.rcParams.update({
 
 # ---------- Figure 1: training curves (GPU training-log validation) ----------
 
-RUNS = [("R1", "notes/day1/r1", BLUE, "-"), ("R2", "notes/day2/r2", BLUE, "--"),
+RUNS = [("R1", "notes/day1/r1", BLUE, "-"), ("R1+replay", "notes/day2/r2", BLUE, "--"),
         ("T", "notes/day2/t", VERM, "-"), ("T+replay (post hoc)", "notes/day3/t_replay", VERM, "--")]
 fig, (ita, eng) = plt.subplots(2, 1, sharex=True, figsize=(WIDTH, 2.25))
 rows, decay = [], None
@@ -99,7 +99,7 @@ MODELS = {
     "r0": ("R0", GREY, "o", True, (0, -9), "center"),
     "b": ("B", GREY, "D", True, (5, 1), "left"),
     "r1": ("R1", BLUE, "o", True, (0, 7), "center"),
-    "r2": ("R2", BLUE, "o", False, (0, 7), "center"),
+    "r2": ("R1+replay", BLUE, "o", False, (0, 7), "center"),
     "t": ("T", VERM, "s", True, (0, -11), "center"),
     "t_replay": ("T+replay\n(post hoc)", VERM, "s", False, (0, -14), "center"),
 }
