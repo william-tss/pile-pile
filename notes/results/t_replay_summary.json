@@ -1,0 +1,80 @@
+{
+  "label": "t_replay",
+  "checkpoint": "runs/t_replay/final.pt",
+  "checkpoint_sha256": "91bc23800b9968dec84cf378d89db3f55792ae07f8855a8d701f966ad1a29b14",
+  "git_commit": "ca416c3d5a3bc744decc0d30dc5ec95a751660b9",
+  "device": "cpu",
+  "benchmark_limit": null,
+  "reportable": true,
+  "english_val_loss_course_protocol": 3.0826318487524986,
+  "loss": {
+    "ita_dev": {
+      "loss": 2.6173930564539827,
+      "bits_per_byte": 1.3754216118796583,
+      "sequences": 1221
+    },
+    "ita_test": {
+      "loss": 2.586028616724323,
+      "bits_per_byte": 1.3545295973696965,
+      "sequences": 2441
+    },
+    "eng_val": {
+      "loss": 3.0826318375766277,
+      "bits_per_byte": 0.9429646014575274,
+      "sequences": 128
+    }
+  },
+  "itaeval": {
+    "hellaswag_ita_mp": {
+      "metric": "acc_norm",
+      "value": 0.2938657637920733,
+      "stderr": 0.004546002255457021,
+      "items": 10042
+    },
+    "arc_easy_ita_mp": {
+      "metric": "acc",
+      "value": 0.30092592592592593,
+      "stderr": 0.009411516193787045,
+      "items": 2376
+    },
+    "xcopa_it": {
+      "metric": "acc",
+      "value": 0.51,
+      "stderr": 0.022378596989230864,
+      "items": 500
+    },
+    "itacola_mp": {
+      "metric": "mcc",
+      "value": 0.010021114702531208,
+      "stderr": 0.0319390662386176,
+      "items": 975
+    }
+  },
+  "english_benchmarks": {
+    "hellaswag": {
+      "metric": "acc_norm",
+      "value": 0.3701453893646684,
+      "stderr": 0.004818566366067343,
+      "items": 10042
+    },
+    "arc_easy": {
+      "metric": "acc",
+      "value": 0.5294612794612794,
+      "stderr": 0.010241957728409551,
+      "items": 2376
+    },
+    "piqa": {
+      "metric": "acc",
+      "value": 0.6387377584330794,
+      "stderr": 0.011207738849429856,
+      "items": 1838
+    },
+    "arc_challenge": {
+      "metric": "acc_norm",
+      "value": 0.2773037542662116,
+      "stderr": 0.01308209583905945,
+      "items": 1172
+    }
+  },
+  "fixed_prompts": "runs/eval/t_replay/fixed_prompts.md"
+}

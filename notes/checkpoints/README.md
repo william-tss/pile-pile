@@ -12,10 +12,12 @@ the checkpoint hashes are also in the repository's `notes/results/result_json/<r
 | `r1_final.pt` | R1: 50B adapted on 1B Italian tokens, all parameters | 1.41 GB |
 | `r2_final.pt` | R2: as R1 with 10% English replay (900M Italian + 100M English tokens) | 1.41 GB |
 | `t_final.pt` | T: as R1, but only the token tables trained (58,720,256 parameters) | 1.06 GB |
+| `t_replay_final.pt` | `t_replay`: as T with R2's 10% English replay; post hoc run, not in the proposal (SHA256 also in `notes/results/t_replay_summary.json`) | 1.06 GB |
+| `runs_eval_t_replay.zip` | Evaluation outputs of `t_replay`; unzip in the repository root (creates `runs/eval/t_replay/`) | 2.8 MB |
 | `b_bias.pt` | B: one output-logit bias (32,768 values) added to the unchanged 50B | 133 KB |
 | `runs_eval.zip` | The team's `runs/eval/` folder: every final evaluation output (see below) | 16.7 MB |
 
-All three `final.pt` start from the course 50B checkpoint (`baselines/50b/final_l3_mix.pt`,
+All four `final.pt` start from the course 50B checkpoint (`baselines/50b/final_l3_mix.pt`,
 SHA256 `957249a427b31e4237063cdc70d789551da6971c3da106a27a8c623d043a7898`), which is not
 included: download it with the course script (`docs/DISTRIBUTION.md`). B needs it too.
 
@@ -29,7 +31,7 @@ shasum -a 256 -c SHA256SUMS
 
 ## Use (from the repository root, after `docs/SETUP.md`)
 
-Copy each checkpoint to `runs/<run>/final.pt` (`r1`, `r2`, `t`) and `b_bias.pt` to `runs/b/bias.pt`.
+Copy each checkpoint to `runs/<run>/final.pt` (`r1`, `r2`, `t`, `t_replay`) and `b_bias.pt` to `runs/b/bias.pt`.
 The `final.pt` files are full course-format checkpoints (model weights, model config, optimizer
 state, schedule); load them only because they come from this team.
 

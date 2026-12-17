@@ -14,6 +14,8 @@
 # r1         100% Italian, all parameters                               TOTAL_TOKENS  LR_SCALE
 # r2         90% Italian / 10% English replay, all parameters           TOTAL_TOKENS  LR_SCALE
 # t          100% Italian, token tables only (--train-only tables)      TOTAL_TOKENS  LR_SCALE
+# t_replay   90% Italian / 10% English replay, token tables only        TOTAL_TOKENS  LR_SCALE
+#            (post hoc, after the report; not in the proposal)
 # rewarm     first 250 steps of r1's schedule on English replay only    250 steps     LR_SCALE
 # tpilot_1x  optional: tables only, 100% Italian                        PILOT_TOKENS  LR_SCALE
 # tpilot_2x  optional: tables only, 100% Italian                        PILOT_TOKENS  2 x LR_SCALE
@@ -21,15 +23,15 @@
 # LR scale multiplies the original 50B peak rates (AdamW 6e-4, Muon 8e-4). For every run after
 # the pilots set LR_SCALE to the pilot winner (selection rule in the proposal). PILOT_TOKENS
 # defaults to 150000000 (75000000 in the fallback); TOTAL_TOKENS defaults to 1000000000
-# (500000000 in the fallback; always the same for r1, r2, t and rewarm). r1, r2 and t save
-# model-only snapshots at 25/50/75% of the steps.
+# (500000000 in the fallback; always the same for r1, r2, t, t_replay and rewarm). r1, r2, t and
+# t_replay save model-only snapshots at 25/50/75% of the steps.
 #
 # Environment: RESUME=1 continues runs/NAME from latest.pt; DRY_RUN=1 prints the command only;
 # PYTHON (default .venv/bin/python). Output: runs/NAME/ (metrics.jsonl, train.log, launch.json,
 # checkpoints). Run inside tmux: tmux new -s NAME
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-(( $# == 1 )) || { sed -n '2,29p' "$0" >&2; exit 2; }
+(( $# == 1 )) || { sed -n '2,31p' "$0" >&2; exit 2; }
 name="$1"
 python_bin="${PYTHON:-$PWD/.venv/bin/python}"
 out="runs/$name"
@@ -43,11 +45,11 @@ case "$name" in
   pilot_h) scale=0.5;  tokens="$pilot_tokens" ;;
   pilot_f) scale=1.0;  tokens="$pilot_tokens" ;;
   noise)   scale="$(winner)"; tokens="$pilot_tokens"; extra=(--ita-start-token 1050000000) ;;
-  r1|r2|t)
+  r1|r2|t|t_replay)
     scale="$(winner)"
     tokens="${TOTAL_TOKENS:-1000000000}"
-    [[ "$name" == r2 ]] && replay=0.1
-    [[ "$name" == t ]] && train_only=tables
+    [[ "$name" == r2 || "$name" == t_replay ]] && replay=0.1
+    [[ "$name" == t || "$name" == t_replay ]] && train_only=tables
     extra=(--snapshot-fractions 0.25,0.5,0.75)
     ;;
   rewarm)
