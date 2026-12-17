@@ -45,24 +45,32 @@ Speaker 3 (about 40 s). Our favourite example: false friends. "Pane" is a window
 
 ## 11. Read by people: R1+replay writes the best Italian (`blind`)
 
-Speaker 2 (about 45 s). Loss numbers are abstract, so we also read what the models write. We gave every model the same 20 prompts, 12 in Italian and 8 in English, and generated four continuations each. We shuffled the 320 outputs and two of us graded them without knowing which model wrote them. On the left, Italian prompts: the original model writes grammatical Italian only twice out of 48; R1 plus replay does it 45 times, the best of all. On the right, English prompts: does the model keep answering in English? R1 plus replay always does. T, tables only, switches to Italian in most English answers: only 7 of 32 stay English. The example at the bottom shows the difference on one Italian prompt.
+Speaker 2 (about 45 s). Loss numbers are abstract, so we also read what the models write. We gave every model the same 20 prompts, 12 in Italian and 8 in English, and generated four continuations each. We shuffled the 320 outputs and two of us graded them without knowing which model wrote them. On the left, Italian prompts: the original model writes grammatical Italian only twice out of 48; R1 plus replay does it 45 times, the best of all. On the right, English prompts: does the model keep answering in English? R1 plus replay always does. T, tables only, switches to Italian in most English answers: only 7 of 32 stay English. The striped bars are T plus replay, which we trained later and graded afterwards, not blind, so they are only a rough guide: replay keeps it in English much more often, 24 of 32, but its Italian stays weak, 13 of 48, like T. The example at the bottom shows the difference on one Italian prompt.
 
 ## 12. Replay is cheap insurance (`takeaways`)
 
-Speaker 1 (about 45 s). To sum up. One: replay works, and it is cheap: ten percent English keeps almost all of the Italian and removes most of the forgetting. Two: the idea that Italian simply unlocks what the model knows in English is weaker than it looks; our controls suggest those items are just easier. Three: most of the gain is lexical, it lives in the token tables. All of this ran on one rented GPU, within our 30-hour budget, for under nine dollars. With more time we would add more seeds and native Italian benchmarks, and try smaller replay ratios. Thank you, we are happy to take questions.
+Speaker 1 (about 45 s). To sum up. One: replay works, and it is cheap: ten percent English keeps almost all of the Italian and removes most of the forgetting. Two: the idea that Italian simply unlocks what the model knows in English is weaker than it looks; our controls suggest those items are just easier. Three: most of the gain is lexical, it lives in the token tables. And a run we added afterwards, T plus replay, shows that replay also protects English when only the tables learn, although tables alone still write weak Italian. All of this ran on one rented GPU, within our 30-hour budget, for under nine dollars. With more time we would add more seeds and native Italian benchmarks, and try smaller replay ratios. Thank you, we are happy to take questions.
 
 ## 13. All the numbers, in one table (`backup`)
 
 Backup slide for questions. Likely questions: why only one seed (budget: 26.5 of 30 GPU-hours); why English loss does not return to 2.80 (replay slows forgetting but the model still moves towards Italian); why the Italian benchmarks move only a little (HellaSwag-ita, ARC-Easy-ita and XCOPA-it gains are modest but significant; ItaCoLA does not separate the models).
 
-## 14. 2D map of Italian and English tokens, all four runs (`app_pca`)
+## 14. One learning-rate schedule for every run, chosen by pilots (`app_lr`)
+
+Backup. All four runs used the same schedule: a short warm-up, a long constant peak, and a linear decay to zero over the last fifth. Full-model runs use two optimizers: Muon for the big matrices inside the blocks and AdamW for everything else, including the token tables. T and T plus replay train only the tables, so they use AdamW alone. The peak was picked by three short pilots on all parameters, with the rule written before: lowest Italian loss wins, which was the highest rate. Higher rates learn more Italian and forget more English. We kept the same rate for T; a tables-only pilot at twice the rate was better on Italian, so T's share of the gain is probably a little underestimated.
+
+## 15. Everything we held fixed, and the two things we changed (`app_settings`)
+
+Backup. This is the full recipe. Only two things change between the four runs: which parameters learn and whether 10 percent of the data is English. Everything else, the starting weights, token budget, batch, schedule, rates and seed, is identical, so differences between runs come from those two factors. The clipping row shows a side effect: the full-model runs often hit the gradient clip, the tables-only runs almost never.
+
+## 16. 2D map of Italian and English tokens, all four runs (`app_pca`)
 
 Backup. The 2D projection of the token table for all four runs. Hollow circles are the original model, filled dots the end of training. The projection keeps only 38 percent of the variance, so we use the exact distances on the main slide.
 
-## 15. How far and how much each token turned: input token table (640-d) (`app_l2rot`)
+## 17. How far and how much each token turned: input token table (640-d) (`app_l2rot`)
 
 Backup. Same view as the main slide, with all four token groups. Accent byte fragments, the pieces of accented letters such as è and à, move and turn almost as much as Italian words.
 
-## 16. The same view for the per-layer embedding table (1152-d) (`app_ple`)
+## 18. The same view for the per-layer embedding table (1152-d) (`app_ple`)
 
 Backup. MiniPLE also has a per-layer embedding table. With full training it barely changes. With tables only it changes a lot, Italian tokens most, and replay again keeps English tokens closer to where they started.

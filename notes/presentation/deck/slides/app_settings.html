@@ -1,0 +1,25 @@
+<section id="app_settings" class="alt">
+<p class="eyebrow">Appendix · training settings</p>
+<h2 style="font-size:52px">Everything we held fixed, and the two things we changed</h2>
+<table style="font-size:25px;margin-top:32px;width:100%">
+<tr><th style="width:24%"></th><th>R1</th><th>R1+replay</th><th>T</th><th>T+replay (post hoc)</th></tr>
+<tr><td>Trainable parameters</td><td>all 146.5M</td><td>all 146.5M</td><td>token tables 58.7M</td><td>token tables 58.7M</td></tr>
+<tr><td>Training data</td><td>100% Italian</td><td>90% Italian + 10% English</td><td>100% Italian</td><td>90% Italian + 10% English</td></tr>
+<tr><td>Optimizer</td><td>Muon + AdamW</td><td>Muon + AdamW</td><td>AdamW only</td><td>AdamW only</td></tr>
+<tr><td>Clipped steps (norm &gt; 1)</td><td>1,112 of 6,103</td><td>1,442 of 6,103</td><td>15 of 6,103</td><td>11 of 6,103</td></tr>
+</table>
+<p style="font-size:28px;font-weight:600;margin-top:32px">Shared by all runs</p>
+<div class="row" style="margin-top:12px;gap:64px">
+<div class="col" style="flex:1;gap:12px">
+<p style="font-size:25px"><b>Start:</b> the 50B weights only, new optimizer and schedule (no resume)</p>
+<p style="font-size:25px"><b>Budget:</b> 1B tokens = 6,103 steps × 163,840 tokens (batch 20 × 2,048 × 4)</p>
+<p style="font-size:25px"><b>Schedule:</b> warm-up 10M tokens, constant peak, linear decay over the last 20%</p>
+</div>
+<div class="col" style="flex:1;gap:12px">
+<p style="font-size:25px"><b>Peak rates:</b> AdamW 6e-4 (β 0.9 / 0.95), Muon 8e-4 (momentum 0.95)</p>
+<p style="font-size:25px"><b>Regularisation:</b> weight decay 0.1 on Muon matrices only; gradient clip 1.0</p>
+<p style="font-size:25px"><b>Run:</b> seed 1337, bf16, one RTX 3090; validation every 250 steps</p>
+</div>
+</div>
+<aside>Backup. This is the full recipe. Only two things change between the four runs: which parameters learn and whether 10 percent of the data is English. Everything else, the starting weights, token budget, batch, schedule, rates and seed, is identical, so differences between runs come from those two factors. The clipping row shows a side effect: the full-model runs often hit the gradient clip, the tables-only runs almost never.</aside>
+</section>
