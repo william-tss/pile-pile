@@ -1,0 +1,71 @@
+\section{Results}
+
+\begin{table}[t]
+  \caption{Final evaluation (CPU fp32, one seed). Losses in nats per token; G and F relative to R0. HS: HellaSwag (acc\_norm), ARC-E: ARC-Easy (acc). $^\dagger$Post hoc run, not pre-registered. B: no benchmarks run.}
+  \label{tab:main}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+     & \multicolumn{2}{c}{Italian test} & \multicolumn{2}{c}{English CE} & \multicolumn{2}{c}{Italian acc.} & \\
+    Model & loss & G & CE & F & HS & ARC-E & ARC-E en \\
+    \midrule
+    R0 & 4.216 & -- & 2.796 & -- & .293 & .271 & .584 \\
+    R1 & 1.916 & 2.299 & 4.434 & 1.637 & .320 & .341 & .326 \\
+    R1+replay & 1.931 & 2.285 & 3.289 & 0.492 & .321 & .367 & .468 \\
+    T & 2.561 & 1.655 & 4.400 & 1.603 & .293 & .301 & .359 \\
+    B & 4.085 & 0.130 & 2.912 & 0.116 & -- & -- & -- \\
+    T+replay$^\dagger$ & 2.586 & 1.630 & 3.083 & 0.286 & .294 & .301 & .529 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_curves.pdf}
+  \vspace{-1.6em}
+  \caption{Validation during training (GPU bf16, 128 windows; descriptive only). Blue: all parameters; orange: token tables only; dashed: 10\% English replay. Replay ends English near 3.3 (R1+replay) and 3.1 (T+replay), while R1 and T climb above 4.3.}
+  \label{fig:curves}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_tradeoff.pdf}
+  \vspace{-1.6em}
+  \caption{Italian test gain against English forgetting, relative to R0 (final CPU evaluation); open markers: replay. Replay moves R1 and T far to the left at almost no Italian cost.}
+  \label{fig:tradeoff}
+\end{figure}
+
+\textbf{Adaptation works, and full training forgets.} R1 lowers the Italian test loss from 4.216 to 1.916 (2.21 to 1.00 bits per byte), with modest gains on HellaSwag-ita, ARC-Easy-ita and XCOPA-it (0.496 to 0.572), all significant (Table~\ref{tab:main}). English CE rises from 2.796 to 4.434 (Figs.~\ref{fig:curves},~\ref{fig:tradeoff}) and English ARC-Easy falls from 0.584 to 0.326.
+
+\textbf{Q1, replay: confirmed.} R1+replay keeps a share $g = 0.994$ of R1's gain (95\% interval [0.993, 0.994]; rule $\geq0.9$) and leaves $f = 0.301$ of its forgetting ([0.292, 0.310]; rule $\leq0.5$). It also exceeds the pilot noise reference and holds on out-of-domain English (HellaSwag gold-ending loss). This is our final strategy: R1+replay costs 0.015 nats of Italian loss and saves 1.145 nats of English, and in blind grading it writes the most grammatical and coherent Italian (Table~\ref{tab:blind}).
+
+\textbf{Q2, unlocking: confirmed by the rule, not shown causal.} Items wrong in Italian but right in English recover 21.9 points more often than items wrong in both, at equal initial difficulty. However, a mirror check that should be near zero is as large, and T shows a similar effect with no net HellaSwag-ita gain. ``Known in English'' seems to mark easier items rather than a transfer mechanism. An audit of 50 random ARC-Easy-ita items found 5 that the translation makes unanswerable.
+
+\textbf{Q3, where the gain lives: mostly lexical.} T reaches $G(\mathrm{T})/G(\mathrm{R1}) = 0.720$ (rule $\geq0.7$), close to the threshold. B gets only 8\% of T's gain, so the tables learn more than token frequencies. T's learning rate was not tuned: a pilot at twice the rate reached a lower Italian loss, so 0.72 probably underestimates the tables' share. Training only the tables does not protect English: F(T) = 1.603, as large as R1's.
+
+\textbf{Post hoc: replay with the tables only.} Chosen after the results above; its rule was fixed before the run. T+replay keeps 0.985 of T's gain and leaves 0.179 of its forgetting, so replay protects the shared tables as well. It has the lowest English CE of the adapted models, and 71\% of R1+replay's Italian gain: a different trade-off.
+
+\textbf{Blind grading.} Two team members graded 320 anonymised generations (Table~\ref{tab:blind}). T often breaks Italian grammar and continues English prompts in Italian; for ``The capital of France is'', only R0 answers Paris.
+
+\begin{table}[h]
+  \vspace{-0.8em}
+  \caption{Blind grading, Italian / English prompts (counts out of 48 / 32 outputs per model). Coherence from 1 to 3.}
+  \label{tab:blind}
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Model & Target language & Grammatical & Coherence \\
+    \midrule
+    R0 & 23 / 32 & 2 / 32 & 1.21 / 2.41 \\
+    R1 & 48 / 28 & 42 / 15 & 2.48 / 1.53 \\
+    R1+replay & 48 / 32 & 45 / 30 & 2.63 / 1.75 \\
+    T & 48 / 7 & 19 / 3 & 1.60 / 1.44 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{-1em}
+\end{table}
+
+\textbf{Limitations and cost.} One seed per model; training noise comes from one pilot pair. The two machine-translated benchmarks and ItaCoLA give only coarse signals, and the replay data was probably already seen by the 50B. The 3.008 English CE target is a scratch-training target; here CE measures retention, and T+replay comes closest (3.083). Cost: 26.5 of 30 GPU-hours (3.8 for the post hoc run) and 8.89 of 10~\$. Checkpoints, commands and the full report are in~\cite{repo}.
