@@ -2,7 +2,8 @@
 
 Files behind the 5–8 minute talk. The slides are edited in a claude.ai Slides artifact (shared
 by William); `deck/` is a copy of it, taken on 2026-12-16 from artifact version
-`1797427243-abb8` (every file's SHA256 matched the online copy).
+`1797427243-abb8` (every file's SHA256 matched the online copy); `slides/blind.html` updated on
+2026-12-17 to artifact version `1797503920-b873` (T+replay added, labelled post hoc and not blind).
 
 | File | What it is |
 |---|---|

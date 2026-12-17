@@ -2,13 +2,14 @@
 <p class="eyebrow">Blind grading</p>
 <h2>Read by people: R1+replay writes the best Italian</h2>
 <p class="lead" style="margin-top:20px;font-size:28px">20 frozen prompts (12 Italian, 8 English), 4 outputs each per model: 320 outputs, shuffled, graded by two of us without knowing the model.</p>
-<div class="row" style="margin-top:44px;gap:80px">
+<div class="row" style="margin-top:32px;gap:80px">
 <div class="col" style="flex:1;gap:20px">
 <p style="font-size:28px;font-weight:600">Italian prompts: grammatical Italian (of 48)</p>
 <div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;">R0</p><div class="bar" style="width:18px;background:#8A8F98"></div><p style="font-size:27px;">2</p></div>
 <div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;">R1</p><div class="bar" style="width:376px;background:var(--blue)"></div><p style="font-size:27px;">42</p></div>
 <div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;font-weight:600;">R1+replay</p><div class="bar" style="width:403px;background:var(--blue)"></div><p style="font-size:27px;font-weight:600;">45</p></div>
 <div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;">T</p><div class="bar" style="width:170px;background:var(--verm)"></div><p style="font-size:27px;">19</p></div>
+<div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;color:var(--muted)">T+replay*</p><div class="bar" style="width:116px;background:repeating-linear-gradient(135deg,var(--verm) 0 10px,#E8A77C 10px 20px)"></div><p style="font-size:27px;color:var(--muted)">13</p></div>
 </div>
 <div class="col" style="flex:1;gap:20px">
 <p style="font-size:28px;font-weight:600">English prompts: answer stays in English (of 32)</p>
@@ -16,13 +17,15 @@
 <div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;">R1</p><div class="bar" style="width:376px;background:var(--blue)"></div><p style="font-size:27px;">28</p></div>
 <div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;font-weight:600;">R1+replay</p><div class="bar" style="width:430px;background:var(--blue)"></div><p style="font-size:27px;font-weight:600;">32</p></div>
 <div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;">T</p><div class="bar" style="width:94px;background:var(--verm)"></div><p style="font-size:27px;">7</p></div>
+<div class="row" style="gap:18px;align-items:center"><p style="width:170px;font-size:27px;color:var(--muted)">T+replay*</p><div class="bar" style="width:323px;background:repeating-linear-gradient(135deg,var(--verm) 0 10px,#E8A77C 10px 20px)"></div><p style="font-size:27px;color:var(--muted)">24</p></div>
 </div>
 </div>
+<p class="note" style="margin-top:14px;font-size:22px">* T+replay: trained and graded later, <b>not blind</b> (18 disagreements settled by an AI tie-breaker). Post hoc, a rough guide only.</p>
 <div class="spacer"></div>
 <div class="card in" style="--i:0;padding:26px 34px;gap:10px">
 <p style="font-size:25px;color:var(--ink)"><b>“Le principali cause del riscaldamento globale sono”</b></p>
 <p style="font-size:24px"><b>R0:</b> dei sistemi di l'internationale, e la sistema de la sistema de la sistema…</p>
 <p style="font-size:24px"><b>R1+replay:</b> il cambiamento climatico, l’inquinamento atmosferico e l’inquinamento atmosferico…</p>
 </div>
-<aside>Speaker 2 (about 45 s). Loss numbers are abstract, so we also read what the models write. We gave every model the same 20 prompts, 12 in Italian and 8 in English, and generated four continuations each. We shuffled the 320 outputs and two of us graded them without knowing which model wrote them. On the left, Italian prompts: the original model writes grammatical Italian only twice out of 48; R1 plus replay does it 45 times, the best of all. On the right, English prompts: does the model keep answering in English? R1 plus replay always does. T, tables only, switches to Italian in most English answers: only 7 of 32 stay English. The example at the bottom shows the difference on one Italian prompt.</aside>
+<aside>Speaker 2 (about 45 s). Loss numbers are abstract, so we also read what the models write. We gave every model the same 20 prompts, 12 in Italian and 8 in English, and generated four continuations each. We shuffled the 320 outputs and two of us graded them without knowing which model wrote them. On the left, Italian prompts: the original model writes grammatical Italian only twice out of 48; R1 plus replay does it 45 times, the best of all. On the right, English prompts: does the model keep answering in English? R1 plus replay always does. T, tables only, switches to Italian in most English answers: only 7 of 32 stay English. The striped bars are T plus replay, which we trained later and graded afterwards, not blind, so they are only a rough guide: replay keeps it in English much more often, 24 of 32, but its Italian stays weak, 13 of 48, like T. The example at the bottom shows the difference on one Italian prompt.</aside>
 </section>
