@@ -1,0 +1,31 @@
+<section id="data" class="alt">
+<p class="eyebrow">Data and starting point</p>
+<h2>Clean Italian data, and a model that splits Italian badly</h2>
+<div class="row" style="margin-top:44px;gap:64px;flex:1">
+<div class="col" style="flex:1;gap:26px">
+<p style="font-size:30px;font-weight:600">What we trained on</p>
+<p style="font-size:27px"><b>Italian:</b> FineWeb2 <span style="font-family:monospace;font-size:24px">ita_Latn</span>, pinned revision. 1.2B tokens built, 1B used per run.</p>
+<p style="font-size:27px"><b>Dev 2.5M / test 5.0M tokens</b> from FineWeb2's held-out test split, never used for training.</p>
+<p style="font-size:27px"><b>Removed from training:</b> 68 documents sharing a URL with the test split, and 6 containing HellaSwag-ita text (13-word overlap check against all four Italian benchmarks).</p>
+<p style="font-size:27px"><b>English replay:</b> the next 250M tokens of the course's English stream, disjoint from the frozen validation set.</p>
+</div>
+<div class="col" style="width:820px;gap:26px">
+<p style="font-size:30px;font-weight:600">R0's problems with Italian</p>
+<div class="card in" style="--i:0;padding:28px 34px;gap:18px">
+<p style="font-size:26px;color:var(--ink)">English tokenizer: Italian words break into pieces</p>
+<div style="display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:center;font-size:26px">
+<span>because</span><span><span class="tk">because</span></span>
+<span>perché</span><span><span class="tk">perch</span><span class="tk">é</span></span>
+<span>città</span><span><span class="tk">cit</span><span class="tk">t</span><span class="tk">à</span></span>
+<span>è</span><span><span class="tk">byte 1</span><span class="tk">byte 2</span></span>
+</div>
+</div>
+<div class="row" style="gap:24px">
+<div class="card in" style="--i:1;flex:1;padding:26px 30px;gap:8px"><p class="big verm" style="font-size:72px">1.7×</p><p style="font-size:24px">tokens for the same text (2.76 vs 4.67 bytes per token)</p></div>
+<div class="card in" style="--i:2;flex:1;padding:26px 30px;gap:8px"><p class="big verm" style="font-size:72px">57%</p><p style="font-size:24px">of accented letters split across two tokens (English: 7.5%)</p></div>
+</div>
+<p class="in" style="--i:3;font-size:26px;color:var(--muted)">Start: Italian test loss 4.22 nats/token (English 2.80); 2 of 48 Italian outputs grammatical.</p>
+</div>
+</div>
+<aside>Speaker 1 (about 45 s). First, the data. Our Italian comes from FineWeb2, a public web corpus, at a fixed version. Development and test sets come from its held-out split, and we removed every training document that shares a web address with that split or contains text from the Italian benchmarks. The English replay data is new English text from the course stream, separate from the validation set. Now the starting model, R0. It keeps its English tokenizer, so Italian words break into pieces: "because" is one token, "perché" is two, "città" is three, and an accented letter like "è" is cut into two raw bytes. Italian costs 1.7 times more tokens for the same text. So R0 starts with a high Italian loss and almost never writes grammatical Italian.</aside>
+</section>
