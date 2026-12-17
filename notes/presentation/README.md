@@ -17,6 +17,8 @@ artifact version `1797505782-be34`.
 | `data/lr_schedule.csv`, `data/lr_pilots.csv` | Logged learning rate of the four 1B-token runs (identical, checked by the script) and the final validation of the five 150M-token LR pilots. |
 | `token_explorer/index.html` | Interactive token-geometry explorer (2D PCA, exact L2 vs rotation, false friends) for R1, R1+replay, T and T+replay. |
 | `token_explorer/data.json` | The data of that explorer. |
+| `token_3d/index.html`, `token_3d/data.json` | Interactive 3D token trajectories (shared 3D PCA) for R1, R1+replay and T, in the slide palette, with a light/dark switch. |
+| `token_3d/build_from_run.py` | Rebuilds `token_3d/` from `runs/token_trajectories.html`: restyles the page and copies its data unchanged. |
 
 R1+replay is the run called **R2** in `notes/LEDGER.md` and the run folders; the slides and
 the LaTeX report use the clearer name.
@@ -59,7 +61,11 @@ python3 -m http.server 8000 --directory notes/presentation/token_explorer
 ```
 
 then open <http://localhost:8000>. It needs internet access once, to load Plotly 2.35.2 from
-cdn.plot.ly.
+cdn.plot.ly. The 3D page works the same way, with `notes/presentation/token_3d`.
+
+Online copies (claude.ai artifacts, linked from the appendix slides): 2D explorer
+<https://claude.ai/artifact/4cVtieYL8ksfa6HyqyspQF>, 3D trajectories
+<https://claude.ai/artifact/8fiHi49Rs1erzev3rsLwTv>.
 
 ## Provenance and limits
 
@@ -74,3 +80,8 @@ cdn.plot.ly.
   Until it is added, treat these numbers as an illustration, not as evidence.
 - `index.html` is an edited copy of that page: R2 shown as R1+replay, the slide palette,
   data moved to `data.json`, the PNG button removed.
+- `token_3d/data.json` is the `DATA` object of `runs/token_trajectories.html` (not in git),
+  extracted unchanged by `token_3d/build_from_run.py` (checked equal after parsing); source
+  file SHA256 `fff50565d2d7e8b068dd87267e1e19b2fbebae62aa93b7b89a3416c73c960789`. Same
+  limits as above: exploratory, 120 tokens, the 3 PCA axes are approximate, and T+replay is
+  not in this view. The page only changes colours, theme and run names (R2 shown as R1+replay).
