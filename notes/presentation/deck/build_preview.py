@@ -27,6 +27,7 @@ BLOBS = {
     "89e1da29d88d90914bc877ae60cf2682": "pca_ie_4runs.png",
     "b3afa055f0457dee6120d55b4e0e7c5e": "l2rot_tok_all.png",
     "c8fe59a0182eba945fe68eb9d2d19331": "l2rot_ple_all.png",
+    "4405f15f4269f33c57f5f670a74ce2aa": "lr_schedule.png",
 }
 
 BASE_CSS = """

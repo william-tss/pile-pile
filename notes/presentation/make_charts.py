@@ -1,7 +1,8 @@
 """Charts for the HTML presentation, drawn from the report's committed data.
 
 Inputs: notes/report/latex/fig_curves.csv and fig_tradeoff.csv (report figures),
-notes/presentation/token_explorer/data.json (data of the exploratory token analysis).
+notes/presentation/token_explorer/data.json (data of the exploratory token analysis),
+notes/presentation/data/lr_schedule.csv and lr_pilots.csv (from extract_training_logs.py).
 Usage: .venv/bin/python notes/presentation/make_charts.py <output-dir>
 Run from the repository root with .venv/bin/python.
 """
@@ -233,6 +234,54 @@ for ff_name, ff_size, ff_cols in (("ff_4runs.png", (15.5, 7.2), 5), ("ff_4runs_m
   fig.legend(loc="outside upper center", ncol=ff_cols, fontsize=17, handletextpad=0.2, columnspacing=1.0)
   save(fig, ff_name)
 print("v2 ok")
+
+# ---- learning rate: the schedule all runs used, and the pilots that chose its peak ----
+# Data: notes/presentation/data/*.csv, written from the run logs by extract_training_logs.py.
+sched = list(csv.DictReader(open(ROOT / "notes/presentation/data/lr_schedule.csv")))
+pil = list(csv.DictReader(open(ROOT / "notes/presentation/data/lr_pilots.csv")))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.4), layout="constrained",
+                               gridspec_kw={"width_ratios": [1.25, 1]})
+t = [0] + [int(x["tokens"]) / 1e6 for x in sched]
+ax1.plot(t, [0] + [float(x["muon_lr"]) * 1e4 for x in sched], color=BLUE,
+         label="Muon: hidden matrices (R1, R1+replay)")
+ax1.plot(t, [0] + [float(x["adamw_lr"]) * 1e4 for x in sched], color=INK,
+         label="AdamW: token tables and the rest (all runs)")
+tot = int(sched[-1]["tokens"]) / 1e6
+ax1.axvspan(0.8 * tot, tot, color=GRID, alpha=0.6, lw=0)
+ax1.text(0.9 * tot, 9.15, "linear decay\nlast 20%", ha="center", va="top", fontsize=16, color=MUTED)
+ax1.text(0.42 * tot, 9.15, "constant peak", ha="center", va="top", fontsize=16, color=MUTED)
+ax1.annotate("warm-up: 10M tokens (62 steps)", (12, 7.0), xytext=(45, 7.0), fontsize=16, color=MUTED, va="center",
+             arrowprops=dict(arrowstyle="-", color=MUTED, lw=1.2))
+ax1.set_xlim(0, tot)
+ax1.set_ylim(0, 9.5)
+ax1.set_xlabel("training tokens (millions)")
+ax1.set_ylabel("learning rate (× 10⁻⁴)")
+ax1.legend(loc="lower left", bbox_to_anchor=(0.0, 0.08), fontsize=16)
+ax1.set_title("SCHEDULE", loc="left", fontsize=26, color=INK, pad=34, weight="bold")
+ax1.text(0, 1.03, "logged values, identical in all four runs", transform=ax1.transAxes,
+         fontsize=17, color=MUTED, va="bottom")
+for x in pil:
+    full = x["train_only"] == "all"
+    c, mk = (BLUE, "o") if full else (VERM, "s")
+    chosen = x["run"] in ("pilot_f", "tpilot_1x")
+    px, py = float(x["dev_ita_loss"]), float(x["val_eng_loss"])
+    ax2.plot(px, py, mk, ms=15, color=c, mec=INK if chosen else c, mew=3 if chosen else 0, zorder=3)
+    lr = float(x["adamw_lr"])
+    lab = f"{float(x['lr_scale']):g}×  ({lr * 1e4:g}e-4)" if lr < 1e-3 else f"{float(x['lr_scale']):g}×  ({lr * 1e3:g}e-3)"
+    lab = lab + ("  used" if chosen else "")
+    ax2.annotate(lab, (px, py), xytext=(14, 0), textcoords="offset points", va="center",
+                 fontsize=16, color=INK, weight="bold" if chosen else "normal")
+ax2.plot([], [], "o", ms=13, color=BLUE, label="all parameters")
+ax2.plot([], [], "s", ms=13, color=VERM, label="token tables only")
+ax2.legend(loc="upper right", fontsize=16)
+ax2.set_xlim(2.1, 3.25)
+ax2.set_ylim(3.35, 4.55)
+ax2.set_xlabel("Italian dev loss (lower = better)")
+ax2.set_ylabel("English val loss (higher = more forgetting)")
+ax2.set_title("PILOTS", loc="left", fontsize=26, color=INK, pad=34, weight="bold")
+ax2.text(0, 1.03, "150M Italian tokens each; label = peak scale (AdamW rate)", transform=ax2.transAxes,
+         fontsize=17, color=MUTED, va="bottom")
+save(fig, "lr_schedule.png")
 
 # ---- numbers quoted on the token slide (final checkpoints, input token table) ----
 tok = D["spaces"]["token_embedding"]["runs"]

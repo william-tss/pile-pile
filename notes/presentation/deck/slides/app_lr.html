@@ -1,0 +1,8 @@
+<section id="app_lr" class="alt">
+<p class="eyebrow">Appendix · training settings</p>
+<h2 style="font-size:52px">One learning-rate schedule for every run, chosen by pilots</h2>
+<img src="/_blob/4405f15f4269f33c57f5f670a74ce2aa" alt="Left: learning rate against training tokens, identical in all four runs: warm-up over 10 million tokens, constant peak (Muon 8e-4, AdamW 6e-4), linear decay to zero over the last 20 percent. Right: Italian dev loss against English validation loss for five 150-million-token pilots: all parameters at 0.25, 0.5 and 1 times the peak rate, and token tables only at 1 and 2 times; the 1 times runs are marked as used." style="width:1664px;height:610px;object-fit:contain;margin-top:24px">
+<div class="spacer"></div>
+<p class="note">Rule fixed in the proposal: the lowest Italian dev loss wins (1×). T reused that rate; the tables-only pilot at 2× learned more Italian and forgot more English, so T's rate was not tuned for tables.</p>
+<aside>Backup. All four runs used the same schedule: a short warm-up, a long constant peak, and a linear decay to zero over the last fifth. Full-model runs use two optimizers: Muon for the big matrices inside the blocks and AdamW for everything else, including the token tables. T and T plus replay train only the tables, so they use AdamW alone. The peak was picked by three short pilots on all parameters, with the rule written before: lowest Italian loss wins, which was the highest rate. Higher rates learn more Italian and forget more English. We kept the same rate for T; a tables-only pilot at twice the rate was better on Italian, so T's share of the gain is probably a little underestimated.</aside>
+</section>

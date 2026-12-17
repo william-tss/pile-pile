@@ -4,7 +4,8 @@ Files behind the 5–8 minute talk. The slides are edited in a claude.ai Slides 
 by William); `deck/` is a copy of it, taken on 2026-12-16 from artifact version
 `1797427243-abb8` (every file's SHA256 matched the online copy); `slides/blind.html` and
 `slides/takeaways.html` updated on 2026-12-17 to artifact version `1797504235-3fad` (T+replay added,
-labelled post hoc; on the blind slide also not blind).
+labelled post hoc; on the blind slide also not blind). The appendix slides `app_lr` and `app_settings` were added in
+artifact version `1797505782-be34`.
 
 | File | What it is |
 |---|---|
@@ -12,6 +13,8 @@ labelled post hoc; on the blind slide also not blind).
 | `deck/deck.json`, `deck/deck.css`, `deck/slides/*.html` | The slide deck: order and sections, shared style, one HTML file per slide (speaker notes in each `<aside>`). |
 | `deck/build_preview.py` | Builds an offline HTML preview of all slides with their notes, and regenerates `SPEAKER_NOTES.md`. |
 | `make_charts.py` | Draws every chart image used in the slides, from data already in the repository. |
+| `extract_training_logs.py` | Writes `data/lr_schedule.csv` and `data/lr_pilots.csv` from the run logs in `runs/` (not in git), for the learning-rate appendix chart. |
+| `data/lr_schedule.csv`, `data/lr_pilots.csv` | Logged learning rate of the four 1B-token runs (identical, checked by the script) and the final validation of the five 150M-token LR pilots. |
 | `token_explorer/index.html` | Interactive token-geometry explorer (2D PCA, exact L2 vs rotation, false friends) for R1, R1+replay, T and T+replay. |
 | `token_explorer/data.json` | The data of that explorer. |
 
@@ -24,8 +27,8 @@ the LaTeX report use the clearer name.
 .venv/bin/python notes/presentation/make_charts.py /tmp/slide_charts
 ```
 
-Inputs: `notes/report/latex/fig_curves.csv`, `notes/report/latex/fig_tradeoff.csv` and
-`token_explorer/data.json`. The script also prints the numbers quoted on the token slide
+Inputs: `notes/report/latex/fig_curves.csv`, `notes/report/latex/fig_tradeoff.csv`,
+`data/lr_schedule.csv`, `data/lr_pilots.csv` and `token_explorer/data.json`. The script also prints the numbers quoted on the token slide
 (mean L2 shift and mean 1 − cos of the 40 Italian and 40 English tokens, final checkpoints,
 input token table).
 
