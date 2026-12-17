@@ -1,0 +1,49 @@
+{
+  "models": {
+    "T+replay": {
+      "directory": "runs/eval/t_replay",
+      "checkpoint_sha256": "91bc23800b9968dec84cf378d89db3f55792ae07f8855a8d701f966ad1a29b14"
+    }
+  },
+  "scores": {
+    "T+replay": {
+      "en": {
+        "outputs": 32,
+        "language_yes": 24,
+        "grammar_yes": 20,
+        "loop_yes": 11,
+        "language_yes_share": 0.75,
+        "grammar_yes_share": 0.625,
+        "loop_yes_share": 0.34375,
+        "coherence_mean": 1.75,
+        "coherence_counts": {
+          "1": 15,
+          "2": 10,
+          "3": 7
+        }
+      },
+      "it": {
+        "outputs": 48,
+        "language_yes": 48,
+        "grammar_yes": 13,
+        "loop_yes": 6,
+        "language_yes_share": 1.0,
+        "grammar_yes_share": 0.2708333333333333,
+        "loop_yes_share": 0.125,
+        "coherence_mean": 1.4583333333333333,
+        "coherence_counts": {
+          "1": 28,
+          "2": 18,
+          "3": 2
+        }
+      }
+    }
+  },
+  "agreement_before_discussion": {
+    "language": 0.975,
+    "grammar": 0.9125,
+    "coherence": 0.8375,
+    "loop": 0.9875
+  },
+  "note": "qualitative check; few outputs per cell, so small differences are not meaningful"
+}

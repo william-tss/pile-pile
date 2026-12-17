@@ -1,0 +1,16 @@
+<section id="backup" class="alt">
+<p class="eyebrow">Backup · final evaluation</p>
+<h2>All the numbers, in one table</h2>
+<table style="font-size:30px;margin-top:44px;width:100%">
+<tr><th style="width:20%">Model</th><th style="text-align:right">Italian test loss</th><th style="text-align:right">Gain G</th><th style="text-align:right">English loss</th><th style="text-align:right">Forgetting F</th><th style="text-align:right">ARC-Easy (en)</th></tr>
+<tr><td>R0 (start)</td><td style="text-align:right">4.216</td><td style="text-align:right">–</td><td style="text-align:right">2.796</td><td style="text-align:right">–</td><td style="text-align:right">0.584</td></tr>
+<tr><td>R1</td><td style="text-align:right">1.916</td><td style="text-align:right">2.299</td><td style="text-align:right">4.434</td><td style="text-align:right">1.637</td><td style="text-align:right">0.326</td></tr>
+<tr><td><b>R1+replay (final)</b></td><td style="text-align:right"><b>1.931</b></td><td style="text-align:right"><b>2.285</b></td><td style="text-align:right"><b>3.289</b></td><td style="text-align:right"><b>0.492</b></td><td style="text-align:right"><b>0.468</b></td></tr>
+<tr><td>T</td><td style="text-align:right">2.561</td><td style="text-align:right">1.655</td><td style="text-align:right">4.400</td><td style="text-align:right">1.603</td><td style="text-align:right">0.359</td></tr>
+<tr><td>B</td><td style="text-align:right">4.085</td><td style="text-align:right">0.130</td><td style="text-align:right">2.912</td><td style="text-align:right">0.116</td><td style="text-align:right">–</td></tr>
+<tr><td>T+replay (post hoc)</td><td style="text-align:right">2.586</td><td style="text-align:right">1.630</td><td style="text-align:right">3.083</td><td style="text-align:right">0.286</td><td style="text-align:right">0.529</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="note">CPU fp32 evaluation, one seed per model; losses in nats per token, G and F relative to R0. Italian loss 4.216 → 1.916 is 2.21 → 1.00 bits per byte. R1+replay is called R2 in the report and repository. Full report, code and ledger: github.com/william-tss/pile-pile</p>
+<aside>Backup slide for questions. Likely questions: why only one seed (budget: 26.5 of 30 GPU-hours); why English loss does not return to 2.80 (replay slows forgetting but the model still moves towards Italian); why the Italian benchmarks move only a little (HellaSwag-ita, ARC-Easy-ita and XCOPA-it gains are modest but significant; ItaCoLA does not separate the models).</aside>
+</section>

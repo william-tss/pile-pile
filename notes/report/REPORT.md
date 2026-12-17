@@ -304,7 +304,8 @@ T's (HellaSwag-ita 0.2939, ARC-Easy-ita 0.3009, XCOPA-it 0.510, ItaCoLA MCC 0.01
 difference from T on HellaSwag-ita and ARC-Easy-ita.
 
 Limits: one seed; T's learning rate, not tuned for the tables; D_E comes from pilots that trained all
-parameters; the run is not in the blind grading, which was already closed. Sources:
+parameters; the run is not in the blind grading, which was already closed (it was graded later and
+not blind, see Frozen prompts below). Sources:
 `notes/day3/README.md`, `notes/results/t_replay_summary.json`, `notes/results/analysis/t_replay_vs_t.json`
 (question 1's script, so its key `r1` means T and `r2` means `t_replay`); ledger rows `t_replay`,
 `eval-t-replay-final`, `analysis-t-replay`.
@@ -324,6 +325,7 @@ Italian (48 outputs) / English (32 outputs):
 | R1 | 48 / 28 | 42 / 15 | 3 / 13 | 2.48 / 1.53 |
 | R2 | 48 / 32 | 45 / 30 | 0 / 10 | 2.63 / 1.75 |
 | T | 48 / 7 | 19 / 3 | 3 / 8 | 1.60 / 1.44 |
+| `t_replay` (post hoc, not blind) | 48 / 24 | 13 / 20 | 6 / 11 | 1.46 / 1.75 |
 
 The generations agree with the losses. R0 answers Italian prompts in Italian only about half the
 time and almost never grammatically. R1 and R2 write grammatical, mostly coherent Italian. English
@@ -334,6 +336,16 @@ in English, which fits tables that move the vocabulary more than the grammar.
 This is a small qualitative check (12 Italian and 8 English prompts, one generation setting), so
 only the large differences above should be read; per-item grades, notes and texts are in
 `notes/blind_grading/agreed.csv`.
+
+`t_replay` was trained after this grading closed, so its 80 outputs were graded separately on
+2026-12-17 with the same rubric and tools, by the same two team members, **not blind** (every row came
+from one known model). Agreement before discussion: language 0.975, grammar 0.9125, coherence
+0.8375, loop 0.9875; the 18 disagreements were settled by an AI tie-breaker (a Claude subagent) at
+the team's request, each with a written reason (`notes/blind_grading/t_replay/README.md`,
+`scores.json`; ledger rows `grading-sheets-t-replay`, `grading-t-replay`). Replay keeps it in English
+far more often than T (24 against 7 of 32 English continuations), while its Italian grammar stays
+low (13 of 48, T 19). Being graded on another day, unblinded, it is only a rough comparison: read the
+large English difference, not the Italian one.
 
 Examples, drawn at random after unblinding (2 Italian and 1 English prompt, seed 1234; greedy
 output, cut at about 90 characters; agreed grades language / grammar / coherence / loop; full texts

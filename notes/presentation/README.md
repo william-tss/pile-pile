@@ -1,0 +1,76 @@
+# Presentation material
+
+Files behind the 5–8 minute talk. The slides are edited in a claude.ai Slides artifact (shared
+by William); `deck/` is a copy of it, taken on 2026-12-16 from artifact version
+`1797427243-abb8` (every file's SHA256 matched the online copy); `slides/blind.html` and
+`slides/takeaways.html` updated on 2026-12-17 to artifact version `1797504235-3fad` (T+replay added,
+labelled post hoc; on the blind slide also not blind). The appendix slides `app_lr` and `app_settings` were added in
+artifact version `1797505782-be34`.
+
+| File | What it is |
+|---|---|
+| `deck/SPEAKER_NOTES.md` | **What to say on each slide**: speaker, timing and text, generated from the slides. |
+| `deck/deck.json`, `deck/deck.css`, `deck/slides/*.html` | The slide deck: order and sections, shared style, one HTML file per slide (speaker notes in each `<aside>`). |
+| `deck/build_preview.py` | Builds an offline HTML preview of all slides with their notes, and regenerates `SPEAKER_NOTES.md`. |
+| `make_charts.py` | Draws every chart image used in the slides, from data already in the repository. |
+| `extract_training_logs.py` | Writes `data/lr_schedule.csv` and `data/lr_pilots.csv` from the run logs in `runs/` (not in git), for the learning-rate appendix chart. |
+| `data/lr_schedule.csv`, `data/lr_pilots.csv` | Logged learning rate of the four 1B-token runs (identical, checked by the script) and the final validation of the five 150M-token LR pilots. |
+| `token_explorer/index.html` | Interactive token-geometry explorer (2D PCA, exact L2 vs rotation, false friends) for R1, R1+replay, T and T+replay. |
+| `token_explorer/data.json` | The data of that explorer. |
+
+R1+replay is the run called **R2** in `notes/LEDGER.md` and the run folders; the slides and
+the LaTeX report use the clearer name.
+
+## Draw the charts
+
+```bash
+.venv/bin/python notes/presentation/make_charts.py /tmp/slide_charts
+```
+
+Inputs: `notes/report/latex/fig_curves.csv`, `notes/report/latex/fig_tradeoff.csv`,
+`data/lr_schedule.csv`, `data/lr_pilots.csv` and `token_explorer/data.json`. The script also prints the numbers quoted on the token slide
+(mean L2 shift and mean 1 − cos of the 40 Italian and 40 English tokens, final checkpoints,
+input token table).
+
+## Preview the slides offline
+
+```bash
+.venv/bin/python notes/presentation/make_charts.py /tmp/slide_charts
+.venv/bin/python notes/presentation/deck/build_preview.py /tmp/slide_charts /tmp/deck.html
+open /tmp/deck.html
+```
+
+The slide images point at artifact blobs (`/_blob/<id>`); the preview swaps each one for the
+chart of the same name (the mapping is `BLOBS` in `build_preview.py`; each blob's SHA256 equals
+the PNG that `make_charts.py` draws). Fonts load from Google Fonts. After editing the notes in a
+slide, refresh the notes file with
+`.venv/bin/python notes/presentation/deck/build_preview.py --notes notes/presentation/deck/SPEAKER_NOTES.md`.
+
+The notes add up to about 9.5 minutes (Speaker 1 ≈ 3.5, Speaker 2 ≈ 2.8, Speaker 3 ≈ 3.3),
+above the 8-minute limit: trim in rehearsal (first candidate: move `falsefriends` to the
+appendix).
+
+## Open the token explorer
+
+The page loads `data.json`, which browsers refuse from `file://`, so serve the folder:
+
+```bash
+python3 -m http.server 8000 --directory notes/presentation/token_explorer
+```
+
+then open <http://localhost:8000>. It needs internet access once, to load Plotly 2.35.2 from
+cdn.plot.ly.
+
+## Provenance and limits
+
+- **Exploratory, not a pre-registered metric.** 120 hand-picked tokens (40 Italian, 40 English,
+  25 shared/punctuation/numbers, 15 accent byte fragments), the R0, 25/50/75% and final
+  checkpoints of each run, both embedding tables. The 2D PCA keeps 34.7% + 3.7% of the
+  variance (input token table); the L2 and cosine values are exact (640-d and 1152-d).
+- `data.json` is the `DATA` object of `runs/token_trajectories_2d.html` (not in git, as all
+  of `runs/`), extracted unchanged; source file SHA256
+  `4a1ab8c4ed516ed541f6f95025599a80045f854a1d376143ad55911765b03821`.
+- **The script that computed this data from the checkpoints is not in the repository.**
+  Until it is added, treat these numbers as an illustration, not as evidence.
+- `index.html` is an edited copy of that page: R2 shown as R1+replay, the slide palette,
+  data moved to `data.json`, the PNG button removed.

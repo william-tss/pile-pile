@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Token geometry explorer</title>
+<meta name="claude:search" content="Interactive explorer of how token embeddings of a small language model move during continued pretraining on Italian. Switch between a 2D PCA map, exact distance versus rotation, and false-friend words, for four runs in a 2 by 2 grid, and step through training with a slider. Dark scatter plots with hover details.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #14213D; --panel: #1B2A4A; --border: #33456B; --text: #FAF8F3;
+    --muted: #B8BFCC; --btn: #1B2A4A; --btn-hover: #33456B; --accent: #3A9AD9;
+  }
+  body.light {
+    --bg: #FAF8F3; --panel: #EFEBE1; --border: #E4E1D8; --text: #14213D;
+    --muted: #5B6475; --btn: #FAF8F3; --btn-hover: #E4E1D8; --accent: #0072B2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh;
+  }
+  header {
+    padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  header h1 { margin: 0; font-size: 15.5px; font-weight: 600; }
+  header .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; }
+  .tab-group { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .tab-btn {
+    background: var(--btn); color: var(--text); border: none; border-right: 1px solid var(--border);
+    padding: 6px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn:hover { background: var(--btn-hover); }
+  .tab-btn.active { background: var(--accent); color: #fff; }
+  button.ctrl, select {
+    background: var(--btn); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 10px; font-size: 12.5px; cursor: pointer;
+  }
+  button.ctrl:hover, select:hover { background: var(--btn-hover); }
+  button.ctrl.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  label { display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
+  .slider-wrap { display: inline-flex; align-items: center; gap: 7px; background: var(--bg); padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border); }
+  #stepLabel { min-width: 78px; font-weight: 600; color: var(--accent); }
+  #plot { flex: 1; min-height: 0; }
+  footer {
+    padding: 7px 18px; background: var(--panel); border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px;
+  }
+</style>
+</head>
+<body class="light">
+<header>
+  <div>
+    <h1>MiniPLE track F: token geometry, R1 / R1+replay vs T / T+replay</h1>
+    <div id="subtitle" class="sub">Shared 2D PCA · Procrustes-aligned to R0 · Hover any point for exact metrics</div>
+  </div>
+  <div class="controls">
+    <div class="tab-group">
+      <button class="tab-btn active" data-tab="pca">1. 2D PCA (2×2)</button>
+      <button class="tab-btn" data-tab="l2rot">2. Exact L2 vs Rotation</button>
+      <button class="tab-btn" data-tab="ff">3. False Friends Crossover</button>
+    </div>
+    <select id="spaceSelect">
+      <option value="token_embedding">token_embedding (640d)</option>
+      <option value="ple_embedding">ple_embedding (1152d)</option>
+    </select>
+    <div class="slider-wrap">
+      <button id="playBtn" class="ctrl">▶ Play</button>
+      <input id="stepSlider" type="range" min="0" max="4" step="1" value="4" />
+      <span id="stepLabel">100% (1B)</span>
+    </div>
+    <label><input id="showLabels" type="checkbox" checked /> Labels</label>
+    <label><input id="showTrails" type="checkbox" checked /> Trails</label>
+    <button id="themeBtn" class="ctrl" title="Switch light/dark theme">🌙 Dark</button>
+  </div>
+</header>
+<div id="plot"><p id="loading" style="padding:24px;color:var(--muted)">Loading data…</p></div>
+<footer>
+  <span id="footerHint">Hollow ring = R0 (50B English) · Line = 25/50/75% · Filled dot = current step · Click legend items to isolate a category.</span>
+  <span>Exploratory analysis, 120 tokens. R1+replay is called R2 in the report ledger.</span>
+</footer>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+let DATA = null;
+const RUN_KEYS = ["R1", "R2", "T", "T+Replay"];
+const PANEL_POS = [
+  { x: 0.235, y: 1.035 },  // top-left: R1
+  { x: 0.765, y: 1.035 },  // top-right: R1+replay
+  { x: 0.235, y: 0.455 },  // bottom-left: T
+  { x: 0.765, y: 0.455 },  // bottom-right: T+Replay
+];
+const COLORS = {
+  "Italian": "#009E73",
+  "English": "#CC79A7",
+  "Shared / Punct / Num": "#8A8F98",
+  "Accented / Byte fragments": "#E69F00"
+};
+const FF_COLORS = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#8A8F98", "#14213D"];
+const RUN_COLORS = ["#0072B2", "#0072B2", "#D55E00", "#D55E00"];
+
+let currentTab = "pca";
+let currentSpace = "token_embedding";
+let currentStep = 4;
+let isLight = true;
+let playTimer = null;
+
+function themeColors() {
+  return isLight
+    ? { bg: "#FAF8F3", grid: "#E4E1D8", zero: "#8A8F98", text: "#14213D", ringFill: "#FAF8F3" }
+    : { bg: "#14213D", grid: "#27375A", zero: "#5B6475", text: "#FAF8F3", ringFill: "#14213D" };
+}
+
+function render() {
+  const th = themeColors();
+  const showLabels = document.getElementById("showLabels").checked;
+  const showTrails = document.getElementById("showTrails").checked;
+  document.getElementById("stepLabel").textContent = DATA.steps[currentStep];
+  document.getElementById("spaceSelect").style.display = currentTab === "ff" ? "none" : "inline-block";
+
+  const traces = [];
+  const annotations = [];
+  const shapes = [];
+  let xTitle = "", yTitle = "";
+  let xRange = null, yRange = null;
+
+  if (currentTab === "pca") {
+    const sp = DATA.spaces[currentSpace];
+    const ev = sp.explained_variance;
+    xTitle = `PC1 (${ev[0]}%)`; yTitle = `PC2 (${ev[1]}%)`;
+    xRange = sp.bounds[0]; yRange = sp.bounds[1];
+    document.getElementById("subtitle").textContent =
+      `Shared 2D PCA (${currentSpace}): PC1 ${ev[0]}% + PC2 ${ev[1]}% = ${(ev[0]+ev[1]).toFixed(1)}% variance · 2×2 factorial grid (top: full model, bottom: tables only; left: 0% replay, right: 10% replay)`;
+
+    RUN_KEYS.forEach((rname, rIdx) => {
+      const axNum = rIdx === 0 ? "" : String(rIdx + 1);
+      const rd = sp.runs[rname];
+      annotations.push({
+        text: `<b>${DATA.run_labels[rname]}</b>`,
+        x: PANEL_POS[rIdx].x, y: PANEL_POS[rIdx].y, xref: "paper", yref: "paper",
+        xanchor: "center", showarrow: false, font: { size: 14, color: isLight ? RUN_COLORS[rIdx] : th.text }
+      });
+
+      for (const cat of DATA.categories) {
+        const color = COLORS[cat];
+        const idxs = [];
+        DATA.tokens.forEach((t, i) => { if (t.category === cat) idxs.push(i); });
+
+        if (showTrails && currentStep > 0) {
+          const lx = [], ly = [];
+          for (const i of idxs) {
+            for (let s = 0; s <= currentStep; s++) {
+              lx.push(rd.xy[s][i][0]); ly.push(rd.xy[s][i][1]);
+            }
+            lx.push(null); ly.push(null);
+          }
+          traces.push({
+            type: "scattergl", mode: "lines", xaxis: "x" + axNum, yaxis: "y" + axNum,
+            name: cat, legendgroup: cat, showlegend: false,
+            x: lx, y: ly, hoverinfo: "skip",
+            line: { color, width: 1.8 }, opacity: 0.45
+          });
+        }
+
+        if (currentStep > 0) {
+          traces.push({
+            type: "scatter", mode: "markers", xaxis: "x" + axNum, yaxis: "y" + axNum,
+            name: cat, legendgroup: cat, showlegend: false,
+            x: idxs.map(i => rd.xy[0][i][0]), y: idxs.map(i => rd.xy[0][i][1]),
+            hoverinfo: "skip",
+            marker: { size: 5, color: th.ringFill, line: { color, width: 1.5 }, symbol: "circle-open" },
+            opacity: 0.75
+          });
+        }
+
+        const hover = idxs.map(i => {
+          const t = DATA.tokens[i];
+          return `<b>${t.label}</b> (${rname}, ${cat})<br>${DATA.steps[currentStep]}<br>L2: ${rd.l2[currentStep][i].toFixed(3)} · cos(R0): ${rd.cos[currentStep][i].toFixed(3)}`;
+        });
+        traces.push({
+          type: "scatter", mode: showLabels ? "markers+text" : "markers",
+          xaxis: "x" + axNum, yaxis: "y" + axNum,
+          name: cat, legendgroup: cat, showlegend: rIdx === 0,
+          x: idxs.map(i => rd.xy[currentStep][i][0]),
+          y: idxs.map(i => rd.xy[currentStep][i][1]),
+          text: idxs.map(i => DATA.tokens[i].label),
+          customdata: hover, hovertemplate: "%{customdata}<extra></extra>",
+          textposition: "top center", textfont: { size: 10.5, color },
+          marker: { size: 7, color, line: { color: th.bg, width: 0.6 } }
+        });
+      }
+    });
+  } else if (currentTab === "l2rot") {
+    const sp = DATA.spaces[currentSpace];
+    xTitle = "Exact L2 Shift ||e(step) − e(R0)||";
+    yTitle = "Exact Angular Rotation (1 − cos)";
+    xRange = [-sp.max_l2 * 0.04, sp.max_l2];
+    yRange = [-sp.max_rot * 0.04, sp.max_rot];
+    document.getElementById("subtitle").textContent =
+      `Exact high-dimensional geometry (${currentSpace}, zero PCA compression) · Right = larger L2 move · Up = stronger direction change`;
+
+    RUN_KEYS.forEach((rname, rIdx) => {
+      const axNum = rIdx === 0 ? "" : String(rIdx + 1);
+      const rd = sp.runs[rname];
+      annotations.push({
+        text: `<b>${DATA.run_labels[rname]}</b>`,
+        x: PANEL_POS[rIdx].x, y: PANEL_POS[rIdx].y, xref: "paper", yref: "paper",
+        xanchor: "center", showarrow: false, font: { size: 14, color: isLight ? RUN_COLORS[rIdx] : th.text }
+      });
+
+      for (const cat of DATA.categories) {
+        const color = COLORS[cat];
+        const idxs = [];
+        DATA.tokens.forEach((t, i) => { if (t.category === cat) idxs.push(i); });
+
+        if (showTrails && currentStep > 0) {
+          const lx = [], ly = [];
+          for (const i of idxs) {
+            for (let s = 0; s <= currentStep; s++) {
+              lx.push(rd.l2[s][i]); ly.push(rd.rot[s][i]);
+            }
+            lx.push(null); ly.push(null);
+          }
+          traces.push({
+            type: "scattergl", mode: "lines", xaxis: "x" + axNum, yaxis: "y" + axNum,
+            name: cat, legendgroup: cat, showlegend: false,
+            x: lx, y: ly, hoverinfo: "skip",
+            line: { color, width: 1.6 }, opacity: 0.4
+          });
+        }
+
+        const hover = idxs.map(i => {
+          const t = DATA.tokens[i];
+          return `<b>${t.label}</b> (${rname}, ${cat})<br>${DATA.steps[currentStep]}<br>L2: ${rd.l2[currentStep][i].toFixed(3)} · 1−cos: ${rd.rot[currentStep][i].toFixed(3)} (cos ${rd.cos[currentStep][i].toFixed(3)})`;
+        });
+        traces.push({
+          type: "scatter", mode: showLabels ? "markers+text" : "markers",
+          xaxis: "x" + axNum, yaxis: "y" + axNum,
+          name: cat, legendgroup: cat, showlegend: rIdx === 0,
+          x: idxs.map(i => rd.l2[currentStep][i]),
+          y: idxs.map(i => rd.rot[currentStep][i]),
+          text: idxs.map(i => DATA.tokens[i].label),
+          customdata: hover, hovertemplate: "%{customdata}<extra></extra>",
+          textposition: "top center", textfont: { size: 10.5, color },
+          marker: { size: 7.5, color, line: { color: th.bg, width: 0.6 } }
+        });
+      }
+    });
+  } else {
+    // Tab 3: Exact 640d False Friends Crossover
+    xTitle = "Cosine with OLD English Anchor";
+    yTitle = "Cosine with NEW Italian-Meaning Anchor";
+    xRange = [-0.22, 0.72];
+    yRange = [-0.22, 0.72];
+    document.getElementById("subtitle").textContent =
+      "Exact 640d cosine similarity (zero PCA compression) · Above dashed diagonal = closer to Italian meaning · Below = closer to old English meaning";
+
+    RUN_KEYS.forEach((rname, rIdx) => {
+      const axNum = rIdx === 0 ? "" : String(rIdx + 1);
+      annotations.push({
+        text: `<b>${DATA.run_labels[rname]}</b>`,
+        x: PANEL_POS[rIdx].x, y: PANEL_POS[rIdx].y, xref: "paper", yref: "paper",
+        xanchor: "center", showarrow: false, font: { size: 14, color: isLight ? RUN_COLORS[rIdx] : th.text }
+      });
+      shapes.push({
+        type: "line", xref: "x" + axNum, yref: "y" + axNum,
+        x0: -0.22, y0: -0.22, x1: 0.72, y1: 0.72,
+        line: { color: th.zero, width: 1.3, dash: "dash" }
+      });
+
+      DATA.false_friends.forEach((item, idx) => {
+        const color = idx % FF_COLORS.length === 7 ? th.text : FF_COLORS[idx % FF_COLORS.length];
+        const xs = item.runs[rname].x;
+        const ys = item.runs[rname].y;
+        const leg = `${item.word} (${item.old} → ${item.new})`;
+
+        if (showTrails && currentStep > 0) {
+          traces.push({
+            type: "scatter", mode: "lines+markers", xaxis: "x" + axNum, yaxis: "y" + axNum,
+            name: leg, legendgroup: leg, showlegend: false,
+            x: xs.slice(0, currentStep + 1), y: ys.slice(0, currentStep + 1),
+            hoverinfo: "skip",
+            line: { color, width: 2.6 },
+            marker: { size: 4, color }
+          });
+        }
+        if (currentStep > 0) {
+          traces.push({
+            type: "scatter", mode: "markers", xaxis: "x" + axNum, yaxis: "y" + axNum,
+            name: leg, legendgroup: leg, showlegend: false,
+            x: [xs[0]], y: [ys[0]],
+            hovertemplate: `<b>${item.word}</b> @ R0<br>cos(${item.old})=${xs[0].toFixed(3)}<br>cos(${item.new})=${ys[0].toFixed(3)}<extra></extra>`,
+            marker: { size: 8, color: th.ringFill, line: { color, width: 2.2 }, symbol: "circle-open" }
+          });
+        }
+        traces.push({
+          type: "scatter", mode: showLabels ? "markers+text" : "markers",
+          xaxis: "x" + axNum, yaxis: "y" + axNum,
+          name: leg, legendgroup: leg, showlegend: rIdx === 0,
+          x: [xs[currentStep]], y: [ys[currentStep]],
+          text: [item.word],
+          hovertemplate: `<b>${item.word}</b> (${rname}, ${DATA.steps[currentStep]})<br>Old EN (${item.old}): ${xs[currentStep].toFixed(3)} (R0: ${xs[0].toFixed(3)})<br>New IT (${item.new}): ${ys[currentStep].toFixed(3)} (R0: ${ys[0].toFixed(3)})<extra></extra>`,
+          textposition: "top center",
+          textfont: { size: 12.5, color },
+          marker: { size: 10, color, line: { color: th.bg, width: 1 } }
+        });
+      });
+    });
+  }
+
+  const axisStyle = (title, range, domain) => ({
+    title: { text: title, font: { size: 12, color: th.text } },
+    range, gridcolor: th.grid, zerolinecolor: th.zero,
+    tickfont: { color: th.text, size: 11 },
+    ...(domain ? { domain } : {})
+  });
+
+  const layout = {
+    paper_bgcolor: th.bg, plot_bgcolor: th.bg, font: { color: th.text },
+    margin: { l: 62, r: 24, t: 46, b: 64 },
+    legend: { orientation: "h", x: 0.5, xanchor: "center", y: -0.10, font: { size: 12 } },
+    annotations, shapes,
+    xaxis:  { ...axisStyle("", xRange, [0.00, 0.47]), anchor: "y" },
+    xaxis2: { ...axisStyle("", xRange, [0.53, 1.00]), anchor: "y2" },
+    xaxis3: { ...axisStyle(xTitle, xRange, [0.00, 0.47]), anchor: "y3" },
+    xaxis4: { ...axisStyle(xTitle, xRange, [0.53, 1.00]), anchor: "y4" },
+    yaxis:  { ...axisStyle(yTitle, yRange, [0.55, 0.99]), anchor: "x" },
+    yaxis2: { ...axisStyle("", yRange, [0.55, 0.99]), anchor: "x2", matches: "y" },
+    yaxis3: { ...axisStyle(yTitle, yRange, [0.00, 0.43]), anchor: "x3", matches: "y" },
+    yaxis4: { ...axisStyle("", yRange, [0.00, 0.43]), anchor: "x4", matches: "y" },
+  };
+
+  Plotly.react("plot", traces, layout, { responsive: true });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+document.getElementById("spaceSelect").addEventListener("change", (e) => { currentSpace = e.target.value; render(); });
+document.getElementById("stepSlider").addEventListener("input", (e) => { currentStep = parseInt(e.target.value, 10); render(); });
+document.getElementById("showLabels").addEventListener("change", render);
+document.getElementById("showTrails").addEventListener("change", render);
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  isLight = !isLight;
+  document.body.classList.toggle("light", isLight);
+  document.getElementById("themeBtn").textContent = isLight ? "🌙 Dark" : "☀ Light";
+  render();
+});
+
+document.getElementById("playBtn").addEventListener("click", () => {
+  const btn = document.getElementById("playBtn");
+  if (playTimer) { clearInterval(playTimer); playTimer = null; btn.textContent = "▶ Play"; btn.classList.remove("active"); return; }
+  btn.textContent = "⏸ Pause"; btn.classList.add("active");
+  currentStep = 0; document.getElementById("stepSlider").value = 0; render();
+  playTimer = setInterval(() => {
+    currentStep = (currentStep + 1) % DATA.steps.length;
+    document.getElementById("stepSlider").value = currentStep;
+    render();
+  }, 1100);
+});
+
+fetch("data.json").then(r => r.json()).then(d => { DATA = d;
+  DATA.run_labels = { "R1": "R1 (all params)", "R2": "R1+replay", "T": "T (tables only)", "T+Replay": "T+replay" };
+  document.getElementById("plot").innerHTML = ""; render(); })
+  .catch(() => { document.getElementById("loading").textContent = "Could not load data.json."; });
+</script>
+</body>
+</html>

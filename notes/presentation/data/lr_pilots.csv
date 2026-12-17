@@ -1,0 +1,6 @@
+run,train_only,lr_scale,adamw_lr,tokens,dev_ita_loss,val_eng_loss
+pilot_q,all,0.25,0.00015,149913600,2.2992,3.5593
+pilot_h,all,0.5,0.0003,149913600,2.2182,3.8536
+pilot_f,all,1.0,0.0006,149913600,2.1888,4.2676
+tpilot_1x,tables,1.0,0.0006,149913600,2.9152,3.7014
+tpilot_2x,tables,2.0,0.0012,149913600,2.8175,4.0626

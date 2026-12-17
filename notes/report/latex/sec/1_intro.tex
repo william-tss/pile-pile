@@ -1,0 +1,6 @@
+\section{Introduction}
+\label{sec:intro}
+
+The MiniPLE challenge trains a 146.5M-parameter decoder (18 layers, per-layer embeddings, tied 32,768-token English tokenizer) on a 30 GPU-hour RTX~3090 budget. Track F asks for an Italian model; we chose its recommended condition, continued pretraining of the supplied 50B checkpoint (trained on 50B English tokens), because it reuses that training instead of repeating it from scratch. Adaptation is a new stage: we load the model weights only, with a fresh optimizer and schedule, never resuming the old run.
+
+The obvious risk is catastrophic forgetting of English. Our objectives, frozen in a proposal before any pilot, were to measure the Italian gain (G, drop in Italian test loss) and the English forgetting (F, rise in the frozen English validation cross-entropy, CE), and to answer three questions: does English replay~\cite{ibrahim2024continual} protect English at equal compute (Q1); does adaptation mainly recover Italian items the model already knows in English (Q2); and how much of the gain lives in the token tables alone (Q3). Every number below is from a file and command recorded in our experiment ledger~\cite{repo}.

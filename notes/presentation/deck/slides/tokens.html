@@ -1,0 +1,14 @@
+<section id="tokens" data-transition="fade">
+<p class="eyebrow">Inside the token table</p>
+<h2>With replay, English tokens stay in place</h2>
+<div class="row" style="margin-top:32px;gap:48px;align-items:center">
+<img src="/_blob/b54c0d867991b0425144365ba582c33f" alt="Four scatter plots, one per run: R1, R1+replay, T and T+replay. Each dot is a frequent Italian (green) or English (pink) token; x is how far its embedding moved from R0 (L2 distance), y how much it turned (1 minus cosine). Crosses mark averages. English tokens move less with replay in both rows; with tables only, Italian tokens move and turn much more than with all parameters." style="width:1000px;height:691px;object-fit:contain">
+<div class="col" style="width:616px;gap:34px">
+<div class="stat in" style="--i:0"><p class="big blue">−54%</p><p>how far English tokens move, T → T+replay (−40% for R1 → R1+replay)</p></div>
+<div class="stat in" style="--i:1"><p class="big" style="color:#007A5A">−6%</p><p>Italian tokens move about as far as before (−5% for R1)</p></div>
+<div class="stat in" style="--i:2"><p class="big verm">5×</p><p>more turning of Italian tokens when only the tables learn</p></div>
+</div>
+</div>
+<p class="note" style="margin-top:16px">Exploratory: 80 frequent tokens; exact 640-d distances, no projection. All views in the appendix.</p>
+<aside>Speaker 3 (about 50 s). We can look inside the token table. Each dot is a frequent token: green Italian, pink English. Left to right is how far its vector moved from the original model; bottom to top is how much it turned, that is, how much its direction, its meaning, changed. Two things stand out. First, replay keeps the English tokens in place: they move about half as far in both rows. The Italian tokens move just as much as before, so Italian is still learned. Second, look at the bottom row: when only the tables can learn, the Italian tokens turn five times more. The tables have to do all the work themselves. This is an exploratory view of 80 tokens, so we read it as an illustration, not a proof.</aside>
+</section>
