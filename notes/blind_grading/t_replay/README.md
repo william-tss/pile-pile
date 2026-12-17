@@ -20,7 +20,7 @@ Input: `runs/eval/t_replay/fixed_prompts.json` (ledger row `eval-t-replay-final`
 
 | File | SHA256 |
 |---|---|
-| `sheet_grader1.csv`, `sheet_grader2.csv` (identical, blank) | `4e3b5f07eb4715f317901e93050a76dd083c9d65a91f2402aebcf8ce4078c7fc` |
+| `sheet_grader1.csv`, `sheet_grader2.csv` (identical, blank) | `4ab564c34603d182f25642c037475e70c03ba424fabb6124215fb54fa21853d3` (as stored in git, LF line ends) |
 | `key.json` (all items are T+replay, so it is committed at once) | `c402263318f37620184eab5f01ba0b26d5b8ec07ffc09470f6b444e16cc2edd9` |
 
 ## For the two graders
