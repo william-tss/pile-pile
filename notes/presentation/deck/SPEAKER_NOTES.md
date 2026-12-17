@@ -49,7 +49,7 @@ Speaker 2 (about 45 s). Loss numbers are abstract, so we also read what the mode
 
 ## 12. Replay is cheap insurance (`takeaways`)
 
-Speaker 1 (about 45 s). To sum up. One: replay works, and it is cheap: ten percent English keeps almost all of the Italian and removes most of the forgetting. Two: the idea that Italian simply unlocks what the model knows in English is weaker than it looks; our controls suggest those items are just easier. Three: most of the gain is lexical, it lives in the token tables. All of this ran on one rented GPU, within our 30-hour budget, for under nine dollars. With more time we would add more seeds and native Italian benchmarks, and try smaller replay ratios. Thank you, we are happy to take questions.
+Speaker 1 (about 45 s). To sum up. One: replay works, and it is cheap: ten percent English keeps almost all of the Italian and removes most of the forgetting. Two: the idea that Italian simply unlocks what the model knows in English is weaker than it looks; our controls suggest those items are just easier. Three: most of the gain is lexical, it lives in the token tables. And a run we added afterwards, T plus replay, shows that replay also protects English when only the tables learn, although tables alone still write weak Italian. All of this ran on one rented GPU, within our 30-hour budget, for under nine dollars. With more time we would add more seeds and native Italian benchmarks, and try smaller replay ratios. Thank you, we are happy to take questions.
 
 ## 13. All the numbers, in one table (`backup`)
 
