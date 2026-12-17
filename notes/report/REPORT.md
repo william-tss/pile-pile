@@ -392,7 +392,7 @@ often repeats itself or drifts off topic.
   `scores.json`, `examples.md`).
 - **Benchmark audit:** `notes/arc_ita_audit/` (rules, filled sheet, `summary.json`).
 - **Checkpoints:** R1, R2, T `final.pt` and B's `bias.pt`, unchanged, in the shared folder
-  <https://drive.google.com/drive/folders/16Y9PJGbCKhaq1TsdRtHdKDo3ojKO_p0C>; file list, `SHA256SUMS` and loading commands in `notes/checkpoints/` (hashes also in
+  <https://drive.google.com/drive/folders/1ARjYg0n91YuLYgnYftPC6ngX3ipivFVV>; file list, `SHA256SUMS` and loading commands in `notes/checkpoints/` (hashes also in
   `result.json`). The base 50B comes from the course release.
 - **Full evaluation outputs:** `runs_eval.zip` in the same shared folder (the `runs/eval/` folder
   the analysis scripts read: benchmark JSON, per-item answers, per-window losses, generations,
