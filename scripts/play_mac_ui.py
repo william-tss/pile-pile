@@ -8,6 +8,10 @@ The server listens on 127.0.0.1 only, loads the checkpoint once, and handles one
 request at a time. Successful runs are appended to notes/play_log.jsonl unless
 "Don't save to log" is ticked in the page.
 
+The page has a model menu: it lists the project checkpoints in MODELS that exist on
+this machine (plus --checkpoint if it is not one of them) and swaps the loaded model
+without restarting. Only one model is in memory at a time.
+
 Examples:
   .venv/bin/python scripts/play_mac_ui.py
   .venv/bin/python scripts/play_mac_ui.py --port 8000 --dtype fp16
@@ -38,6 +42,15 @@ MAX_TOP_K = 32768
 TRACE_MAX_CANDIDATES = 200  # rows per step; top-k 0 with top-p 1 would otherwise keep 32,768
 TRACE_DROPPED_ROWS = 10  # removed-by-filter rows shown per step, for context
 MAX_SEED = 2**63 - 1  # torch.Generator.manual_seed rejects larger values
+# Models offered in the page's menu: (name, checkpoint path relative to the project).
+# Only files that exist are listed; the browser can pick a name, never a path.
+MODELS = [
+    ("R0 (50B, start)", "baselines/50b/final_l3_mix.pt"),
+    ("R1", "runs/r1/final.pt"),
+    ("R1+replay", "runs/r2/final.pt"),
+    ("T", "runs/t/final.pt"),
+    ("T+replay", "runs/t_replay/final.pt"),
+]
 RUN_DEFAULTS = {"prompt": None, "max_new_tokens": 50, "temperature": 0.8, "top_k": 20,
                 "top_p": 0.95, "seed": 1337, "text": None, "file": None,
                 "show": 60, "show_all": False}
@@ -78,21 +91,44 @@ class App:
     def __init__(self, args):
         self.device = play_mac.pick_device(args.device)
         self.dtype_name = args.dtype
-        dtype = torch.float16 if args.dtype == "fp16" else torch.float32
-        load_start = time.perf_counter()
-        self.model, self.cfg, self.info = play_mac.load_model(args.checkpoint, self.device, dtype)
-        self.load_seconds = round(time.perf_counter() - load_start, 2)
-        self.tokenizer, _ = play_mac.load_fixed_nanochat_tokenizer(ROOT / "baselines/validation")
+        self.models = available_models(args.checkpoint)
         self.common = {"checkpoint": args.checkpoint, "device": args.device,
                        "dtype": args.dtype, "no_log": False}
-        print(f"[loaded {self.info['checkpoint']} step={self.info['step']} on {self.device} "
-              f"{args.dtype} in {self.load_seconds:.1f}s]", file=sys.stderr)
+        self.tokenizer, _ = play_mac.load_fixed_nanochat_tokenizer(ROOT / "baselines/validation")
+        self.model = None
+        start = next(name for name, path in self.models.items()
+                     if path.resolve() == Path(args.checkpoint).resolve())
+        self.load(start)
+
+    def load(self, name: str):
+        """Load one model of the menu, replacing the current one."""
+        path = self.models[name]
+        dtype = torch.float16 if self.dtype_name == "fp16" else torch.float32
+        self.model = None  # free the old weights before loading the new ones
+        if self.device.type == "mps":
+            torch.mps.empty_cache()
+        load_start = time.perf_counter()
+        self.model, self.cfg, self.info = play_mac.load_model(path, self.device, dtype)
+        self.load_seconds = round(time.perf_counter() - load_start, 2)
+        self.model_name = name
+        self.common["checkpoint"] = path
+        print(f"[loaded {name}: {self.info['checkpoint']} step={self.info['step']} on {self.device} "
+              f"{self.dtype_name} in {self.load_seconds:.1f}s]", file=sys.stderr)
+
+    def handle_model(self, body: dict) -> dict:
+        name = _text(body, "model")
+        if name not in self.models:
+            raise BadRequest(f"Unknown model '{name}'")
+        if name != self.model_name:
+            self.load(name)
+        return self.info_payload()
 
     def make_args(self, **fields):
         return types.SimpleNamespace(**{**self.common, **RUN_DEFAULTS, **fields})
 
     def info_payload(self) -> dict:
-        payload = {"checkpoint": self.info["checkpoint"], "step": self.info["step"],
+        payload = {"model": self.model_name, "models": list(self.models),
+                   "checkpoint": self.info["checkpoint"], "step": self.info["step"],
                    "device": str(self.device), "dtype": self.dtype_name,
                    "max_seq_len": self.cfg.max_seq_len,
                    "log_path": str(play_mac.LOG_PATH.relative_to(ROOT))}
@@ -104,7 +140,7 @@ class App:
         if not _flag(body, "no_log"):
             entry = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "mode": mode}
             if mode != "tokens":
-                entry.update(model=self.info, device=str(self.device), dtype=self.dtype_name,
+                entry.update(model={"name": self.model_name, **self.info}, device=str(self.device), dtype=self.dtype_name,
                              load_seconds=self.load_seconds)
             entry.update(input=source, params=params, output=result, seconds=round(seconds, 3),
                          torch_version=torch.__version__, source="ui")
@@ -276,7 +312,8 @@ class Handler(BaseHTTPRequestHandler):
         routes = {"/api/generate": app.handle_generate,
                   "/api/tokens": app.handle_tokens,
                   "/api/loss": app.handle_loss,
-                  "/api/trace": app.handle_trace}
+                  "/api/trace": app.handle_trace,
+                  "/api/model": app.handle_model}
         handler = routes.get(self.path)
         if not self._host_allowed():
             self._json(403, {"error": "Forbidden host"})
@@ -339,6 +376,8 @@ main { max-width: 920px; margin: 0 auto; padding: 16px 16px 72px; }
 h1 { font-size: 20px; margin: 4px 0 12px; }
 .status { display: flex; flex-wrap: wrap; gap: 8px 20px; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px 14px; font-size: 14px; }
 .status b { color: #555; font-weight: 600; }
+.model-pick { display: inline; margin: 0; font-size: 14px; }
+.model-pick select { font-size: 14px; padding: 2px 4px; }
 .options { margin: 10px 0 0; font-size: 14px; }
 .tabs { display: flex; gap: 4px; margin-top: 16px; }
 .tab { border: 1px solid #ccc; border-bottom: none; background: #e9e9e6; padding: 8px 16px; border-radius: 8px 8px 0 0; cursor: pointer; font-size: 14px; }
@@ -394,6 +433,8 @@ footer { position: fixed; left: 0; right: 0; bottom: 0; background: #ecece8; bor
 <h1>MiniPLE playground (Mac)</h1>
 
 <div class="status">
+  <label class="model-pick"><b>Model</b> <select id="model" disabled></select>
+    <span class="running" id="model-loading">loading…</span></label>
   <span><b>Checkpoint</b> <span id="ck">loading…</span></span>
   <span><b>Step</b> <span id="step">–</span></span>
   <span><b>Device</b> <span id="dev">–</span></span>
@@ -537,6 +578,7 @@ function showTab(name) {
 function setBusy(on) {
   busy = on;
   $$("button.run").forEach((b) => { b.disabled = on; });
+  $("#model").disabled = on;
 }
 
 async function post(path, payload) {
@@ -639,7 +681,7 @@ function shorten(text) {
 
 function addRun(mode, payload, data) {
   const source = mode === "generate" ? payload.prompt : payload.text;
-  runs.unshift({ mode, payload, data, label: `${mode}: ${shorten(source)}`, summary: summarize(mode, data) });
+  runs.unshift({ mode, payload, data, label: `[${currentModel}] ${mode}: ${shorten(source)}`, summary: summarize(mode, data) });
   runs.length = Math.min(runs.length, 10);
   renderHistory();
 }
@@ -707,11 +749,19 @@ async function runMode(mode) {
   }
 }
 
-async function loadInfo() {
-  try {
-    const res = await fetch("/api/info");
-    const info = await res.json();
-    if (!res.ok) throw new Error(info.error || ("HTTP " + res.status));
+let currentModel = "";
+
+function showInfo(info) {
+    currentModel = info.model;
+    const pick = $("#model");
+    pick.replaceChildren(...info.models.map((name) => {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      return option;
+    }));
+    pick.value = info.model;
+    pick.disabled = busy;
     $("#ck").textContent = info.checkpoint;
     $("#step").textContent = info.training_tokens !== undefined
       ? `${info.step} (${info.training_tokens.toLocaleString("en-US")} training tokens)`
@@ -722,11 +772,37 @@ async function loadInfo() {
     $("#logp").textContent = info.log_path;
     $("#gen-max").max = info.max_seq_len;
     $("#gen-max-hint").textContent = `Max: ${info.max_seq_len} minus the prompt tokens (context length).`;
+}
+
+async function loadInfo() {
+  try {
+    const res = await fetch("/api/info");
+    const info = await res.json();
+    if (!res.ok) throw new Error(info.error || ("HTTP " + res.status));
+    showInfo(info);
   } catch (e) {
     $("#ck").textContent = "unavailable: " + e.message;
   }
 }
 
+async function switchModel(name) {
+  setBusy(true);
+  $("#model-loading").classList.add("on");
+  $("#ck").textContent = "loading " + name + "…";
+  try {
+    showInfo(await post("/api/model", { model: name }));
+    // Results on screen came from the previous model: clear them (the history keeps them, labelled).
+    $$(".result").forEach((box) => box.replaceChildren());
+  } catch (e) {
+    $("#ck").textContent = "could not load " + name + ": " + e.message;
+    $("#model").value = currentModel;
+  } finally {
+    setBusy(false);
+    $("#model-loading").classList.remove("on");
+  }
+}
+
+$("#model").addEventListener("change", (event) => switchModel(event.target.value));
 $$(".tab").forEach((btn) => btn.addEventListener("click", () => showTab(btn.dataset.tab)));
 $("#gen-run").addEventListener("click", () => runMode("generate"));
 $("#tok-run").addEventListener("click", () => runMode("tokens"));
@@ -903,6 +979,17 @@ loadInfo();
 </body>
 </html>
 """
+
+
+def available_models(checkpoint) -> dict:
+    """Menu name -> checkpoint path, for the MODELS present here plus --checkpoint."""
+    models = {name: ROOT / rel for name, rel in MODELS if (ROOT / rel).is_file()}
+    checkpoint = Path(checkpoint)
+    if not any(path.resolve() == checkpoint.resolve() for path in models.values()):
+        shown = checkpoint.resolve()
+        shown = shown.relative_to(ROOT) if shown.is_relative_to(ROOT) else shown
+        models[f"Custom: {shown}"] = checkpoint
+    return models
 
 
 def parse_args(argv=None):
