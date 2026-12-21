@@ -51,3 +51,15 @@ table.out { font-size: 26px; color: var(--ink); width: 100%; }
 .card p.big.grey { color: var(--muted); }
 
 .tk { display:inline-block; font-family:'Space Grotesk',Georgia,sans-serif; font-size:26px; font-weight:600; background:#E8F1F8; color:var(--blue); border:2px solid #9CC3DE; border-radius:8px; padding:2px 12px; margin-right:6px; }
+
+/* Arrival motion (Present only; editor, stills and exports show the finished look). */
+@keyframes wipe { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.fill { animation: wipe 600ms ease-out both; animation-delay: calc(200ms + var(--i, 0) * 100ms); }
+.draw { animation: wipe 1400ms ease-in-out both; animation-delay: 200ms; }
+.fadein { animation: fadein 700ms ease-out both; animation-delay: 150ms; }
+@keyframes wipeleft { from { opacity: 0; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.stack { position: relative; flex: none; }
+.stack img { position: absolute; left: 0; top: 0; object-fit: contain; }
+.step { animation: fadein 400ms ease-out both; animation-delay: var(--d, 0ms); }
+.step.arrows { animation: wipeleft 900ms ease-in-out both; animation-delay: var(--d, 0ms); }

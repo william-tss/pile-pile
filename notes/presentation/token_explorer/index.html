@@ -79,7 +79,7 @@
 <div id="plot"><p id="loading" style="padding:24px;color:var(--muted)">Loading data…</p></div>
 <footer>
   <span id="footerHint">Hollow ring = R0 (50B English) · Line = 25/50/75% · Filled dot = current step · Click legend items to isolate a category.</span>
-  <span>Exploratory analysis, 120 tokens. R1+replay is called R2 in the report ledger.</span>
+  <span>Exploratory analysis, 200 tokens (80 Italian, 80 English, 25 shared, 15 byte fragments). R1+replay is called R2 in the report ledger.</span>
 </footer>
 
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -323,9 +323,9 @@ function render() {
     legend: { orientation: "h", x: 0.5, xanchor: "center", y: -0.10, font: { size: 12 } },
     annotations, shapes,
     xaxis:  { ...axisStyle("", xRange, [0.00, 0.47]), anchor: "y" },
-    xaxis2: { ...axisStyle("", xRange, [0.53, 1.00]), anchor: "y2" },
-    xaxis3: { ...axisStyle(xTitle, xRange, [0.00, 0.47]), anchor: "y3" },
-    xaxis4: { ...axisStyle(xTitle, xRange, [0.53, 1.00]), anchor: "y4" },
+    xaxis2: { ...axisStyle("", xRange, [0.53, 1.00]), anchor: "y2", matches: "x" },
+    xaxis3: { ...axisStyle(xTitle, xRange, [0.00, 0.47]), anchor: "y3", matches: "x" },
+    xaxis4: { ...axisStyle(xTitle, xRange, [0.53, 1.00]), anchor: "y4", matches: "x" },
     yaxis:  { ...axisStyle(yTitle, yRange, [0.55, 0.99]), anchor: "x" },
     yaxis2: { ...axisStyle("", yRange, [0.55, 0.99]), anchor: "x2", matches: "y" },
     yaxis3: { ...axisStyle(yTitle, yRange, [0.00, 0.43]), anchor: "x3", matches: "y" },

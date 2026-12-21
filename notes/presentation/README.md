@@ -16,7 +16,11 @@ artifact version `1797505782-be34`.
 | `extract_training_logs.py` | Writes `data/lr_schedule.csv` and `data/lr_pilots.csv` from the run logs in `runs/` (not in git), for the learning-rate appendix chart. |
 | `data/lr_schedule.csv`, `data/lr_pilots.csv` | Logged learning rate of the four 1B-token runs (identical, checked by the script) and the final validation of the five 150M-token LR pilots. |
 | `token_explorer/index.html` | Interactive token-geometry explorer (2D PCA, exact L2 vs rotation, false friends) for R1, R1+replay, T and T+replay. |
-| `token_explorer/data.json` | The data of that explorer. |
+| `token_explorer/data.json` | The data of that explorer: 200 tokens, rebuilt by `token_explorer/build_data.py`. |
+| `token_explorer/build_data.py` | Rebuilds the explorer data from the checkpoints (original 120 tokens plus 40 more Italian and 40 more English), after checking that it reproduces the original 120-token file. |
+| `data/token_geometry_120.json` | The original 120-token explorer data, unchanged; kept as the reference for `build_data.py --check`. |
+| `token_3d/index.html`, `token_3d/data.json` | Interactive 3D token trajectories (shared 3D PCA) for R1, R1+replay and T, in the slide palette, with a light/dark switch. |
+| `token_3d/build_from_run.py` | Rebuilds `token_3d/` from `runs/token_trajectories.html`: restyles the page and copies its data unchanged. |
 
 R1+replay is the run called **R2** in `notes/LEDGER.md` and the run folders; the slides and
 the LaTeX report use the clearer name.
@@ -29,8 +33,9 @@ the LaTeX report use the clearer name.
 
 Inputs: `notes/report/latex/fig_curves.csv`, `notes/report/latex/fig_tradeoff.csv`,
 `data/lr_schedule.csv`, `data/lr_pilots.csv` and `token_explorer/data.json`. The script also prints the numbers quoted on the token slide
-(mean L2 shift and mean 1 − cos of the 40 Italian and 40 English tokens, final checkpoints,
-input token table).
+(mean L2 shift and mean 1 − cos of the 80 Italian and 80 English tokens, final checkpoints,
+input token table). Since 2026-12-20 all token charts (slide 9 and the appendix) use the
+200-token explorer data; slide 9's animated layers come from `make_chart_layers.py`.
 
 ## Preview the slides offline
 
@@ -59,18 +64,37 @@ python3 -m http.server 8000 --directory notes/presentation/token_explorer
 ```
 
 then open <http://localhost:8000>. It needs internet access once, to load Plotly 2.35.2 from
-cdn.plot.ly.
+cdn.plot.ly. The 3D page works the same way, with `notes/presentation/token_3d`.
+
+Online copies (claude.ai artifacts, linked from the appendix slides): 2D explorer
+<https://claude.ai/artifact/4cVtieYL8ksfa6HyqyspQF>, 3D trajectories
+<https://claude.ai/artifact/8fiHi49Rs1erzev3rsLwTv>.
 
 ## Provenance and limits
 
-- **Exploratory, not a pre-registered metric.** 120 hand-picked tokens (40 Italian, 40 English,
+- **Exploratory, not a pre-registered metric.** The original selection had 120 tokens (40 Italian, 40 English,
   25 shared/punctuation/numbers, 15 accent byte fragments), the R0, 25/50/75% and final
   checkpoints of each run, both embedding tables. The 2D PCA keeps 34.7% + 3.7% of the
   variance (input token table); the L2 and cosine values are exact (640-d and 1152-d).
-- `data.json` is the `DATA` object of `runs/token_trajectories_2d.html` (not in git, as all
-  of `runs/`), extracted unchanged; source file SHA256
-  `4a1ab8c4ed516ed541f6f95025599a80045f854a1d376143ad55911765b03821`.
-- **The script that computed this data from the checkpoints is not in the repository.**
-  Until it is added, treat these numbers as an illustration, not as evidence.
+- `data/token_geometry_120.json` is the `DATA` object of `runs/token_trajectories_2d.html`
+  (not in git, as all of `runs/`), extracted unchanged; source file SHA256
+  `4a1ab8c4ed516ed541f6f95025599a80045f854a1d376143ad55911765b03821`. The script that made it
+  is not in the repository.
+- `token_explorer/build_data.py` recomputes it from the checkpoints (full-vocabulary
+  mean-centering and orthogonal Procrustes onto R0; PCA on the selected tokens over all runs
+  and steps). `--check` rebuilds the 120 tokens and compares: L2, cosine and the token-table
+  PCA match to the stored 4-decimal rounding; the PLE-table PCA coordinates differ by at most
+  0.0038 on a 12-wide axis. Checked on 2026-12-20: `CHECK PASS`.
+- The explorer's `data.json` adds 40 Italian and 40 English tokens with the original rule
+  (most frequent tokens at least 5x more frequent in Italian, or 7x in English, two or more
+  letters), built with
+  `.venv/bin/python notes/presentation/token_explorer/build_data.py --extra 40 --out notes/presentation/token_explorer/data.json`.
+  Adding tokens changes the 2D PCA (it is fitted on the selected tokens: 30.2% + 3.7% on the
+  input token table, shown as 34% on the appendix slide).
 - `index.html` is an edited copy of that page: R2 shown as R1+replay, the slide palette,
   data moved to `data.json`, the PNG button removed.
+- `token_3d/data.json` is the `DATA` object of `runs/token_trajectories.html` (not in git),
+  extracted unchanged by `token_3d/build_from_run.py` (checked equal after parsing); source
+  file SHA256 `fff50565d2d7e8b068dd87267e1e19b2fbebae62aa93b7b89a3416c73c960789`. Same
+  limits as above: exploratory, 120 tokens, the 3 PCA axes are approximate, and T+replay is
+  not in this view. The page only changes colours, theme and run names (R2 shown as R1+replay).
