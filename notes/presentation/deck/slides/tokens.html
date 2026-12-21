@@ -1,14 +1,22 @@
 <section id="tokens" data-transition="fade">
 <p class="eyebrow">Inside the token table</p>
 <h2>With replay, English tokens stay in place</h2>
-<div class="row" style="margin-top:32px;gap:48px;align-items:center">
-<img src="/_blob/b54c0d867991b0425144365ba582c33f" alt="Four scatter plots, one per run: R1, R1+replay, T and T+replay. Each dot is a frequent Italian (green) or English (pink) token; x is how far its embedding moved from R0 (L2 distance), y how much it turned (1 minus cosine). Crosses mark averages. English tokens move less with replay in both rows; with tables only, Italian tokens move and turn much more than with all parameters." style="width:1000px;height:691px;object-fit:contain">
-<div class="col" style="width:616px;gap:34px">
-<div class="stat in" style="--i:0"><p class="big blue">−54%</p><p>how far English tokens move, T → T+replay (−40% for R1 → R1+replay)</p></div>
-<div class="stat in" style="--i:1"><p class="big" style="color:#007A5A">−6%</p><p>Italian tokens move about as far as before (−5% for R1)</p></div>
-<div class="stat in" style="--i:2"><p class="big verm">5×</p><p>more turning of Italian tokens when only the tables learn</p></div>
+<div class="row" style="margin-top:18px;gap:40px;align-items:center">
+<div class="stack" style="width:1035px;height:715px">
+<img class="fadein" src="/_blob/1271ce2939528a3e7d67f98d19baba78" alt="Four scatter plots, one per run: R1, R1+replay, T and T+replay. Each dot is a frequent Italian (green) or English (pink) token; x is how far its embedding moved from R0 (L2 distance), y how much it turned (1 minus cosine). Crosses mark averages. English tokens move less with replay in both rows; with tables only, Italian tokens move and turn much more than with all parameters." style="width:1035px;height:715px">
+<img class="step" src="/_blob/44bf07ee9125da60d47fea5aa5b8f877" alt="" data-alt="decorative" style="--d:400ms;width:1035px;height:715px">
+<img class="step" src="/_blob/909671211ab42ab270d00f0bd012cb1e" alt="" data-alt="decorative" style="--d:650ms;width:1035px;height:715px">
+<img class="step" src="/_blob/15bcbe5c0100bb7525c591f2da3a2557" alt="" data-alt="decorative" style="--d:900ms;width:1035px;height:715px">
+<img class="step" src="/_blob/cc0431fb45f61a6cdf78ec7be25bb162" alt="" data-alt="decorative" style="--d:1150ms;width:1035px;height:715px">
+<img class="step" src="/_blob/c598e2e598e207c4a0e45877b2f08504" alt="" data-alt="decorative" style="--d:1400ms;width:1035px;height:715px">
+<img class="step" src="/_blob/83ae5d4fd8be1bd2d6bc30c6e37f4b25" alt="" data-alt="decorative" style="--d:1750ms;width:1035px;height:715px">
+</div>
+<div class="col" style="flex:1;gap:30px">
+<div class="stat in" style="--i:16"><p class="big" style="color:#CC79A7;font-size:120px;font-style:normal;text-transform:none">−54%</p><p style="font-size:24px">how far English tokens move, T → T+replay (−38% for R1 → R1+replay)</p></div>
+<div class="stat in" style="--i:18"><p class="big" style="color:#007A5A;font-size:120px;font-style:normal;text-transform:none">−6%</p><p style="font-size:24px">Italian tokens move about as far as before (−4% for R1)</p></div>
+<div class="stat in" style="--i:20"><p class="big verm" style="font-size:120px;font-style:normal;text-transform:none">4.8×</p><p style="font-size:24px">more turning of Italian tokens when only the tables learn</p></div>
 </div>
 </div>
-<p class="note" style="margin-top:16px">Exploratory: 80 frequent tokens; exact 640-d distances, no projection. All views in the appendix.</p>
-<aside>Speaker 3 (about 50 s). We can look inside the token table. Each dot is a frequent token: green Italian, pink English. Left to right is how far its vector moved from the original model; bottom to top is how much it turned, that is, how much its direction, its meaning, changed. Two things stand out. First, replay keeps the English tokens in place: they move about half as far in both rows. The Italian tokens move just as much as before, so Italian is still learned. Second, look at the bottom row: when only the tables can learn, the Italian tokens turn five times more. The tables have to do all the work themselves. This is an exploratory view of 80 tokens, so we read it as an illustration, not a proof.</aside>
+<p class="note" style="margin-top:4px">Exploratory: 160 frequent tokens; exact 640-d distances, no projection. All views in the appendix.</p>
+<aside>Let's take a look under the hood of our model, inside the token table.<br>Each dot is a frequent token: green Italian, pink English. Left to right is how far its vector moved from the original model; bottom to top is how much its direction changed, which roughly tracks its meaning.<br>Two things stand out.<br>&nbsp;&nbsp;&nbsp;1. First, replay keeps the English tokens in place, and the Italian tokens move just as much as before.<br>&nbsp;&nbsp;&nbsp;2. Second, in the bottom row, when only the tables can learn, the Italian tokens turn almost five times more, because they have to do all the work themselves.<br>So the tables bend much harder to make up for the frozen transformer.</aside>
 </section>

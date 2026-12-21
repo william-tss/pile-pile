@@ -1,21 +1,20 @@
 <section id="design" class="alt">
 <p class="eyebrow">The experiment</p>
 <h2>One change at a time: a 2×2 design</h2>
-<div style="display:grid;grid-template-columns:300px 1fr 1fr 380px;grid-template-rows:auto auto auto;gap:24px;margin-top:48px">
+<div style="flex:1;display:grid;grid-template-columns:300px repeat(3,1fr);grid-template-rows:auto 1fr 1fr;gap:28px;margin:40px 0 32px">
 <div></div>
 <p class="axis" style="align-self:end">100% Italian</p>
 <p class="axis" style="align-self:end">90% Italian + 10% English replay</p>
 <p class="axis" style="align-self:end">Controls</p>
 <p class="axis" style="align-self:center">All parameters<br>146.5M</p>
-<div class="cell all in" style="--i:0"><h3>R1</h3><p>the plain adaptation</p></div>
-<div class="cell all rep in" style="--i:1"><h3>R1+replay</h3><p>only the data mix changes</p></div>
-<div class="cell in" style="--i:4;border:3px solid var(--line)"><h3 style="color:var(--ink)">R0</h3><p>the 50B, unchanged</p></div>
+<div class="cell all in" style="justify-content:center;--i:0"><h3 style="font-size:58px">R1</h3><p style="font-size:30px">the plain adaptation</p></div>
+<div class="cell all rep in" style="justify-content:center;--i:1"><h3 style="font-size:58px">R1+replay</h3><p style="font-size:30px">only the data mix changes</p></div>
+<div class="cell in" style="justify-content:center;--i:4;border:4px solid var(--line)"><h3 style="font-size:58px;color:var(--ink)">R0</h3><p style="font-size:30px">the 50B, unchanged</p></div>
 <p class="axis" style="align-self:center">Token tables only<br>58.7M</p>
-<div class="cell tab in" style="--i:2"><h3>T</h3><p>only what trains changes</p></div>
-<div class="cell tab rep in" style="--i:3"><h3>T+replay</h3><p>added after the results (post hoc)</p></div>
-<div class="cell in" style="--i:5;border:3px solid var(--line)"><h3 style="color:var(--ink)">B</h3><p>R0 + one fitted bias: word frequencies only</p></div>
+<div class="cell tab in" style="justify-content:center;--i:2"><h3 style="font-size:58px">T</h3><p style="font-size:30px">only what trains changes</p></div>
+<div class="cell tab rep in" style="justify-content:center;--i:3"><h3 style="font-size:58px">T+replay</h3><p style="font-size:30px">added after the results (post hoc)</p></div>
+<div class="cell in" style="justify-content:center;--i:5;border:4px solid var(--line)"><h3 style="font-size:58px;color:var(--ink)">B</h3><p style="font-size:30px">R0 + one fitted bias: word frequencies only</p></div>
 </div>
-<div class="spacer"></div>
 <p class="note">Every run: 1B tokens of FineWeb2 Italian · same seed, schedule and learning rate · one rented RTX 3090. Blue = all parameters, orange = tables only, dashed = replay.</p>
 <aside>Speaker 1 (about 60 s). To answer the questions fairly we changed one thing at a time. R1 trains the whole model on Italian. R1 plus replay is identical, except that 10 percent of the data is English: that answers question one. T is like R1, but only the token tables learn, which is about 40 percent of the parameters: that answers question three. After seeing the results we added one more run, T plus replay, clearly marked as post hoc. We also have two controls: the original model R0, and B, which only learns how often each token appears in Italian. All runs see one billion Italian-heavy tokens with the same settings. Keep the colours in mind: blue is the whole model, orange is tables only, dashed means replay.</aside>
 </section>

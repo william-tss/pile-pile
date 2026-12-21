@@ -184,9 +184,9 @@ def l2rot_grid(space_key, cats, name, figsize, xmax, ymax, title_fs=19):
     save(fig, name)
 
 
-l2rot_grid("token_embedding", IE, "l2rot_main.png", (11, 7.6), 2.65, 0.6)
+l2rot_grid("token_embedding", IE, "l2rot_main.png", (11, 7.6), 2.65, 0.7)
 l2rot_grid("ple_embedding", cats, "l2rot_ple_all.png", (15.5, 7.2), 14.5, 0.4)
-l2rot_grid("token_embedding", cats, "l2rot_tok_all.png", (15.5, 7.2), 2.65, 0.6)
+l2rot_grid("token_embedding", cats, "l2rot_tok_all.png", (15.5, 7.2), 2.65, 0.7)
 
 # PCA map, Italian and English only, all four runs
 fig, axes = plt.subplots(2, 2, figsize=(15.5, 7.4), layout="constrained", sharex=True, sharey=True)

@@ -24,10 +24,26 @@ BLOBS = {
     "2031b6dd9633d3c08640f8d4bbdfe1cf": "tradeoff.png",
     "b54c0d867991b0425144365ba582c33f": "l2rot_main.png",
     "9c6ca903a5bd227f80930f0e46616b04": "ff_4runs_main.png",
-    "89e1da29d88d90914bc877ae60cf2682": "pca_ie_4runs.png",
-    "b3afa055f0457dee6120d55b4e0e7c5e": "l2rot_tok_all.png",
-    "c8fe59a0182eba945fe68eb9d2d19331": "l2rot_ple_all.png",
+    "9d26adf3be85b5d98040d539478d81a7": "pca_ie_4runs.png",
+    "d3a7edd53e812faa4c4fb295635cd9d6": "l2rot_tok_all.png",
+    "c5e504f9305e24fd2ff8a394922f975b": "l2rot_ple_all.png",
     "4405f15f4269f33c57f5f670a74ce2aa": "lr_schedule.png",
+    # Layers from make_chart_layers.py (tradeoff and tokens slides reveal them step by step).
+    "b91c3dc4af8a9f4a024ee538df82afca": "tradeoff_0_base.png",
+    "3365582da153b159e7c7b35325b30c82": "tradeoff_1_r0.png",
+    "6a12dc412869e4683beb204b8bfa21a8": "tradeoff_2_b.png",
+    "7aad4a40d099574ee168628889afe376": "tradeoff_3_r1.png",
+    "5985c3ee9c95d19ba6860a33b59fb185": "tradeoff_4_r1_replay.png",
+    "ebe7f1aed8d7ed1284ebcd00697b66aa": "tradeoff_5_t.png",
+    "28c1ce0b36675d6b90de1d654477e444": "tradeoff_6_t_replay.png",
+    "ec2d907f12cd668ed6b7e52b4551c450": "tradeoff_7_arrows.png",
+    "1271ce2939528a3e7d67f98d19baba78": "l2rot_main_0_base.png",
+    "44bf07ee9125da60d47fea5aa5b8f877": "l2rot_main_1.png",
+    "909671211ab42ab270d00f0bd012cb1e": "l2rot_main_2.png",
+    "15bcbe5c0100bb7525c591f2da3a2557": "l2rot_main_3.png",
+    "cc0431fb45f61a6cdf78ec7be25bb162": "l2rot_main_4.png",
+    "c598e2e598e207c4a0e45877b2f08504": "l2rot_main_5.png",
+    "83ae5d4fd8be1bd2d6bc30c6e37f4b25": "l2rot_main_6_avg.png",
 }
 
 BASE_CSS = """
@@ -58,7 +74,11 @@ def slides():
 
 def notes_of(text):
     m = re.search(r"<aside[^>]*>(.*?)</aside>", text, re.S)
-    return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+    if not m:
+        return ""
+    body = re.sub(r"<br\s*/?>", "\n", m.group(1))
+    text = html.unescape(re.sub(r"<[^>]+>", "", body)).replace("\xa0", " ")
+    return "\n".join(line.strip() for line in text.splitlines()).strip()
 
 
 def title_of(text):

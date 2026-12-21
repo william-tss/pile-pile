@@ -2,12 +2,21 @@
 <p class="eyebrow">Q1 · Replay</p>
 <h2>10% replay: 99% of the gain, 70% less forgetting</h2>
 <div class="row" style="margin-top:40px;gap:56px;align-items:center">
-<img src="/_blob/2031b6dd9633d3c08640f8d4bbdfe1cf" alt="Scatter of Italian gain against English forgetting. R1 sits at forgetting 1.64 and gain 2.30; an arrow labelled plus 10% English replay points left to R1+replay at forgetting 0.49 and gain 2.28. T at forgetting 1.60 and gain 1.66 has an arrow to T+replay at 0.29 and 1.63. R0 and B sit near the origin." style="width:980px;height:641px;object-fit:contain">
+<div class="stack" style="width:980px;height:641px">
+<img class="fadein" src="/_blob/b91c3dc4af8a9f4a024ee538df82afca" alt="Scatter of Italian gain against English forgetting. R1 sits at forgetting 1.64 and gain 2.30; an arrow labelled plus 10% English replay points left to R1+replay at forgetting 0.49 and gain 2.28. T at forgetting 1.60 and gain 1.66 has an arrow to T+replay at 0.29 and 1.63. R0 and B sit near the origin." style="width:980px;height:641px">
+<img class="step" src="/_blob/3365582da153b159e7c7b35325b30c82" alt="" data-alt="decorative" style="--d:400ms;width:980px;height:641px">
+<img class="step" src="/_blob/6a12dc412869e4683beb204b8bfa21a8" alt="" data-alt="decorative" style="--d:700ms;width:980px;height:641px">
+<img class="step" src="/_blob/7aad4a40d099574ee168628889afe376" alt="" data-alt="decorative" style="--d:1000ms;width:980px;height:641px">
+<img class="step" src="/_blob/5985c3ee9c95d19ba6860a33b59fb185" alt="" data-alt="decorative" style="--d:1300ms;width:980px;height:641px">
+<img class="step" src="/_blob/ebe7f1aed8d7ed1284ebcd00697b66aa" alt="" data-alt="decorative" style="--d:1600ms;width:980px;height:641px">
+<img class="step" src="/_blob/28c1ce0b36675d6b90de1d654477e444" alt="" data-alt="decorative" style="--d:1900ms;width:980px;height:641px">
+<img class="step arrows" src="/_blob/ec2d907f12cd668ed6b7e52b4551c450" alt="" data-alt="decorative" style="--d:2300ms;width:980px;height:641px">
+</div>
 <div class="col" style="width:628px;gap:40px">
-<div class="stat in" style="--i:0"><p class="big blue">99.4%</p><p>of the Italian gain kept by R1+replay (rule: at least 90%)</p></div>
-<div class="stat in" style="--i:1"><p class="big blue">70%</p><p>of the English forgetting removed (rule: at least 50%)</p></div>
-<p class="pill ok in" style="--i:2">Q1 confirmed</p>
+<div class="stat in" style="--i:24"><p class="big blue">99.4%</p><p>of the Italian gain kept by R1+replay&nbsp;<br>(rule: at least 90%)</p></div>
+<div class="stat in" style="--i:26"><p class="big blue">70%</p><p>of the English forgetting removed&nbsp;<br>(rule: at least 50%)</p></div>
+<p class="pill ok in" style="--i:28;font-size:28px" data-fit="grow">Q1 confirmed</p>
 </div>
 </div>
-<aside>Speaker 2 (about 75 s). This is our main result in one picture. Up means more Italian gained, right means more English forgotten, so the best place is the top left. R1, the plain adaptation, is top right: lots of Italian, lots of forgetting. Adding just 10 percent English, R1 plus replay, slides the point almost straight to the left. It keeps 99.4 percent of the Italian gain and removes 70 percent of the forgetting. Both numbers pass the rules we wrote before training, so question one is confirmed. In plain terms: we pay 0.015 nats of Italian loss to save more than one nat of English. That is why R1 plus replay is our final model.</aside>
+<aside>Speaker 2 (about 60 s). If you remember one slide, make it this one. Going up means more Italian learned. Going right means more English forgotten. So the place you want to be is up and to the left. R1, the plain version, is up and to the right: it learns a lot of Italian, but it forgets a lot of English. Now we add just 10% English to the training data, that's R1 plus replay, and the point slides almost straight to the left. It keeps 99.4% of the Italian gain and cuts the forgetting by 70%. Put simply: we give up a tiny bit of Italian, 0.015 nats, to save more than a full nat of English. That passes the rule we wrote before training, so question one is a yes. And that's why R1 plus replay is our final model.</aside>
 </section>
