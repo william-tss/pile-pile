@@ -9,6 +9,7 @@ artifact version `1797505782-be34`.
 
 | File | What it is |
 |---|---|
+| `MiniPLE_track_F_slides.pdf` | **The slides as presented** (19 pages, exported from the artifact on 2026-12-21), without speaker notes. |
 | `deck/SPEAKER_NOTES.md` | **What to say on each slide**: speaker, timing and text, generated from the slides. |
 | `deck/deck.json`, `deck/deck.css`, `deck/slides/*.html` | The slide deck: order and sections, shared style, one HTML file per slide (speaker notes in each `<aside>`). |
 | `deck/build_preview.py` | Builds an offline HTML preview of all slides with their notes, and regenerates `SPEAKER_NOTES.md`. |
